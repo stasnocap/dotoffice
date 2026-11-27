@@ -493,6 +493,8 @@ internal sealed partial class DocContext(byte[] main, byte[] table, byte[] data)
         double width = 612, height = 792, left = 90, right = 90, top = 72, bottom = 72;
         bool landscape = false, titlePage = false;
         double headerDistance = 36, footerDistance = 36;
+        bool restart = false;
+        int pageStart = 1, pageFormat = 0;
         int fc = FcLcb(6, out int lcb);
         if (lcb >= 16 && fc >= 0 && (long)fc + lcb <= table.Length)
         {
@@ -525,6 +527,9 @@ internal sealed partial class DocContext(byte[] main, byte[] table, byte[] data)
                             case 0x300A: titlePage = o[0] != 0; break;
                             case 0xB017: headerDistance = U16(o, 0) / 20.0; break;
                             case 0xB018: footerDistance = U16(o, 0) / 20.0; break;
+                            case 0x3011: restart = o[0] != 0; break; // sprmSFPgnRestart
+                            case 0x501C: pageStart = U16(o, 0); break; // sprmSPgnStart97
+                            case 0x300E: pageFormat = o[0]; break; // sprmSNfcPgn
                         }
                         at += size;
                     }
@@ -540,6 +545,12 @@ internal sealed partial class DocContext(byte[] main, byte[] table, byte[] data)
             Margins = new Thickness(Math.Abs(top), right, Math.Abs(bottom), left),
             HeaderDistance = headerDistance is > 0 and < 1000 ? headerDistance : 36, FooterDistance = footerDistance is > 0 and < 1000 ? footerDistance : 36,
             DifferentFirstPage = titlePage,
+            PageNumberStart = restart ? pageStart : null,
+            PageNumberFormat = pageFormat switch
+            {
+                1 => PageNumberFormat.UpperRoman, 2 => PageNumberFormat.LowerRoman, 3 => PageNumberFormat.UpperLetter,
+                4 => PageNumberFormat.LowerLetter, _ => PageNumberFormat.Decimal,
+            },
             EvenHeader = Story(sectionIndex, 0), DefaultHeader = Story(sectionIndex, 1), EvenFooter = Story(sectionIndex, 2),
             DefaultFooter = Story(sectionIndex, 3), FirstHeader = Story(sectionIndex, 4), FirstFooter = Story(sectionIndex, 5),
         };

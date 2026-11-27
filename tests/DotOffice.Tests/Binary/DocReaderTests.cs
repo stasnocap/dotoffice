@@ -127,6 +127,20 @@ public class DocReaderTests
         string.Join("|", (blocks ?? []).OfType<Paragraph>().Select(p => string.Concat(p.Inlines.Select(i => i switch { TextRun r => r.Text, FieldRun f => $"[{f.Kind}]", _ => "" }))));
 
     [Fact]
+    public void A_section_can_restart_page_numbers_in_its_own_format()
+    {
+        // The SEPX follows the text in the WordDocument stream: sprmSFPgnRestart, sprmSPgnStart97 3 and sprmSNfcPgn lower roman.
+        const string body = "Body\r";
+        byte[] sepx = [10, 0, 0x11, 0x30, 1, 0x1C, 0x50, 3, 0, 0x0E, 0x30, 2];
+        byte[] plcfSed = [.. BitConverter.GetBytes(0), .. BitConverter.GetBytes(body.Length), 0, 0,
+            .. BitConverter.GetBytes(1024 + body.Length), 0, 0, 0, 0, 0, 0];
+        var doc = DocReader.Read(new MemoryStream(Doc(body + Encoding.Latin1.GetString(sepx), [body.Length], (6, plcfSed))));
+        var section = Assert.Single(doc.Sections);
+        Assert.Equal(3, section.PageNumberStart);
+        Assert.Equal(PageNumberFormat.LowerRoman, section.PageNumberFormat);
+    }
+
+    [Fact]
     public void Headers_and_footers_come_from_the_header_stories_with_live_page_fields()
     {
         const string body = "Body\r", header = "Head\r", footer = "Page \x13 PAGE \x14" + "1\x15\r";
