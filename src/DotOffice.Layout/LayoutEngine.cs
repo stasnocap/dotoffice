@@ -941,7 +941,8 @@ public sealed class LayoutEngine
         private bool TryPutWithNotes(Page page, Slice slice, double builtX, NoteArea area, List<NoteLine> notes, bool force)
         {
             double skip = page.NaturalBreak && page.ColumnCount == 0 ? slice.LeadingSpace : 0;
-            double limit = Math.Max(page.Cursor + slice.Height - skip, OtherColumnsBottom(page, area));
+            // Above footnotes the paragraph's space after must fit too (Word), unlike at a plain page bottom.
+            double limit = Math.Max(page.Cursor + slice.Height + slice.TrailingSpace - skip, OtherColumnsBottom(page, area));
             bool Fits(Slice line) => limit <= page.ContentBottom - area.Height - (area.Lines.Count == 0 ? area.Separator : 0) - line.Height + Epsilon;
             // Lines still waiting from earlier footnotes go first, so new ones can only follow them.
             bool fits = carry.Count > 0 ? limit <= page.BodyBottom + Epsilon : Fits(notes[0].Line);

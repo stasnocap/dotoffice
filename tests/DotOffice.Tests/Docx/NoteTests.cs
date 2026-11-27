@@ -124,6 +124,23 @@ public class NoteTests
         Assert.Equal(1, PageOf(layout, "footnote"));
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    public void The_space_after_a_reference_paragraph_must_fit_above_its_footnotes(double spaceAfterLines, int page)
+    {
+        // 8 lines, the reference line, the separator and the footnote line fit in 11 lines; with a line of
+        // space after the reference paragraph they do not (Word), although that space may hang over a plain page bottom.
+        var body = Enumerable.Range(1, 8).Select(i => (Block)Para($"line{i}")).ToList();
+        var reference = Para("ref", ParagraphProperties.Default with { SpaceAfter = spaceAfterLines * LineHeight });
+        reference.Inlines.Add(new NoteReference(Note(NoteKind.Footnote, "footnote"),
+            LayoutTestHelpers.Text with { VerticalPosition = VerticalPosition.Superscript }));
+        body.Add(reference);
+        var layout = Render(Doc(Page(11), [.. body]));
+        Assert.Equal(page, PageOf(layout, "ref"));
+        Assert.Equal(page, PageOf(layout, "footnote"));
+    }
+
     [Fact]
     public void Long_footnotes_continue_on_the_next_page()
     {
