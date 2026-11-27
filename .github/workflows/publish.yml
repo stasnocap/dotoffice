@@ -5,6 +5,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # for NuGet trusted publishing
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,4 +25,9 @@ jobs:
       - run: dotnet test -c Release --no-build
       # MinVer takes the version from the tag (e.g. 0.1.0-preview.1).
       - run: dotnet pack -c Release --no-build -o pkg
-      - run: dotnet nuget push "pkg/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      # Trusted publishing: exchanges the GitHub OIDC token for a short-lived key.
+      - uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: stasnocap
+      - run: dotnet nuget push "pkg/*.nupkg" --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
