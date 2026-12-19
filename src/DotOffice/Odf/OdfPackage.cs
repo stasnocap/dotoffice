@@ -59,7 +59,7 @@ internal static class OdfPackage
             stream = buffer;
         }
         stream = FlatToPackage(stream, options);
-        var package = new OpcPackage(stream, new OpcLimits(options.MaxPartSize, options.MaxTotalUncompressedSize, options.MaxPartCount));
+        var package = new OpcPackage(stream, new OpcLimits(options.MaxPartSize, options.MaxTotalUncompressedSize, options.MaxPartCount, IgnoreDtd: true));
         try
         {
             if (!package.Exists("content.xml")) throw new InvalidDataException("Package has no content.xml; it is not an OpenDocument file.");

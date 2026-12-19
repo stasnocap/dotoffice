@@ -4,7 +4,9 @@ using System.Xml;
 namespace DotOffice.Opc;
 
 /// <summary>Zip-bomb guards applied while reading a package.</summary>
-internal sealed record OpcLimits(long MaxPartSize, long MaxTotalUncompressedSize, int MaxPartCount);
+// IgnoreDtd skips a document type declaration instead of rejecting the part: OpenOffice.org wrote one into ODF manifests.
+// The declaration is not processed, so it cannot define or expand entities.
+internal sealed record OpcLimits(long MaxPartSize, long MaxTotalUncompressedSize, int MaxPartCount, bool IgnoreDtd = false);
 
 internal sealed record Relationship(string Id, string Type, string Target, bool IsExternal)
 {
@@ -64,11 +66,11 @@ internal sealed class OpcPackage : IDisposable
     }
 
     public XmlReader OpenXml(string partName) =>
-        XmlReader.Create(Open(partName), Settings(_options.MaxPartSize));
+        XmlReader.Create(Open(partName), Settings(_options.MaxPartSize, _options.IgnoreDtd));
 
-    private static XmlReaderSettings Settings(long maxCharacters) => new()
+    private static XmlReaderSettings Settings(long maxCharacters, bool ignoreDtd) => new()
     {
-        DtdProcessing = DtdProcessing.Prohibit,
+        DtdProcessing = ignoreDtd ? DtdProcessing.Ignore : DtdProcessing.Prohibit,
         XmlResolver = null,
         IgnoreComments = true,
         IgnoreProcessingInstructions = true,
