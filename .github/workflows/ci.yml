@@ -66,7 +66,6 @@ jobs:
         with:
           name: sample-pdfs
           path: |
-            hello.pdf
             showcase.docx
             showcase.pdf
             showcase-page-*.png
