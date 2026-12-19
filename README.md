@@ -65,4 +65,4 @@ Versions up to 0.1.0-preview.1 were published as ten packages (`DotOffice.Conver
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/stasnocap/dotoffice/blob/main/LICENSE)
