@@ -21,13 +21,14 @@ internal static class XlsReader
             if (file.Contains("Book")) throw new NotSupportedException("Excel 5.0/95 (BIFF5) workbooks are not supported.");
             throw new InvalidDataException("The file has no workbook stream; it is not an Excel workbook.");
         }
+        var context = new XlsContext(data, options);
         try
         {
-            return new XlsContext(data, options).Read();
+            return context.Read();
         }
         catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or OverflowException or FormatException)
         {
-            throw new InvalidDataException("The workbook is damaged.", e);
+            throw new InvalidDataException($"The workbook is damaged{context.Location}.", e);
         }
     }
 }
@@ -47,6 +48,12 @@ internal sealed partial class XlsContext(byte[] data, BinaryReaderOptions option
     private readonly Color[] _palette = DefaultPalette.ToArray();
     private bool _date1904;
     private long _cells;
+    private int _record = -1;
+    private string? _sheet;
+
+    /// <summary>Where reading stopped, for the message of a damaged workbook: ": record 0x00FD at offset 1234 in sheet 'Data'", or "".</summary>
+    public string Location => _record < 0 || _record >= _records.Count ? ""
+        : $": record 0x{_records[_record].Id:X4} at offset {_records[_record].Offset - 4}{(_sheet is null ? "" : $" in sheet '{_sheet}'")}";
 
     private sealed record Xf(int Font, int Format, int Align, int Rotation, int Indent, int Borders, int BorderColors, int TopBottomColors, int Fill, int FillColors);
 
@@ -79,6 +86,7 @@ internal sealed partial class XlsContext(byte[] data, BinaryReaderOptions option
         int i = 0, depth = 0;
         for (; i < _records.Count; i++)
         {
+            _record = i;
             var r = _records[i];
             var d = Data(r);
             if (r.Id is 0x0809 or 0x0009) { depth++; if (depth > 1) { i = SkipSubstream(i); depth--; } continue; }
@@ -116,6 +124,7 @@ internal sealed partial class XlsContext(byte[] data, BinaryReaderOptions option
                 DefaultColumnWidth = (8 * 7 + 5) * 0.75,
                 DefaultRowHeight = 12.75,
             };
+            _sheet = name;
             ReadSheet(sheet, start);
             workbook.Sheets.Add(sheet);
         }
@@ -400,6 +409,7 @@ internal sealed partial class XlsContext(byte[] data, BinaryReaderOptions option
         var drawing = new Drawing();
         for (int i = bof; i < _records.Count; i++)
         {
+            _record = i;
             var r = _records[i];
             var d = Data(r);
             if (r.Id is 0x0809 or 0x0009) { if (++depth > 1) { i = SkipSubstream(i); depth--; } continue; }
