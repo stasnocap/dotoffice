@@ -6,7 +6,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ### Fixed
 - XLSX: when the workbook's default font is missing, columns are measured in digits of the font used instead, as Excel does (dates in an Aptos Narrow workbook no longer show as `####`).
-- Sheets: a number shows as `####` only when it does not fit on Excel's whole-pixel screen measure, so dates that fill a column are shown.
+- Sheets: a number shows as `####` only when it does not fit on Excel's whole-pixel screen measure, so dates that fill a column are shown; a General number that does not fit drops decimals, then switches to scientific notation, before it shows as `####`.
 - A Word or Excel 2007+ file with a `.doc` or `.xls` name is read as what it is, and a BIFF8 workbook stream saved without its compound file is read.
 - Word 1.x/2.0 documents, RTF files named `.doc`, Excel 2.x-4.0 workbooks and XML Spreadsheet 2003 files throw `NotSupportedException` naming the format (was `InvalidDataException`).
 - An ODF file whose manifest has a document type declaration, as OpenOffice.org 2 wrote, is read (was `InvalidDataException`), and a password-protected one of them throws `NotSupportedException`.

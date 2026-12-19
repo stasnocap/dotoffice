@@ -186,6 +186,16 @@ public class SheetLayoutTests
         Assert.Equal(installed.PageSetup.Margins.Left + 63 + 2, same.X, 1);
     }
 
+    [Theory]
+    [InlineData(3.14159265358979, 30, "3.142")]
+    [InlineData(123456789012, 40, "1.2E+11")]
+    public void A_General_number_that_does_not_fit_drops_decimals_then_switches_to_scientific(double value, double width, string shown)
+    {
+        var sheet = Sheet((0, 0, new Cell { Text = DotOffice.Xlsx.NumberFormatter.General(value), Kind = CellValueKind.Number, Value = value, Style = Style() }));
+        sheet.ColumnWidths[0] = width;
+        Assert.Equal(shown, PageText(Layout(sheet).Pages[0]));
+    }
+
     [Fact]
     public void Numbers_that_do_not_fit_show_hashes()
     {

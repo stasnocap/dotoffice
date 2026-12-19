@@ -1,3 +1,4 @@
+using System.Globalization;
 using DotOffice.Core;
 
 namespace DotOffice.Layout;
@@ -1441,6 +1442,29 @@ internal sealed partial class SheetLayoutEngine
             return pixels * 0.75;
         }
 
+        /// <summary>The longest rounding of a General number that fits <paramref name="available"/> points, or null.</summary>
+        private string? ShortenedGeneral(double value, RunProperties font, double available)
+        {
+            var full = DotOffice.Xlsx.NumberFormatter.General(value);
+            bool scientific = full.Contains('E');
+            if (!scientific)
+            {
+                int point = full.IndexOf('.');
+                for (int decimals = point < 0 ? -1 : full.Length - point - 2; decimals >= 0; decimals--)
+                {
+                    var rounded = DotOffice.Xlsx.NumberFormatter.General(Math.Round(value, decimals, MidpointRounding.AwayFromZero));
+                    if (rounded is "0" or "-0" && value != 0) break; // all significant digits gone: scientific shows them
+                    if (ScreenWidth(rounded, font) <= available + Epsilon) return rounded;
+                }
+            }
+            for (int digits = 5; digits >= 0; digits--)
+            {
+                var text = value.ToString((digits == 0 ? "0" : "0." + new string('#', digits)) + "E+00", CultureInfo.InvariantCulture);
+                if (ScreenWidth(text, font) <= available + Epsilon) return text;
+            }
+            return null;
+        }
+
         private void EmitText(Cell cell, int row, int column, double x, double y, double width, double height, bool merged, List<int> columns, List<LayoutItem> items)
         {
             if (cell.Text.Length == 0) return;
@@ -1458,7 +1482,15 @@ internal sealed partial class SheetLayoutEngine
             if (!merged && _blocks.TryGetValue((row, column), out var cached)) block = cached;
             else block = _engine.BuildBlock(cell, text, textWidth);
 
-            if (cell.Kind == CellValueKind.Number && block.Width > textWidth + Epsilon && ScreenWidth(text, style.Font) > textWidth + Epsilon)
+            if (cell.Kind == CellValueKind.Number && block.Width > textWidth + Epsilon && ScreenWidth(text, style.Font) > textWidth + Epsilon
+                && cell.Value is { } value && text == DotOffice.Xlsx.NumberFormatter.General(value)
+                && ShortenedGeneral(value, style.Font, textWidth) is { } shorter)
+            {
+                // General drops decimals, then switches to scientific notation, before it gives up.
+                text = shorter;
+                block = _engine.BuildBlock(cell, text, textWidth);
+            }
+            else if (cell.Kind == CellValueKind.Number && block.Width > textWidth + Epsilon && ScreenWidth(text, style.Font) > textWidth + Epsilon)
             {
                 // Numbers never spill: show as many '#' as fit.
                 var hash = _engine._fonts.ForCharacter(style.Font, '#');
