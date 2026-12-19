@@ -49,7 +49,7 @@ internal sealed class OpcPackage : IDisposable
     public Stream Open(string partName)
     {
         if (!_entries.TryGetValue(Normalize(partName), out var entry))
-            throw new FileNotFoundException($"Package part '{partName}' does not exist.");
+            throw new InvalidDataException($"Package part '{partName}' does not exist.");
         if (entry.Length > _options.MaxPartSize)
             throw new InvalidDataException($"Part '{partName}' is larger than the limit of {_options.MaxPartSize} bytes.");
         return new MeteredStream(entry.Open(), _options.MaxPartSize, this, partName);

@@ -115,6 +115,18 @@ public class XlsxPivotTests
     }
 
     [Fact]
+    public void A_relationship_to_a_missing_pivot_part_is_a_warning_not_an_error()
+    {
+        var builder = new XlsxBuilder().AddSheet("S", Row(1, Inline("A1", "kept")));
+        builder.AddPart("xl/worksheets/_rels/sheet1.xml.rels",
+            $"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"{RelType}pivotTable\" Target=\"../pivotTables/missing.xml\"/></Relationships>");
+        var warnings = new ConversionWarningList();
+        var sheet = XlsxReader.Read(builder.BuildStream(), new XlsxReaderOptions { Warnings = warnings }).Sheets[0];
+        Assert.Equal("kept", At(sheet, "A1").Text);
+        Assert.Contains(warnings.Warnings, w => w.Code == "xlsx.pivot");
+    }
+
+    [Fact]
     public void A_table_with_column_fields_has_a_taller_header_and_a_grand_total_column()
     {
         var rows = Row(3, Inline("B3", "Column Labels")) + Row(4, Inline("A4", "Row Labels") + Inline("B4", "x") + Inline("C4", "Grand Total")) +

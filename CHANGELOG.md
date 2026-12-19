@@ -6,8 +6,10 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ### Added
 - Tests: layout snapshots of 111 real-world documents in all eight input formats, and a CI job that publishes with Native AOT.
+- Tests: every corpus file is damaged in seeded ways and must convert or be rejected with `InvalidDataException`/`NotSupportedException` (20 mutations per file on each push, 2000 weekly).
 
 ### Fixed
+- A missing package part now throws `InvalidDataException` (was `FileNotFoundException`), and an XLSX pivot table whose part is missing is skipped with an `xlsx.pivot` warning, as Excel repairs it.
 - `FontCollection.AddDirectory` and the system font index read font files in a fixed (ordinal) order, so the fallback font, and the output, no longer depend on the file system.
 
 ## [0.1.0-preview.2] - 2026-12-19

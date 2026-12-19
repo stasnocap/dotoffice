@@ -457,12 +457,16 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
     private void ReadPivotTable(Worksheet sheet, string part)
     {
         System.Xml.Linq.XElement? root = null;
-        try
+        // A relationship to a missing part is treated like an unreadable pivot table, as Excel repairs it.
+        if (Package.Exists(part))
         {
-            using var r = Package.OpenXml(part);
-            root = System.Xml.Linq.XDocument.Load(r).Root;
+            try
+            {
+                using var r = Package.OpenXml(part);
+                root = System.Xml.Linq.XDocument.Load(r).Root;
+            }
+            catch (XmlException) { }
         }
-        catch (XmlException) { }
         if (root is null || root.Name.LocalName != "pivotTableDefinition")
         {
             WarnOnce(sheet, "xlsx.pivot", "contains a pivot table that could not be read; its cells are printed as they are, without pivot formatting.");

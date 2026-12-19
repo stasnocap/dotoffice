@@ -3,8 +3,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '17 3 * * 0'  # weekly: the long fuzz run below
+  workflow_dispatch:
 jobs:
   build:
+    if: github.event_name != 'schedule'
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
@@ -74,6 +78,7 @@ jobs:
             showcase-xlsx-page-*.png
 
   aot:
+    if: github.event_name != 'schedule'
     # DotOffice must publish with Native AOT without trim/AOT warnings and still convert.
     runs-on: ubuntu-latest
     steps:
@@ -88,3 +93,21 @@ jobs:
           dotnet run -c Release --project samples/DotOffice.Samples -- showcase showcase.docx
           ./aot/DotOffice.AotCheck showcase.docx showcase.pdf
           test -s showcase.pdf
+
+  fuzz:
+    # Damaged copies of the corpus must convert or be rejected with InvalidDataException/NotSupportedException.
+    # Every push runs 20 mutations per file inside the tests; this runs 2000 with a new seed each time.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/DotOffice.Tests -c Release --filter "FullyQualifiedName~CorpusMutation"
+        env:
+          DOTOFFICE_FUZZ_ITERATIONS: 2000
+          DOTOFFICE_FUZZ_SEED: ${{ github.run_number }}
