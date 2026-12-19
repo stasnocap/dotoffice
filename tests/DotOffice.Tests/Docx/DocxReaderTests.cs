@@ -423,4 +423,11 @@ public class DocxFuzzTests
             }
         }
     }
+
+    [Fact]
+    public void Several_sectPr_at_the_end_of_the_body_make_one_section()
+    {
+        var doc = DocxReader.Read(new DocxBuilder { Body = P(R("a")) + Section(extra: "<w:cols w:num=\"2\"/>") + Section() }.BuildStream());
+        Assert.Single(doc.Sections);
+    }
 }

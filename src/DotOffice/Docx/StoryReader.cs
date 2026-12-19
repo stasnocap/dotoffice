@@ -50,6 +50,9 @@ internal sealed partial class StoryReader(DocxContext context, string partName)
     {
         public List<Block> Target { get; private set; } = target;
 
+        /// <summary>Whether the last section was ended by a w:sectPr of the body itself (the document's last section).</summary>
+        public bool BodySectionEnded { get; set; }
+
         public void EndSection(SectionData data)
         {
             if (onSection is not null) Target = onSection(data);
@@ -105,7 +108,10 @@ internal sealed partial class StoryReader(DocxContext context, string partName)
                     ReadBlocks(r, sink, cell, nesting);
                     break;
                 case "sectPr":
-                    sink.EndSection(ReadSection(r));
+                    // A body with several w:sectPr (some generators write them) is one last section, as in Word: no empty sections follow.
+                    var bodySection = ReadSection(r);
+                    if (!(sink.BodySectionEnded && sink.Target.Count == 0)) sink.EndSection(bodySection);
+                    sink.BodySectionEnded = true;
                     break;
                 case "altChunk":
                     context.WarnOnce("docx.altchunk", "Embedded alternative-format chunks (altChunk) are not supported.");
