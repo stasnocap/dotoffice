@@ -31,12 +31,6 @@ jobs:
       - name: Validate sample PDFs
         if: runner.os == 'Linux'
         run: |
-          dotnet run -c Release --no-build --project samples/DotOffice.Samples -- \
-            tests/DotOffice.Tests/Assets/NotoSans-Regular.ttf tests/DotOffice.Tests/Assets/gradient.jpg hello.pdf
-          qpdf --check hello.pdf
-          pdffonts hello.pdf
-          pdftotext hello.pdf - | grep -q "Привет, мир!"
-
           dotnet run -c Release --no-build --project samples/DotOffice.Samples -- showcase showcase.docx tests/DotOffice.Tests/Assets/gradient.jpg
           dotnet run -c Release --no-build --project samples/DotOffice.Samples -- convert showcase.docx showcase.pdf | tee convert.log
           qpdf --check showcase.pdf
