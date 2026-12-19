@@ -210,18 +210,35 @@ public static class DocumentConverter
     }
 
     /// <summary>
-    /// An Office Open XML name on a compound (OLE) file is either a password-protected file, which Office stores as an
-    /// encrypted package inside a compound file, or a 97-2003 file with the wrong extension, which is read as what it is.
+    /// Checks the first bytes against the stated format. An Office Open XML name on a compound (OLE) file is either a
+    /// password-protected file, which Office stores as an encrypted package inside a compound file, or a 97-2003 file with
+    /// the wrong extension; a 97-2003 name on a zip package is an Office Open XML file. Both are read as what they are.
+    /// Formats Office opens but DotOffice does not read (Word 1/2, RTF, Excel 2-4, XML spreadsheets) are reported as such.
     /// </summary>
     private static DocumentFormat Sniff(Stream source, DocumentFormat from, ConvertOptions options)
     {
-        if (from is not (DocumentFormat.Docx or DocumentFormat.Xlsx or DocumentFormat.Pptx)) return from;
+        if (from is not (DocumentFormat.Docx or DocumentFormat.Xlsx or DocumentFormat.Pptx or DocumentFormat.Doc or DocumentFormat.Xls)) return from;
         Span<byte> header = stackalloc byte[8];
         long start = source.Position;
         int read = source.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
         source.Position = start;
-        if (!CompoundFile.HasSignature(header[..read])) return from;
+        header = header[..read];
 
+        if (from is DocumentFormat.Doc or DocumentFormat.Xls)
+        {
+            if (header.StartsWith("PK\u0003\u0004"u8)) return from == DocumentFormat.Doc ? DocumentFormat.Docx : DocumentFormat.Xlsx;
+            if (CompoundFile.HasSignature(header)) return from;
+            if (header.StartsWith("{\\rtf"u8)) throw new NotSupportedException("RTF documents are not supported.");
+            if (from == DocumentFormat.Doc && read >= 2 && header[1] == 0xA5 && header[0] is 0x9B or 0xDB or 0xDC)
+                throw new NotSupportedException("Word 2.0 and earlier documents are not supported.");
+            if (from == DocumentFormat.Xls && read >= 2 && header[1] is 0x00 or 0x02 or 0x04 && header[0] == 0x09)
+                throw new NotSupportedException("Excel 4.0 and earlier (BIFF2-4) workbooks are not supported.");
+            if (from == DocumentFormat.Xls && header.StartsWith("<?xml"u8))
+                throw new NotSupportedException("XML Spreadsheet 2003 files are not supported.");
+            return from; // a bare BIFF8 stream is read by XlsReader; anything else is rejected there as damaged
+        }
+
+        if (!CompoundFile.HasSignature(header)) return from;
         var file = new CompoundFile(source, new BinaryReaderOptions { MaxFileSize = options.MaxUncompressedSize });
         source.Position = start;
         if (file.Contains("EncryptedPackage"))

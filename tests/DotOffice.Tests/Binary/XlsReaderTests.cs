@@ -63,7 +63,7 @@ public class XlsReaderTests
         return file;
     }
 
-    private static byte[] Workbook(bool encrypted = false, byte[]? setup = null, byte[]? globals = null)
+    internal static byte[] Workbook(bool encrypted = false, byte[]? setup = null, byte[]? globals = null)
     {
         var bof = (int type) => Rec(0x0809, U16(0x0600, type, 0, 0, 0, 0, 0, 0));
         var sst = Rec(0x00FC, Concat(BitConverter.GetBytes(1), BitConverter.GetBytes(1), U16(5), [0], Encoding.Latin1.GetBytes("Hello")));

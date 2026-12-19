@@ -13,6 +13,7 @@ internal static class XlsReader
     public static Workbook Read(Stream stream, BinaryReaderOptions? options = null)
     {
         options ??= new BinaryReaderOptions();
+        if (BareBiff8(stream, options) is { } bare) return ReadWorkbookStream(bare, options);
         var file = new CompoundFile(stream, options);
         if (file.Contains("EncryptedPackage")) throw new NotSupportedException("The workbook is password-protected (encrypted); remove the password and convert it again.");
         var data = file.ReadStream("Workbook");
@@ -21,6 +22,29 @@ internal static class XlsReader
             if (file.Contains("Book")) throw new NotSupportedException("Excel 5.0/95 (BIFF5) workbooks are not supported.");
             throw new InvalidDataException("The file has no workbook stream; it is not an Excel workbook.");
         }
+        return ReadWorkbookStream(data, options);
+    }
+
+    /// <summary>
+    /// A BIFF8 workbook stream saved on its own, without the compound file around it (some tools write these); Excel and
+    /// LibreOffice open them. Returns null when the input does not start with a BIFF8 BOF record.
+    /// </summary>
+    private static byte[]? BareBiff8(Stream stream, BinaryReaderOptions options)
+    {
+        if (!stream.CanSeek) return null;
+        long start = stream.Position;
+        Span<byte> bof = stackalloc byte[6];
+        int read = stream.ReadAtLeast(bof, bof.Length, throwOnEndOfStream: false);
+        stream.Position = start;
+        if (read < 6 || BinaryPrimitives.ReadUInt16LittleEndian(bof) != 0x0809 || BinaryPrimitives.ReadUInt16LittleEndian(bof[4..]) != 0x0600) return null;
+        if (stream.Length - start > Math.Min(options.MaxFileSize, options.MaxStreamSize)) throw new InvalidDataException("The file is larger than the limit.");
+        var data = new byte[stream.Length - start];
+        stream.ReadExactly(data);
+        return data;
+    }
+
+    private static Workbook ReadWorkbookStream(byte[] data, BinaryReaderOptions options)
+    {
         var context = new XlsContext(data, options);
         try
         {

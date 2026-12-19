@@ -72,6 +72,58 @@ public class ConverterContractTests
         Assert.True(output.Length > 1000);
     }
 
+    [Fact]
+    public async Task An_Office_Open_XML_file_with_a_97_2003_extension_is_read_as_what_it_is()
+    {
+        var docx = File.ReadAllBytes(Corpus(Directory.EnumerateFiles(Path.GetDirectoryName(Corpus("x"))!, "*.docx").Select(Path.GetFileName).Order().First()!));
+        using var output = new MemoryStream();
+        await DocumentConverter.ConvertAsync(new MemoryStream(docx), output, DocumentFormat.Doc, DocumentFormat.Pdf, Options);
+        Assert.True(output.Length > 1000);
+    }
+
+    [Theory]
+    [InlineData(DocumentFormat.Doc, new byte[] { 0xDB, 0xA5, 0x2D, 0x00 }, "Word 2.0")]
+    [InlineData(DocumentFormat.Doc, new byte[] { (byte)'{', (byte)'\\', (byte)'r', (byte)'t', (byte)'f', (byte)'1' }, "RTF")]
+    [InlineData(DocumentFormat.Xls, new byte[] { 0x09, 0x04, 0x06, 0x00, 0x00, 0x00, 0x10, 0x00 }, "Excel 4.0")]
+    [InlineData(DocumentFormat.Xls, new byte[] { (byte)'<', (byte)'?', (byte)'x', (byte)'m', (byte)'l' }, "XML Spreadsheet")]
+    public async Task Older_and_other_formats_under_a_97_2003_name_throw_NotSupportedException(DocumentFormat format, byte[] header, string name)
+    {
+        var e = await Assert.ThrowsAsync<NotSupportedException>(() => Convert([.. header, .. new byte[600]], format));
+        Assert.Contains(name, e.Message);
+    }
+
+    [Fact]
+    public async Task A_bare_BIFF8_workbook_stream_is_read()
+    {
+        using var output = new MemoryStream();
+        await DocumentConverter.ConvertAsync(new MemoryStream(XlsReaderTests.Workbook()), output, DocumentFormat.Xls, DocumentFormat.Pdf, Options);
+        Assert.True(output.Length > 500);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task An_OpenOffice_org_manifest_with_a_document_type_declaration_is_read(bool encrypted)
+    {
+        using var zip = new MemoryStream(File.ReadAllBytes(Corpus("lo_sc_qa_unit_data_ods_border.ods")));
+        using (var archive = new System.IO.Compression.ZipArchive(zip, System.IO.Compression.ZipArchiveMode.Update, leaveOpen: true))
+        {
+            archive.GetEntry("META-INF/manifest.xml")?.Delete();
+            using var w = new StreamWriter(archive.CreateEntry("META-INF/manifest.xml").Open());
+            w.Write("""
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE manifest:manifest PUBLIC "-//OpenOffice.org//DTD Manifest 1.0//EN" "Manifest.dtd">
+                <manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0">
+                 <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="content.xml">
+                """ + (encrypted ? "<manifest:encryption-data/>" : "") + """
+                 </manifest:file-entry>
+                </manifest:manifest>
+                """);
+        }
+        if (encrypted) await Assert.ThrowsAsync<NotSupportedException>(() => Convert(zip.ToArray(), DocumentFormat.Ods));
+        else await Convert(zip.ToArray(), DocumentFormat.Ods);
+    }
+
     [Theory]
     [InlineData(DocumentFormat.Docx)]
     [InlineData(DocumentFormat.Xlsx)]

@@ -4,6 +4,11 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Fixed
+- A Word or Excel 2007+ file with a `.doc` or `.xls` name is read as what it is, and a BIFF8 workbook stream saved without its compound file is read.
+- Word 1.x/2.0 documents, RTF files named `.doc`, Excel 2.x-4.0 workbooks and XML Spreadsheet 2003 files throw `NotSupportedException` naming the format (was `InvalidDataException`).
+- An ODF file whose manifest has a document type declaration, as OpenOffice.org 2 wrote, is read (was `InvalidDataException`), and a password-protected one of them throws `NotSupportedException`.
+
 ## [0.1.0-preview.4] - 2026-12-19
 
 ### Added
