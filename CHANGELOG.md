@@ -5,9 +5,11 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Added
+- Charts: 3-D pie, bar, line and area charts are drawn flat, as their 2-D kind, with a warning (they were left out).
 - DOCX: Word 2010 text effects `w14:textFill` (solid, gradient as one color, none) and `w14:textOutline` are drawn; outlined text with a light fill no longer disappears.
 
 ### Fixed
+- Charts: a pie of one unnamed series has no automatic "Series1" title, as in Excel.
 - DOCX/DOC: list numbers in words (`cardinalText`, `ordinalText`) and in hexadecimal (`hex`); they were shown as digits.
 - XLSX: when the workbook's default font is missing, columns are measured in digits of the font used instead, as Excel does (dates in an Aptos Narrow workbook no longer show as `####`).
 - Sheets: a number shows as `####` only when it does not fit on Excel's whole-pixel screen measure, so dates that fill a column are shown; a General number that does not fit drops decimals, then switches to scientific notation, before it shows as `####`.

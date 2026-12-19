@@ -246,6 +246,17 @@ public class XlsxChartTests
     }
 
     [Fact]
+    public void A_3D_pie_is_drawn_flat_and_an_unnamed_series_gives_no_automatic_title()
+    {
+        var pie = "<c:pie3DChart><c:varyColors val=\"1\"/>" + Ser(0, null, "S!$A$2:$A$4", "S!$B$2:$B$4") + "</c:pie3DChart>";
+        var (sheet, warnings) = Read(Space(pie, "<c:autoTitleDeleted val=\"0\"/><c:view3D><c:rotX val=\"30\"/></c:view3D>"));
+        var chart = sheet.Charts.Single();
+        Assert.Equal(ChartKind.Pie, chart.Kind);
+        Assert.Null(chart.Title);
+        Assert.Contains(warnings.Warnings, w => w.Message.Contains("3-D pie chart is drawn flat"));
+    }
+
+    [Fact]
     public void Reads_line_markers_pie_colors_labels_and_legend()
     {
         var line = "<c:lineChart><c:grouping val=\"standard\"/>" + Ser(0, null, null, "S!$B$2:$B$4", "<c:marker><c:symbol val=\"none\"/></c:marker>") + Ser(1, null, null, "S!$B$2:$B$4") + "</c:lineChart>";

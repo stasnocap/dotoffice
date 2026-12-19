@@ -100,6 +100,12 @@ internal static class DmlCharts
         var space = doc.Root;
         var plot = Path(space, "chart", "plotArea");
         if (space is null || plot is null) return ("empty", null);
+        // 3-D pie, bar, line and area charts are drawn flat, as their 2-D kind: the data, the labels and the colors are the same.
+        foreach (var flat in plot.Elements().Where(e => e.Name.LocalName is "pie3DChart" or "bar3DChart" or "line3DChart" or "area3DChart").ToList())
+        {
+            notes.Add($"a {Describe(flat.Name.LocalName)} chart is drawn flat");
+            flat.Name = flat.Name.Namespace + flat.Name.LocalName.Replace("3D", "", StringComparison.Ordinal);
+        }
         var groups = plot.Elements().Where(e => e.Name.LocalName.EndsWith("Chart", StringComparison.Ordinal)).ToList();
         if (groups.Count == 0) return ("empty", null);
         var first = groups[0];
@@ -746,7 +752,8 @@ internal static class DmlCharts
             if (title is null && rich is null && series.Count == 1) title = series[0].Name; // an automatic title is the name of the only series
             if (Descendant(rich, "rPr", "defRPr")?.Attribute("sz") is { } sz && double.TryParse(sz.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var size) && size > 0) titleSize = size / 100;
         }
-        else if (!Flag(Child(chart, "autoTitleDeleted"), "val") && series.Count == 1 && slices) title = series[0].Name;
+        // Excel titles a pie of one series with the series' name, if it has one (an unnamed series is "Series1" only in the legend).
+        else if (!Flag(Child(chart, "autoTitleDeleted"), "val") && series.Count == 1 && slices && Child(Child(group, "ser"), "tx") is not null) title = series[0].Name;
 
         // Manual layouts count only when they are positions measured from the chart's edge, as Excel writes them.
         static (double X, double Y, double W, double H, bool Inner, bool HasSize)? ManualLayout(XElement? holder)
