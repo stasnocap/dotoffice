@@ -2,30 +2,30 @@ pages 3
 
 page 1 419.6x297.6
 items Rect=3
-167.6 70.2 12.0 Noto Sans |Default
-208.8 70.2 12.0 Noto Sans | 
-211.9 70.2 12.0 Noto Sans |header
-170.3 236.2 12.0 Noto Sans |Default
-211.5 236.2 12.0 Noto Sans | 
-214.6 236.2 12.0 Noto Sans |footer
-182.3 153.8 48.0 Noto Sans |1
+170.4 67.6 12.0 Liberation Sans |Default
+208.4 67.6 12.0 Liberation Sans | 
+211.8 67.6 12.0 Liberation Sans |header
+173.8 238.0 12.0 Liberation Sans |Default
+211.8 238.0 12.0 Liberation Sans | 
+215.1 238.0 12.0 Liberation Sans |footer
+183.1 143.3 48.0 Liberation Sans |1
 
 page 2 419.6x297.6
 items Rect=3
-167.6 70.2 12.0 Noto Sans |Default
-208.8 70.2 12.0 Noto Sans | 
-211.9 70.2 12.0 Noto Sans |header
-170.3 236.2 12.0 Noto Sans |Default
-211.5 236.2 12.0 Noto Sans | 
-214.6 236.2 12.0 Noto Sans |footer
-182.3 153.8 48.0 Noto Sans |2
+170.4 67.6 12.0 Liberation Sans |Default
+208.4 67.6 12.0 Liberation Sans | 
+211.8 67.6 12.0 Liberation Sans |header
+173.8 238.0 12.0 Liberation Sans |Default
+211.8 238.0 12.0 Liberation Sans | 
+215.1 238.0 12.0 Liberation Sans |footer
+183.1 143.3 48.0 Liberation Sans |2
 
 page 3 419.6x297.6
 items Rect=3
-167.6 70.2 12.0 Noto Sans |Default
-208.8 70.2 12.0 Noto Sans | 
-211.9 70.2 12.0 Noto Sans |header
-170.3 236.2 12.0 Noto Sans |Default
-211.5 236.2 12.0 Noto Sans | 
-214.6 236.2 12.0 Noto Sans |footer
-182.3 153.8 48.0 Noto Sans |3
+170.4 67.6 12.0 Liberation Sans |Default
+208.4 67.6 12.0 Liberation Sans | 
+211.8 67.6 12.0 Liberation Sans |header
+173.8 238.0 12.0 Liberation Sans |Default
+211.8 238.0 12.0 Liberation Sans | 
+215.1 238.0 12.0 Liberation Sans |footer
+183.1 143.3 48.0 Liberation Sans |3

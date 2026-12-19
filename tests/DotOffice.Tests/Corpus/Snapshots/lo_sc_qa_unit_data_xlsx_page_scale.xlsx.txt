@@ -2,7 +2,7 @@ pages 1
 
 page 1 612.0x792.0
 items 
-286.6 68.3 12.0 Noto Sans |Sheet1
-286.9 732.5 12.0 Noto Sans |Page
-315.1 732.5 12.0 Noto Sans | 
-318.2 732.5 12.0 Noto Sans |1
+287.0 67.9 12.0 Liberation Sans |Sheet1
+287.0 732.1 12.0 Liberation Sans |Page
+315.0 732.1 12.0 Liberation Sans | 
+318.3 732.1 12.0 Liberation Sans |1

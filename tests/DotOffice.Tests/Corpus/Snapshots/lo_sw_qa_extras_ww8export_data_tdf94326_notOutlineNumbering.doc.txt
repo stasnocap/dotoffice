@@ -2,35 +2,35 @@ pages 1
 
 page 1 419.6x297.7
 items 
-131.4 85.4 12.0 Noto Sans +b |1.
-149.5 85.4 12.0 Noto Sans +b |ОБЩИЕ
-194.1 85.4 12.0 Noto Sans +b | 
-197.2 85.4 12.0 Noto Sans +b |ПОЛОЖЕНИЯ
-106.2 103.9 11.0 Noto Sans +b |Heading
-149.9 103.9 11.0 Noto Sans +b | 
-152.7 103.9 11.0 Noto Sans +b |1
-159.0 103.9 11.0 Noto Sans +b | 
-161.9 103.9 11.0 Noto Sans +b |is
-170.0 103.9 11.0 Noto Sans +b | 
-172.8 103.9 11.0 Noto Sans +b |not
-190.3 103.9 11.0 Noto Sans +b | 
-193.1 103.9 11.0 Noto Sans +b |numbered.
-250.4 103.9 11.0 Noto Sans +b | 
-253.3 103.9 11.0 Noto Sans +b |Why
-275.9 103.9 11.0 Noto Sans +b | 
-278.8 103.9 11.0 Noto Sans +b |not?
-35.4 122.0 11.0 Noto Sans +b +i |Heading
-79.1 122.0 11.0 Noto Sans +b +i | 
-82.0 122.0 11.0 Noto Sans +b +i |2
-88.3 122.0 11.0 Noto Sans +b +i | 
-91.2 122.0 11.0 Noto Sans +b +i |is
-99.3 122.0 11.0 Noto Sans +b +i | 
-102.1 122.0 11.0 Noto Sans +b +i |not
-119.5 122.0 11.0 Noto Sans +b +i | 
-122.4 122.0 11.0 Noto Sans +b +i |numbered
-176.8 122.0 11.0 Noto Sans +b +i | 
-179.6 122.0 11.0 Noto Sans +b +i |–
-185.1 122.0 11.0 Noto Sans +b +i | 
-188.0 122.0 11.0 Noto Sans +b +i |why
-209.0 122.0 11.0 Noto Sans +b +i | 
-211.9 122.0 11.0 Noto Sans +b +i |not?
+130.2 82.8 12.0 Liberation Sans +b |1.
+148.3 82.8 12.0 Liberation Sans +b |ОБЩИЕ
+193.4 82.8 12.0 Liberation Sans +b | 
+196.8 82.8 12.0 Liberation Sans +b |ПОЛОЖЕНИЯ
+111.2 97.1 11.0 Liberation Sans +b |Heading
+152.2 97.1 11.0 Liberation Sans +b | 
+155.3 97.1 11.0 Liberation Sans +b |1
+161.4 97.1 11.0 Liberation Sans +b | 
+164.4 97.1 11.0 Liberation Sans +b |is
+172.4 97.1 11.0 Liberation Sans +b | 
+175.4 97.1 11.0 Liberation Sans +b |not
+190.7 97.1 11.0 Liberation Sans +b | 
+193.8 97.1 11.0 Liberation Sans +b |numbered.
+246.4 97.1 11.0 Liberation Sans +b | 
+249.4 97.1 11.0 Liberation Sans +b |Why
+271.4 97.1 11.0 Liberation Sans +b | 
+274.5 97.1 11.0 Liberation Sans +b |not?
+35.4 111.1 11.0 Liberation Sans +b +i |Heading
+76.4 111.1 11.0 Liberation Sans +b +i | 
+79.5 111.1 11.0 Liberation Sans +b +i |2
+85.6 111.1 11.0 Liberation Sans +b +i | 
+88.7 111.1 11.0 Liberation Sans +b +i |is
+96.6 111.1 11.0 Liberation Sans +b +i | 
+99.7 111.1 11.0 Liberation Sans +b +i |not
+114.9 111.1 11.0 Liberation Sans +b +i | 
+118.0 111.1 11.0 Liberation Sans +b +i |numbered
+167.5 111.1 11.0 Liberation Sans +b +i | 
+170.6 111.1 11.0 Liberation Sans +b +i |–
+176.7 111.1 11.0 Liberation Sans +b +i | 
+179.8 111.1 11.0 Liberation Sans +b +i |why
+199.3 111.1 11.0 Liberation Sans +b +i | 
+202.4 111.1 11.0 Liberation Sans +b +i |not?

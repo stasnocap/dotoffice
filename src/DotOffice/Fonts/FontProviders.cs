@@ -140,8 +140,11 @@ internal static class FontDirectories
         foreach (var dir in directories)
         {
             if (!Directory.Exists(dir)) continue;
-            foreach (var file in Directory.EnumerateFiles(dir, "*.ttf", options)) yield return file;
-            foreach (var file in Directory.EnumerateFiles(dir, "*.ttc", options)) yield return file;
+            // Sorted: the order decides which family is the fallback, and file systems list files in different orders.
+            var files = Directory.EnumerateFiles(dir, "*.ttf", options).Concat(Directory.EnumerateFiles(dir, "*.ttc", options))
+                .Select(f => (Relative: Path.GetRelativePath(dir, f).Replace('\\', '/'), Full: f))
+                .OrderBy(f => f.Relative, StringComparer.Ordinal);
+            foreach (var file in files) yield return file.Full;
         }
     }
 }

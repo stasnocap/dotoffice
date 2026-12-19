@@ -2,12 +2,12 @@ pages 1
 
 page 1 595.3x841.9
 items 
-70.8 82.1 10.0 Noto Sans |This
-90.0 82.1 10.0 Noto Sans | 
-92.6 82.1 10.0 Noto Sans |is
-99.9 82.1 10.0 Noto Sans | 
-102.5 82.1 10.0 Noto Sans |a
-108.1 82.1 10.0 Noto Sans | 
-110.7 82.1 10.0 Noto Sans |symbol:
-147.4 82.1 10.0 Noto Sans | 
-150.0 82.1 10.0 Noto Sans |(
+70.8 79.9 10.0 Liberation Sans |This
+89.7 79.9 10.0 Liberation Sans | 
+92.5 79.9 10.0 Liberation Sans |is
+99.7 79.9 10.0 Liberation Sans | 
+102.5 79.9 10.0 Liberation Sans |a
+108.1 79.9 10.0 Liberation Sans | 
+110.9 79.9 10.0 Liberation Sans |symbol:
+145.3 79.9 10.0 Liberation Sans | 
+148.1 79.9 10.0 Liberation Sans |(

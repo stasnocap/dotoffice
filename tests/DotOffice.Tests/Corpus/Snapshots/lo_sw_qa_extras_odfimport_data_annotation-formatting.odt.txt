@@ -2,6 +2,6 @@ pages 1
 
 page 1 612.0x792.0
 items 
-36.0 67.5 12.0 Noto Sans |sampletext
-36.0 85.7 12.0 Noto Sans |Othertex
-86.3 85.7 12.0 Noto Sans |t
+36.0 64.9 12.0 Liberation Sans |sampletext
+36.0 78.7 12.0 Liberation Sans |Othertex
+82.0 78.7 12.0 Liberation Sans |t

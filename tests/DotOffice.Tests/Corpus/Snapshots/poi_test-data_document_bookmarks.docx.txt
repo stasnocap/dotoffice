@@ -2,25 +2,25 @@ pages 1
 
 page 1 612.0x792.0
 items Anchor=2 Line=1
-237.1 85.5 12.0 Noto Sans +b |Sample
-278.9 85.5 12.0 Noto Sans +b | 
-282.0 85.5 12.0 Noto Sans +b |Word
-312.8 85.5 12.0 Noto Sans +b | 
-315.9 85.5 12.0 Noto Sans +b |Document
-90.0 140.2 12.0 Noto Sans |This
-112.9 140.2 12.0 Noto Sans | 
-116.1 140.2 12.0 Noto Sans |is
-124.9 140.2 12.0 Noto Sans | 
-128.0 140.2 12.0 Noto Sans |a
-134.7 140.2 12.0 Noto Sans | 
-137.9 140.2 12.0 Noto Sans |sample
-178.8 140.2 12.0 Noto Sans | 
-181.9 140.2 12.0 Noto Sans |Microsoft
-235.4 140.2 12.0 Noto Sans | 
-238.5 140.2 12.0 Noto Sans |Word
-269.2 140.2 12.0 Noto Sans | 
-272.4 140.2 12.0 Noto Sans |Document
-331.3 140.2 12.0 Noto Sans | 
-334.4 140.2 12.0 Noto Sans |having
-372.5 140.2 12.0 Noto Sans | 
-375.7 140.2 12.0 Noto Sans |bookmarks.
+240.6 82.9 12.0 Liberation Sans +b |Sample
+281.3 82.9 12.0 Liberation Sans +b | 
+284.7 82.9 12.0 Liberation Sans +b |Word
+313.3 82.9 12.0 Liberation Sans +b | 
+316.7 82.9 12.0 Liberation Sans +b |Document
+90.0 124.3 12.0 Liberation Sans |This
+112.7 124.3 12.0 Liberation Sans | 
+116.0 124.3 12.0 Liberation Sans |is
+124.7 124.3 12.0 Liberation Sans | 
+128.0 124.3 12.0 Liberation Sans |a
+134.7 124.3 12.0 Liberation Sans | 
+138.0 124.3 12.0 Liberation Sans |sample
+176.7 124.3 12.0 Liberation Sans | 
+180.0 124.3 12.0 Liberation Sans |Microsoft
+228.7 124.3 12.0 Liberation Sans | 
+232.0 124.3 12.0 Liberation Sans |Word
+260.7 124.3 12.0 Liberation Sans | 
+264.0 124.3 12.0 Liberation Sans |Document
+318.7 124.3 12.0 Liberation Sans | 
+322.1 124.3 12.0 Liberation Sans |having
+357.4 124.3 12.0 Liberation Sans | 
+360.8 124.3 12.0 Liberation Sans |bookmarks.

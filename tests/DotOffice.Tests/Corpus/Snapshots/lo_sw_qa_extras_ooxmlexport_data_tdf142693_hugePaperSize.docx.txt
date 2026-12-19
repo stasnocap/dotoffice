@@ -2,10 +2,10 @@ pages 1
 
 page 1 4518.4x5218.6
 items 
-56.7 70.2 12.0 Noto Sans |Huge
-87.2 70.2 12.0 Noto Sans | 
-90.3 70.2 12.0 Noto Sans |paper
-123.5 70.2 12.0 Noto Sans | 
-126.6 70.2 12.0 Noto Sans |size
-147.9 70.2 12.0 Noto Sans | 
-151.0 70.2 12.0 Noto Sans |here
+56.7 67.6 12.0 Liberation Sans |Huge
+85.4 67.6 12.0 Liberation Sans | 
+88.7 67.6 12.0 Liberation Sans |paper
+119.4 67.6 12.0 Liberation Sans | 
+122.7 67.6 12.0 Liberation Sans |size
+144.1 67.6 12.0 Liberation Sans | 
+147.4 67.6 12.0 Liberation Sans |here
