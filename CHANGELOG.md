@@ -4,10 +4,15 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.1.0-preview.4] - 2026-12-19
+
 ### Added
 - `FontCollection.AddDirectory` and the installed-font index also read `.otf` (CFF) fonts, after all `.ttf`/`.ttc` files, so a family that exists both ways keeps its TrueType faces.
 - Symbol packages (`.snupkg`) with SourceLink, so a debugger can step into DotOffice.
 - A versioning and support policy (README) and SECURITY.md; ODF, DOC and XLS input are marked preview.
+
+### Fixed
+- A damaged XLS workbook's error names the record, offset and sheet where reading stopped.
 
 ## [0.1.0-preview.3] - 2026-12-19
 
@@ -57,7 +62,8 @@ First preview.
 - ODS, ODT, ODP (and flat ODF), XLS (BIFF8) and DOC (Word 97-2003): first versions.
 - Pure managed code with font embedding and subsetting, OpenType shaping for complex scripts, and font substitution with warnings.
 
-[Unreleased]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.3...HEAD
+[Unreleased]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.4...HEAD
+[0.1.0-preview.4]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.3...0.1.0-preview.4
 [0.1.0-preview.3]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.2...0.1.0-preview.3
 [0.1.0-preview.2]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.1...0.1.0-preview.2
 [0.1.0-preview.1]: https://github.com/stasnocap/dotoffice/releases/tag/0.1.0-preview.1
