@@ -4,6 +4,10 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- Symbol packages (`.snupkg`) with SourceLink, so a debugger can step into DotOffice.
+- A versioning and support policy (README) and SECURITY.md; ODF, DOC and XLS input are marked preview.
+
 ## [0.1.0-preview.3] - 2026-12-19
 
 ### Breaking
