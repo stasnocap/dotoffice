@@ -35,7 +35,7 @@ internal static class XlsxStyles
 {
     /// <summary>The cell formats of a workbook plus the color resolver that rich-text runs share with them.</summary>
     public sealed record Result(List<CellFormat> Formats, Func<XElement?, Color?> Resolve, List<Dxf> Dxfs, IReadOnlyList<Color?> Palette, Func<XElement, Dxf> ReadInlineDxf,
-        IReadOnlyDictionary<string, IReadOnlyList<(string Type, int DxfId)>>? PivotStyles = null);
+        IReadOnlyDictionary<string, IReadOnlyList<(string Type, int DxfId)>>? PivotStyles = null, RunProperties? DefaultFont = null);
 
     public static Result Read(XmlReader reader, DmlTheme theme, IConversionWarningSink? warnings)
     {
@@ -118,7 +118,7 @@ internal static class XlsxStyles
             pivotStyles[styleName] = Children(style, "tableStyleElement")
                 .Select(e => ((string?)e.Attribute("type") ?? "", Int(e, "dxfId") ?? -1)).Where(e => e.Item1.Length > 0 && e.Item2 >= 0).ToList();
         }
-        return new Result(formats, Resolve, dxfs, palette, d => ReadDxf(d, numberFormats, Resolve), pivotStyles);
+        return new Result(formats, Resolve, dxfs, palette, d => ReadDxf(d, numberFormats, Resolve), pivotStyles, fonts.FirstOrDefault());
     }
 
     private static Dxf ReadDxf(XElement dxf, Dictionary<int, string> numberFormats, Func<XElement?, Color?> resolve)

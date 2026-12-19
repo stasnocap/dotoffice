@@ -509,11 +509,33 @@ internal sealed partial class SheetLayoutEngine
 
         public void Run()
         {
+            AdjustColumnWidthsToSubstituteFont();
             foreach (var merge in _sheet.Merges) _anchors[(merge.FirstRow, merge.FirstColumn)] = merge;
             // Each print area is printed as its own page set (Excel starts a new page for every area).
             if (_setup.PrintAreas.Count == 0) RunRange(null);
             else foreach (var area in _setup.PrintAreas) RunRange(area);
             if (_setup.Comments != CommentPrinting.None && _sheet.Comments.Count > 0) EmitCommentPages();
+        }
+
+        /// <summary>
+        /// Excel measures column widths in digits of the Normal style's font. When that font is missing, it measures them
+        /// with the font it uses instead, so columns get wider (or narrower) with the text: Arial in place of Aptos Narrow
+        /// draws a digit 8 pixels wide, not 7, and dates that fill a column would otherwise show as ####.
+        /// </summary>
+        private void AdjustColumnWidthsToSubstituteFont()
+        {
+            if (_sheet.DefaultFont is not { } font) return;
+            var resolved = _engine._fonts.ForCharacter(font, '0');
+            if (!resolved.IsSubstitute) return;
+            var face = resolved.Font;
+            double digit = face.GetAdvanceWidth(face.GetGlyphId('0')) / (double)face.UnitsPerEm * font.FontSize * 96 / 72;
+            int pixels = (int)Math.Round(digit, MidpointRounding.AwayFromZero);
+            if (pixels is 7 or < 1 or > 40) return;
+            double scale = pixels / 7.0;
+            foreach (var column in _sheet.ColumnWidths.Keys.ToList())
+                _sheet.ColumnWidths[column] = Math.Round(_sheet.ColumnWidths[column] / 0.75 * scale) * 0.75;
+            _sheet.DefaultColumnWidth = Math.Round(_sheet.DefaultColumnWidth / 0.75 * scale) * 0.75;
+            _sheet.DefaultFont = null; // adjusted once
         }
 
         /// <summary>
@@ -1404,6 +1426,21 @@ internal sealed partial class SheetLayoutEngine
             items.Add(new PopItem());
         }
 
+        /// <summary>
+        /// The width Excel gives a number when it decides whether it fits: on screen, at 96 dpi, where every character is a
+        /// whole number of pixels after hinting (a Calibri 11 digit is 7 pixels, not 7.43, and a slash 5, not 5.66). Measured in points.
+        /// </summary>
+        private double ScreenWidth(string text, RunProperties font)
+        {
+            double pixels = 0;
+            foreach (var rune in text.EnumerateRunes())
+            {
+                var face = _engine._fonts.ForCharacter(font, rune.Value).Font;
+                pixels += Math.Floor(face.GetAdvanceWidth(face.GetGlyphId(rune.Value)) / (double)face.UnitsPerEm * font.FontSize * 96 / 72 + 0.25);
+            }
+            return pixels * 0.75;
+        }
+
         private void EmitText(Cell cell, int row, int column, double x, double y, double width, double height, bool merged, List<int> columns, List<LayoutItem> items)
         {
             if (cell.Text.Length == 0) return;
@@ -1421,7 +1458,7 @@ internal sealed partial class SheetLayoutEngine
             if (!merged && _blocks.TryGetValue((row, column), out var cached)) block = cached;
             else block = _engine.BuildBlock(cell, text, textWidth);
 
-            if (cell.Kind == CellValueKind.Number && block.Width > textWidth + Epsilon)
+            if (cell.Kind == CellValueKind.Number && block.Width > textWidth + Epsilon && ScreenWidth(text, style.Font) > textWidth + Epsilon)
             {
                 // Numbers never spill: show as many '#' as fit.
                 var hash = _engine._fonts.ForCharacter(style.Font, '#');
@@ -1490,6 +1527,9 @@ internal sealed partial class SheetLayoutEngine
                         ParagraphAlignment.Center => (left + right) / 2 - w / 2,
                         _ => left,
                     };
+                    // A number Excel shows although it is a little wider than the space between the paddings uses them.
+                    if (cell.Kind == CellValueKind.Number && (x0 < x || x0 + w > x + width))
+                        x0 = w <= width ? Math.Clamp(x0, x, x + width - w) : x + (width - w) / 2;
                 }
                 _engine.EmitLine(line, x0, baseline, clipLeft, clipRight, items);
             }

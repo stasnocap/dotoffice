@@ -2,14 +2,14 @@ pages 2
 
 page 1 595.3x841.9
 items Rect=2
-90.3 65.1 11.0 Liberation Sans |1
-138.3 65.1 11.0 Liberation Sans |2
-90.3 80.1 11.0 Liberation Sans |2
-138.3 80.1 11.0 Liberation Sans |1
+97.0 65.1 11.0 Liberation Sans |1
+151.8 65.1 11.0 Liberation Sans |2
+97.0 80.1 11.0 Liberation Sans |2
+151.8 80.1 11.0 Liberation Sans |1
 
 page 2 612.0x792.0
 items 
-90.3 65.1 11.0 Liberation Sans |1
-138.3 65.1 11.0 Liberation Sans |0
-90.3 80.1 11.0 Liberation Sans |0
-138.3 80.1 11.0 Liberation Sans |1
+97.0 65.1 11.0 Liberation Sans |1
+151.8 65.1 11.0 Liberation Sans |0
+97.0 80.1 11.0 Liberation Sans |0
+151.8 80.1 11.0 Liberation Sans |1

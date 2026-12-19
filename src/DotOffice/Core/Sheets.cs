@@ -67,6 +67,12 @@ internal sealed class Worksheet(string name)
 
     public double DefaultColumnWidth { get; set; } = 48.75;
 
+    /// <summary>
+    /// The font of the workbook's Normal style, whose digit width column widths are measured in, or null when unknown.
+    /// Widths are read for a 7-pixel digit (Calibri, Aptos Narrow 11 or Arial 10).
+    /// </summary>
+    public RunProperties? DefaultFont { get; set; }
+
     public double DefaultRowHeight { get; set; } = 15;
 
     public List<CellRange> Merges { get; } = [];

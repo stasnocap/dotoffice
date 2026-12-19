@@ -160,6 +160,33 @@ public class SheetLayoutTests
     }
 
     [Fact]
+    public void A_number_that_fits_in_whole_screen_pixels_is_shown_as_Excel_shows_it()
+    {
+        // Noto Sans 10 draws a digit 7.63 pixels wide, which Excel's screen measure counts as 7: eight digits are 61 pixels
+        // (45.8 pt) exactly but 56 (42 pt) on screen, and the cell leaves 42 pt for text.
+        var sheet = Sheet((0, 0, Number("12345678")));
+        sheet.ColumnWidths[0] = 46;
+        Assert.Equal("12345678", PageText(Layout(sheet).Pages[0]));
+    }
+
+    [Fact]
+    public void Columns_are_measured_in_digits_of_the_font_that_replaces_a_missing_default_font()
+    {
+        // Noto Sans 11 in place of the missing Aptos Narrow: a digit is 8 pixels, not 7, so every column is 8/7 as wide.
+        var sheet = Sheet((0, 0, Text("a")), (0, 1, Text("b")));
+        sheet.ColumnWidths[0] = 63; // 84 pixels
+        sheet.DefaultFont = new RunProperties { FontFamily = "Aptos Narrow", FontSize = 11 };
+        var b = Layout(sheet).Pages[0].Items.OfType<TextItem>().Single(t => t.Text == "b");
+        Assert.Equal(sheet.PageSetup.Margins.Left + 96 * 0.75 + 2, b.X, 1);
+
+        var installed = Sheet((0, 0, Text("a")), (0, 1, Text("b")));
+        installed.ColumnWidths[0] = 63;
+        installed.DefaultFont = new RunProperties { FontFamily = "Noto Sans", FontSize = 11 };
+        var same = Layout(installed).Pages[0].Items.OfType<TextItem>().Single(t => t.Text == "b");
+        Assert.Equal(installed.PageSetup.Margins.Left + 63 + 2, same.X, 1);
+    }
+
+    [Fact]
     public void Numbers_that_do_not_fit_show_hashes()
     {
         var sheet = Sheet((0, 0, Number("123456789012")));

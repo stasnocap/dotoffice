@@ -82,7 +82,7 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
                 continue;
             }
 
-            var sheet = new Worksheet(entry.Name) { Visibility = entry.Visibility };
+            var sheet = new Worksheet(entry.Name) { Visibility = entry.Visibility, DefaultFont = _defaultFont };
             _sheetWarnings.Clear();
             _conditional = new CfSheet();
             int position = index;
@@ -263,7 +263,10 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
         _palette = table.Palette;
         _readInlineDxf = table.ReadInlineDxf;
         _pivotStyles = table.PivotStyles;
+        _defaultFont = table.DefaultFont;
     }
+
+    private RunProperties? _defaultFont;
 
     private IReadOnlyDictionary<string, IReadOnlyList<(string Type, int DxfId)>>? _pivotStyles;
 

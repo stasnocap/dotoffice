@@ -1,509 +1,509 @@
 pages 4
 
 page 1 612.0x792.0
-items Image=1 Line=289 Pop=1 Push=1 Rect=46
-355.7 106.3 14.0 Liberation Sans +b |SP
-374.4 106.3 14.0 Liberation Sans +b | 
-378.3 106.3 14.0 Liberation Sans +b |Targets
-62.0 129.8 9.0 Liberation Sans |E00
-78.0 129.8 9.0 Liberation Sans | 
-80.5 129.8 9.0 Liberation Sans |-
-83.5 129.8 9.0 Liberation Sans | 
-86.0 129.8 9.0 Liberation Sans |Europe
-180.6 174.8 8.0 Liberation Sans |2012
-198.4 174.8 8.0 Liberation Sans | 
-200.6 174.8 8.0 Liberation Sans |Actual
-382.9 174.8 8.0 Liberation Sans |2013
-400.7 174.8 8.0 Liberation Sans | 
-402.9 174.8 8.0 Liberation Sans |Plan
+items Image=1 Line=227 Pop=1 Push=1 Rect=46
+371.9 106.3 14.0 Liberation Sans +b |SP
+390.5 106.3 14.0 Liberation Sans +b | 
+394.4 106.3 14.0 Liberation Sans +b |Targets
+62.8 129.8 9.0 Liberation Sans |E00
+78.8 129.8 9.0 Liberation Sans | 
+81.3 129.8 9.0 Liberation Sans |-
+84.3 129.8 9.0 Liberation Sans | 
+86.8 129.8 9.0 Liberation Sans |Europe
+201.2 174.8 8.0 Liberation Sans |2012
+219.0 174.8 8.0 Liberation Sans | 
+221.3 174.8 8.0 Liberation Sans |Actual
+400.5 174.8 8.0 Liberation Sans |2013
+418.3 174.8 8.0 Liberation Sans | 
+420.5 174.8 8.0 Liberation Sans |Plan
 56.0 190.5 10.0 Liberation Sans |Sales
 81.0 190.5 10.0 Liberation Sans | 
 83.8 190.5 10.0 Liberation Sans |Objectives
-177.5 191.3 8.0 Liberation Sans |Saldi
-195.3 191.3 8.0 Liberation Sans | 
-197.5 191.3 8.0 Liberation Sans |originari
-286.9 191.3 8.0 Liberation Sans |Var.
-301.5 191.3 8.0 Liberation Sans | 
-303.8 191.3 8.0 Liberation Sans |%
-343.1 191.3 8.0 Liberation Sans |Indexed
-425.1 191.3 8.0 Liberation Sans |Adj.
-492.4 191.3 8.0 Liberation Sans |Preview
-62.0 209.1 8.0 Liberation Sans |Gross
-83.3 209.1 8.0 Liberation Sans | 
-85.6 209.1 8.0 Liberation Sans |Revenues
-201.0 207.0 8.0 Liberation Sans |100,654,051
-312.0 207.0 8.0 Liberation Sans |25%
-338.3 207.0 8.0 Liberation Sans |125,817,564
-452.8 207.0 8.0 Liberation Sans |15,000
-487.5 207.0 8.0 Liberation Sans |125,832,564
-62.0 224.1 8.0 Liberation Sans |Costo
-82.9 224.1 8.0 Liberation Sans | 
-85.1 224.1 8.0 Liberation Sans |del
-95.8 224.1 8.0 Liberation Sans | 
-98.0 224.1 8.0 Liberation Sans |venduto
-205.5 222.0 8.0 Liberation Sans |50,794,915
-316.4 222.0 8.0 Liberation Sans |2%
-342.7 222.0 8.0 Liberation Sans |51,556,839
-457.2 222.0 8.0 Liberation Sans |7,000
-492.0 222.0 8.0 Liberation Sans |51,563,839
-62.0 237.0 8.0 Liberation Sans +b |Primo
-82.9 237.0 8.0 Liberation Sans +b | 
-85.1 237.0 8.0 Liberation Sans +b |Margine
-205.5 237.0 8.0 Liberation Sans +b |49,859,136
-312.0 237.0 8.0 Liberation Sans +b |49%
-342.7 237.0 8.0 Liberation Sans +b |74,260,725
-457.2 237.0 8.0 Liberation Sans +b |8,000
-492.0 237.0 8.0 Liberation Sans +b |74,268,725
-180.6 268.5 8.0 Liberation Sans |2012
-198.4 268.5 8.0 Liberation Sans | 
-200.6 268.5 8.0 Liberation Sans |Actual
-382.9 268.5 8.0 Liberation Sans |2013
-400.7 268.5 8.0 Liberation Sans | 
-402.9 268.5 8.0 Liberation Sans |Plan
+198.1 191.3 8.0 Liberation Sans |Saldi
+215.9 191.3 8.0 Liberation Sans | 
+218.2 191.3 8.0 Liberation Sans |originari
+321.4 191.3 8.0 Liberation Sans |Var.
+336.0 191.3 8.0 Liberation Sans | 
+338.3 191.3 8.0 Liberation Sans |%
+385.9 191.3 8.0 Liberation Sans |Indexed
+478.4 191.3 8.0 Liberation Sans |Adj.
+62.8 209.1 8.0 Liberation Sans |Gross
+84.1 209.1 8.0 Liberation Sans | 
+86.3 209.1 8.0 Liberation Sans |Revenues
+228.0 207.0 8.0 Liberation Sans |100,654,051
+351.0 207.0 8.0 Liberation Sans |25%
+384.8 207.0 8.0 Liberation Sans |125,817,564
+512.8 207.0 8.0 Liberation Sans |15,000
+62.8 224.1 8.0 Liberation Sans |Costo
+83.6 224.1 8.0 Liberation Sans | 
+85.9 224.1 8.0 Liberation Sans |del
+96.5 224.1 8.0 Liberation Sans | 
+98.8 224.1 8.0 Liberation Sans |venduto
+232.5 222.0 8.0 Liberation Sans |50,794,915
+355.4 222.0 8.0 Liberation Sans |2%
+389.2 222.0 8.0 Liberation Sans |51,556,839
+517.2 222.0 8.0 Liberation Sans |7,000
+62.8 237.0 8.0 Liberation Sans +b |Primo
+83.6 237.0 8.0 Liberation Sans +b | 
+85.9 237.0 8.0 Liberation Sans +b |Margine
+232.5 237.0 8.0 Liberation Sans +b |49,859,136
+351.0 237.0 8.0 Liberation Sans +b |49%
+389.2 237.0 8.0 Liberation Sans +b |74,260,725
+517.2 237.0 8.0 Liberation Sans +b |8,000
+201.2 268.5 8.0 Liberation Sans |2012
+219.0 268.5 8.0 Liberation Sans | 
+221.3 268.5 8.0 Liberation Sans |Actual
+400.5 268.5 8.0 Liberation Sans |2013
+418.3 268.5 8.0 Liberation Sans | 
+420.5 268.5 8.0 Liberation Sans |Plan
 56.0 283.9 10.0 Liberation Sans |Operating
 99.9 283.9 10.0 Liberation Sans | 
 102.7 283.9 10.0 Liberation Sans |Objectives
-177.5 287.4 8.0 Liberation Sans |Saldi
-195.3 287.4 8.0 Liberation Sans | 
-197.5 287.4 8.0 Liberation Sans |originari
-286.9 287.4 8.0 Liberation Sans |Var.
-301.5 287.4 8.0 Liberation Sans | 
-303.8 287.4 8.0 Liberation Sans |%
-343.1 287.4 8.0 Liberation Sans |Indexed
-425.1 287.4 8.0 Liberation Sans |Adj.
-492.4 287.4 8.0 Liberation Sans |Preview
-62.0 306.4 8.0 Liberation Sans |Sconto
-209.9 305.1 8.0 Liberation Sans |7,371,418
-316.4 305.1 8.0 Liberation Sans |5%
-347.2 305.1 8.0 Liberation Sans |7,739,989
-496.4 305.1 8.0 Liberation Sans |7,739,989
-62.0 321.4 8.0 Liberation Sans |Costi
-80.2 321.4 8.0 Liberation Sans | 
-82.4 321.4 8.0 Liberation Sans |di
-88.7 321.4 8.0 Liberation Sans | 
-90.9 321.4 8.0 Liberation Sans |promozione/
-134.9 321.4 8.0 Liberation Sans |pubbl
-209.9 319.4 8.0 Liberation Sans |1,375,300
-316.4 319.4 8.0 Liberation Sans |5%
-347.2 319.4 8.0 Liberation Sans |1,444,065
-496.4 319.4 8.0 Liberation Sans |1,444,065
-62.0 336.4 8.0 Liberation Sans |Assicurazioni
-209.9 334.4 8.0 Liberation Sans |1,502,142
-312.0 334.4 8.0 Liberation Sans |10%
-347.2 334.4 8.0 Liberation Sans |1,652,357
-496.4 334.4 8.0 Liberation Sans |1,652,357
-62.0 351.4 8.0 Liberation Sans |Energia
-89.6 351.4 8.0 Liberation Sans | 
-91.8 351.4 8.0 Liberation Sans |elettrica
-205.5 349.4 8.0 Liberation Sans |10,974,444
-316.4 349.4 8.0 Liberation Sans |4%
-342.7 349.4 8.0 Liberation Sans |11,413,422
-492.0 349.4 8.0 Liberation Sans |11,413,422
-62.0 366.4 8.0 Liberation Sans |Ammortamenti
-114.0 366.4 8.0 Liberation Sans | 
-116.2 366.4 8.0 Liberation Sans |immobilizz
-221.0 364.4 8.0 Liberation Sans |75,865
-316.4 364.4 8.0 Liberation Sans |2%
-358.3 364.4 8.0 Liberation Sans |77,383
-507.5 364.4 8.0 Liberation Sans |77,383
-62.0 381.4 8.0 Liberation Sans |Ammortamenti
-114.0 381.4 8.0 Liberation Sans | 
-116.2 381.4 8.0 Liberation Sans |immobilizz
-216.6 379.4 8.0 Liberation Sans |243,492
-316.4 379.4 8.0 Liberation Sans |3%
-353.8 379.4 8.0 Liberation Sans |250,796
-503.1 379.4 8.0 Liberation Sans |250,796
-62.0 396.4 8.0 Liberation Sans |Accantonamenti
-119.4 396.4 8.0 Liberation Sans | 
-121.6 396.4 8.0 Liberation Sans |a
-126.0 396.4 8.0 Liberation Sans | 
-128.3 396.4 8.0 Liberation Sans |fondi
-221.0 394.4 8.0 Liberation Sans |32,337
-316.4 394.4 8.0 Liberation Sans |2%
-358.3 394.4 8.0 Liberation Sans |32,984
-507.5 394.4 8.0 Liberation Sans |32,984
-62.0 411.4 8.0 Liberation Sans |Altri
-75.8 411.4 8.0 Liberation Sans | 
-78.0 411.4 8.0 Liberation Sans |costi
-94.4 411.4 8.0 Liberation Sans | 
-96.7 411.4 8.0 Liberation Sans |generali
-125.1 411.4 8.0 Liberation Sans | 
-127.4 411.4 8.0 Liberation Sans |e
-131.8 411.4 8.0 Liberation Sans | 
-134.0 411.4 8.0 Liberation Sans |comm
-216.6 409.4 8.0 Liberation Sans |337,358
-316.4 409.4 8.0 Liberation Sans |1%
-353.8 409.4 8.0 Liberation Sans |340,732
-503.1 409.4 8.0 Liberation Sans |340,732
-62.0 424.4 8.0 Liberation Sans |Costi
-80.2 424.4 8.0 Liberation Sans | 
-82.4 424.4 8.0 Liberation Sans |Information
-122.5 424.4 8.0 Liberation Sans | 
-124.7 424.4 8.0 Liberation Sans |Tecnolo
-225.5 424.4 8.0 Liberation Sans |4,855
-316.4 424.4 8.0 Liberation Sans |1%
-362.7 424.4 8.0 Liberation Sans |4,903
-512.0 424.4 8.0 Liberation Sans |4,903
-62.0 441.4 8.0 Liberation Sans +b |Operating
-97.1 441.4 8.0 Liberation Sans +b | 
-99.4 441.4 8.0 Liberation Sans +b |Expenses
-205.5 439.4 8.0 Liberation Sans +b |21,917,212
-316.4 439.4 8.0 Liberation Sans +b |1%
-342.7 439.4 8.0 Liberation Sans +b |22,956,631
-472.8 439.4 8.0 Liberation Sans +b |0
-492.0 439.4 8.0 Liberation Sans +b |22,956,631
-180.6 472.8 8.0 Liberation Sans |2012
-198.4 472.8 8.0 Liberation Sans | 
-200.6 472.8 8.0 Liberation Sans |Actual
-382.9 472.8 8.0 Liberation Sans |2013
-400.7 472.8 8.0 Liberation Sans | 
-402.9 472.8 8.0 Liberation Sans |Plan
-177.5 491.9 8.0 Liberation Sans |Saldi
-195.3 491.9 8.0 Liberation Sans | 
-197.5 491.9 8.0 Liberation Sans |originari
-286.9 491.9 8.0 Liberation Sans |Var.
-301.5 491.9 8.0 Liberation Sans | 
-303.8 491.9 8.0 Liberation Sans |%
-343.1 491.9 8.0 Liberation Sans |Indexed
-425.1 491.9 8.0 Liberation Sans |Adj.
-492.4 491.9 8.0 Liberation Sans |Preview
-62.0 510.4 8.0 Liberation Sans |Wages
-86.9 510.4 8.0 Liberation Sans | 
-89.1 510.4 8.0 Liberation Sans |&
-94.5 510.4 8.0 Liberation Sans | 
-96.7 510.4 8.0 Liberation Sans |Salaries
-209.9 508.0 8.0 Liberation Sans |5,239,772
-312.0 508.0 8.0 Liberation Sans |13%
-347.2 508.0 8.0 Liberation Sans |5,920,943
-496.4 508.0 8.0 Liberation Sans |5,920,943
-62.0 525.4 8.0 Liberation Sans |Bonus
-84.7 525.4 8.0 Liberation Sans | 
-86.9 525.4 8.0 Liberation Sans |&
-92.2 525.4 8.0 Liberation Sans | 
-94.5 525.4 8.0 Liberation Sans |Commissions
-216.6 523.4 8.0 Liberation Sans |594,596
-316.4 523.4 8.0 Liberation Sans |5%
-353.8 523.4 8.0 Liberation Sans |624,326
-503.1 523.4 8.0 Liberation Sans |624,326
-62.0 540.4 8.0 Liberation Sans |Taxes
-83.8 540.4 8.0 Liberation Sans | 
-86.0 540.4 8.0 Liberation Sans |&
-91.3 540.4 8.0 Liberation Sans |  
-95.8 540.4 8.0 Liberation Sans |Insurance
-221.0 538.4 8.0 Liberation Sans |44,207
-316.4 538.4 8.0 Liberation Sans |2%
-358.3 538.4 8.0 Liberation Sans |45,091
-457.2 538.4 8.0 Liberation Sans |2,000
-507.5 538.4 8.0 Liberation Sans |47,091
-62.0 555.4 8.0 Liberation Sans |Pensions
-216.6 553.4 8.0 Liberation Sans |457,110
-316.4 553.4 8.0 Liberation Sans |1%
-353.8 553.4 8.0 Liberation Sans |461,681
-503.1 553.4 8.0 Liberation Sans |461,681
-62.0 568.4 8.0 Liberation Sans +b |HR
-73.6 568.4 8.0 Liberation Sans +b | 
-75.8 568.4 8.0 Liberation Sans +b |Expenses
-209.9 568.4 8.0 Liberation Sans +b |6,335,685
-312.0 568.4 8.0 Liberation Sans +b |21%
-347.2 568.4 8.0 Liberation Sans +b |7,052,040
-457.2 568.4 8.0 Liberation Sans +b |2,000
-496.4 568.4 8.0 Liberation Sans +b |7,054,040
+198.1 287.4 8.0 Liberation Sans |Saldi
+215.9 287.4 8.0 Liberation Sans | 
+218.2 287.4 8.0 Liberation Sans |originari
+321.4 287.4 8.0 Liberation Sans |Var.
+336.0 287.4 8.0 Liberation Sans | 
+338.3 287.4 8.0 Liberation Sans |%
+385.9 287.4 8.0 Liberation Sans |Indexed
+478.4 287.4 8.0 Liberation Sans |Adj.
+62.8 306.4 8.0 Liberation Sans |Sconto
+236.9 305.1 8.0 Liberation Sans |7,371,418
+355.4 305.1 8.0 Liberation Sans |5%
+393.7 305.1 8.0 Liberation Sans |7,739,989
+62.8 321.4 8.0 Liberation Sans |Costi
+81.0 321.4 8.0 Liberation Sans | 
+83.2 321.4 8.0 Liberation Sans |di
+89.4 321.4 8.0 Liberation Sans | 
+91.6 321.4 8.0 Liberation Sans |promozione/
+135.7 321.4 8.0 Liberation Sans |pubblicità
+236.9 319.4 8.0 Liberation Sans |1,375,300
+355.4 319.4 8.0 Liberation Sans |5%
+393.7 319.4 8.0 Liberation Sans |1,444,065
+62.8 336.4 8.0 Liberation Sans |Assicurazioni
+236.9 334.4 8.0 Liberation Sans |1,502,142
+351.0 334.4 8.0 Liberation Sans |10%
+393.7 334.4 8.0 Liberation Sans |1,652,357
+62.8 351.4 8.0 Liberation Sans |Energia
+90.3 351.4 8.0 Liberation Sans | 
+92.5 351.4 8.0 Liberation Sans |elettrica
+232.5 349.4 8.0 Liberation Sans |10,974,444
+355.4 349.4 8.0 Liberation Sans |4%
+389.2 349.4 8.0 Liberation Sans |11,413,422
+62.8 366.4 8.0 Liberation Sans |Ammortamenti
+114.8 366.4 8.0 Liberation Sans | 
+117.0 366.4 8.0 Liberation Sans |immobilizzazio
+248.0 364.4 8.0 Liberation Sans |75,865
+355.4 364.4 8.0 Liberation Sans |2%
+404.8 364.4 8.0 Liberation Sans |77,383
+62.8 381.4 8.0 Liberation Sans |Ammortamenti
+114.8 381.4 8.0 Liberation Sans | 
+117.0 381.4 8.0 Liberation Sans |immobilizzazio
+243.6 379.4 8.0 Liberation Sans |243,492
+355.4 379.4 8.0 Liberation Sans |3%
+400.3 379.4 8.0 Liberation Sans |250,796
+62.8 396.4 8.0 Liberation Sans |Accantonamenti
+120.1 396.4 8.0 Liberation Sans | 
+122.3 396.4 8.0 Liberation Sans |a
+126.8 396.4 8.0 Liberation Sans | 
+129.0 396.4 8.0 Liberation Sans |fondi
+248.0 394.4 8.0 Liberation Sans |32,337
+355.4 394.4 8.0 Liberation Sans |2%
+404.8 394.4 8.0 Liberation Sans |32,984
+62.8 411.4 8.0 Liberation Sans |Altri
+76.5 411.4 8.0 Liberation Sans | 
+78.8 411.4 8.0 Liberation Sans |costi
+95.2 411.4 8.0 Liberation Sans | 
+97.4 411.4 8.0 Liberation Sans |generali
+125.9 411.4 8.0 Liberation Sans | 
+128.1 411.4 8.0 Liberation Sans |e
+132.6 411.4 8.0 Liberation Sans | 
+134.8 411.4 8.0 Liberation Sans |commerci
+243.6 409.4 8.0 Liberation Sans |337,358
+355.4 409.4 8.0 Liberation Sans |1%
+400.3 409.4 8.0 Liberation Sans |340,732
+62.8 424.4 8.0 Liberation Sans |Costi
+81.0 424.4 8.0 Liberation Sans | 
+83.2 424.4 8.0 Liberation Sans |Information
+123.2 424.4 8.0 Liberation Sans | 
+125.4 424.4 8.0 Liberation Sans |Tecnology
+252.5 424.4 8.0 Liberation Sans |4,855
+355.4 424.4 8.0 Liberation Sans |1%
+409.2 424.4 8.0 Liberation Sans |4,903
+62.8 441.4 8.0 Liberation Sans +b |Operating
+97.9 441.4 8.0 Liberation Sans +b | 
+100.1 441.4 8.0 Liberation Sans +b |Expenses
+232.5 439.4 8.0 Liberation Sans +b |21,917,212
+355.4 439.4 8.0 Liberation Sans +b |1%
+389.2 439.4 8.0 Liberation Sans +b |22,956,631
+532.8 439.4 8.0 Liberation Sans +b |0
+201.2 472.8 8.0 Liberation Sans |2012
+219.0 472.8 8.0 Liberation Sans | 
+221.3 472.8 8.0 Liberation Sans |Actual
+400.5 472.8 8.0 Liberation Sans |2013
+418.3 472.8 8.0 Liberation Sans | 
+420.5 472.8 8.0 Liberation Sans |Plan
+198.1 491.9 8.0 Liberation Sans |Saldi
+215.9 491.9 8.0 Liberation Sans | 
+218.2 491.9 8.0 Liberation Sans |originari
+321.4 491.9 8.0 Liberation Sans |Var.
+336.0 491.9 8.0 Liberation Sans | 
+338.3 491.9 8.0 Liberation Sans |%
+385.9 491.9 8.0 Liberation Sans |Indexed
+478.4 491.9 8.0 Liberation Sans |Adj.
+62.8 510.4 8.0 Liberation Sans |Wages
+87.6 510.4 8.0 Liberation Sans | 
+89.9 510.4 8.0 Liberation Sans |&
+95.2 510.4 8.0 Liberation Sans | 
+97.4 510.4 8.0 Liberation Sans |Salaries
+236.9 508.0 8.0 Liberation Sans |5,239,772
+351.0 508.0 8.0 Liberation Sans |13%
+393.7 508.0 8.0 Liberation Sans |5,920,943
+62.8 525.4 8.0 Liberation Sans |Bonus
+85.4 525.4 8.0 Liberation Sans | 
+87.7 525.4 8.0 Liberation Sans |&
+93.0 525.4 8.0 Liberation Sans | 
+95.2 525.4 8.0 Liberation Sans |Commissions
+243.6 523.4 8.0 Liberation Sans |594,596
+355.4 523.4 8.0 Liberation Sans |5%
+400.3 523.4 8.0 Liberation Sans |624,326
+62.8 540.4 8.0 Liberation Sans |Taxes
+84.5 540.4 8.0 Liberation Sans | 
+86.8 540.4 8.0 Liberation Sans |&
+92.1 540.4 8.0 Liberation Sans |  
+96.5 540.4 8.0 Liberation Sans |Insurance
+248.0 538.4 8.0 Liberation Sans |44,207
+355.4 538.4 8.0 Liberation Sans |2%
+404.8 538.4 8.0 Liberation Sans |45,091
+517.2 538.4 8.0 Liberation Sans |2,000
+62.8 555.4 8.0 Liberation Sans |Pensions
+243.6 553.4 8.0 Liberation Sans |457,110
+355.4 553.4 8.0 Liberation Sans |1%
+400.3 553.4 8.0 Liberation Sans |461,681
+62.8 568.4 8.0 Liberation Sans +b |HR
+74.3 568.4 8.0 Liberation Sans +b | 
+76.5 568.4 8.0 Liberation Sans +b |Expenses
+236.9 568.4 8.0 Liberation Sans +b |6,335,685
+351.0 568.4 8.0 Liberation Sans +b |21%
+393.7 568.4 8.0 Liberation Sans +b |7,052,040
+517.2 568.4 8.0 Liberation Sans +b |2,000
 
 page 2 612.0x792.0
-items Line=259 Rect=22
-291.1 129.8 9.0 Liberation Sans |View
-310.6 129.8 9.0 Liberation Sans | 
-313.1 129.8 9.0 Liberation Sans |SP
-325.1 129.8 9.0 Liberation Sans | 
-327.6 129.8 9.0 Liberation Sans |Investment
-371.6 129.8 9.0 Liberation Sans | 
-374.1 129.8 9.0 Liberation Sans |&
-380.1 129.8 9.0 Liberation Sans | 
-382.6 129.8 9.0 Liberation Sans |Loans
-310.1 144.8 9.0 Liberation Sans |View
-329.6 144.8 9.0 Liberation Sans | 
-332.1 144.8 9.0 Liberation Sans |Strategic
-367.6 144.8 9.0 Liberation Sans | 
-370.1 144.8 9.0 Liberation Sans |Plan
-292.5 174.8 8.0 Liberation Sans |2014
-310.3 174.8 8.0 Liberation Sans | 
-312.5 174.8 8.0 Liberation Sans |Plan
-79.7 191.3 8.0 Liberation Sans |Last
-94.9 191.3 8.0 Liberation Sans | 
-97.1 191.3 8.0 Liberation Sans |Saved
-178.1 191.3 8.0 Liberation Sans |Var.
-192.8 191.3 8.0 Liberation Sans | 
-195.0 191.3 8.0 Liberation Sans |%
-261.8 191.3 8.0 Liberation Sans |Indexed
-349.4 191.3 8.0 Liberation Sans |Adj.
-415.1 191.3 8.0 Liberation Sans |Preview
-99.0 207.0 8.0 Liberation Sans |125,832,564
-210.7 207.0 8.0 Liberation Sans |10%
-276.8 207.0 8.0 Liberation Sans |138,415,820
-423.0 207.0 8.0 Liberation Sans |138,415,820
-103.5 222.0 8.0 Liberation Sans |51,563,839
-215.2 222.0 8.0 Liberation Sans |2%
-281.2 222.0 8.0 Liberation Sans |52,595,115
-427.5 222.0 8.0 Liberation Sans |52,595,115
-103.5 237.0 8.0 Liberation Sans +b |74,268,725
-210.7 237.0 8.0 Liberation Sans +b |16%
-281.2 237.0 8.0 Liberation Sans +b |85,820,705
-382.8 237.0 8.0 Liberation Sans +b |0
-427.5 237.0 8.0 Liberation Sans +b |85,820,705
-292.5 268.5 8.0 Liberation Sans |2014
-310.3 268.5 8.0 Liberation Sans | 
-312.5 268.5 8.0 Liberation Sans |Plan
-79.7 287.4 8.0 Liberation Sans |Last
-94.9 287.4 8.0 Liberation Sans | 
-97.1 287.4 8.0 Liberation Sans |Saved
-178.1 287.4 8.0 Liberation Sans |Var.
-192.8 287.4 8.0 Liberation Sans | 
-195.0 287.4 8.0 Liberation Sans |%
-261.8 287.4 8.0 Liberation Sans |Indexed
-349.4 287.4 8.0 Liberation Sans |Adj.
-415.1 287.4 8.0 Liberation Sans |Preview
-107.9 305.1 8.0 Liberation Sans |7,739,989
-215.2 305.1 8.0 Liberation Sans |4%
-285.7 305.1 8.0 Liberation Sans |8,049,588
-431.9 305.1 8.0 Liberation Sans |8,049,588
-107.9 319.4 8.0 Liberation Sans |1,444,065
-215.2 319.4 8.0 Liberation Sans |2%
-285.7 319.4 8.0 Liberation Sans |1,472,946
-431.9 319.4 8.0 Liberation Sans |1,472,946
-107.9 334.4 8.0 Liberation Sans |1,652,357
-215.2 334.4 8.0 Liberation Sans |3%
-285.7 334.4 8.0 Liberation Sans |1,701,927
-431.9 334.4 8.0 Liberation Sans |1,701,927
-103.5 349.4 8.0 Liberation Sans |11,413,422
-215.2 349.4 8.0 Liberation Sans |3%
-281.2 349.4 8.0 Liberation Sans |11,755,825
-427.5 349.4 8.0 Liberation Sans |11,755,825
-119.0 364.4 8.0 Liberation Sans |77,384
-215.2 364.4 8.0 Liberation Sans |2%
-296.8 364.4 8.0 Liberation Sans |78,930
-443.0 364.4 8.0 Liberation Sans |78,930
-114.6 379.4 8.0 Liberation Sans |250,986
-215.2 379.4 8.0 Liberation Sans |1%
-292.3 379.4 8.0 Liberation Sans |253,304
-438.6 379.4 8.0 Liberation Sans |253,304
-119.0 394.4 8.0 Liberation Sans |32,984
-215.2 394.4 8.0 Liberation Sans |4%
-296.8 394.4 8.0 Liberation Sans |34,303
-443.0 394.4 8.0 Liberation Sans |34,303
-114.6 409.4 8.0 Liberation Sans |340,732
-215.2 409.4 8.0 Liberation Sans |2%
-292.3 409.4 8.0 Liberation Sans |347,547
-438.6 409.4 8.0 Liberation Sans |347,547
-123.5 424.4 8.0 Liberation Sans |4,903
-215.2 424.4 8.0 Liberation Sans |1%
-301.2 424.4 8.0 Liberation Sans |4,953
-447.5 424.4 8.0 Liberation Sans |4,953
-103.5 439.4 8.0 Liberation Sans +b |22,956,822
-215.2 439.4 8.0 Liberation Sans +b |1%
-281.2 439.4 8.0 Liberation Sans +b |23,699,324
-382.8 439.4 8.0 Liberation Sans +b |0
-427.5 439.4 8.0 Liberation Sans +b |23,699,324
-292.5 472.8 8.0 Liberation Sans |2014
-310.3 472.8 8.0 Liberation Sans | 
-312.5 472.8 8.0 Liberation Sans |Plan
-79.7 491.9 8.0 Liberation Sans |Last
-94.9 491.9 8.0 Liberation Sans | 
-97.1 491.9 8.0 Liberation Sans |Saved
-178.1 491.9 8.0 Liberation Sans |Var.
-192.8 491.9 8.0 Liberation Sans | 
-195.0 491.9 8.0 Liberation Sans |%
-261.8 491.9 8.0 Liberation Sans |Indexed
-349.4 491.9 8.0 Liberation Sans |Adj.
-415.1 491.9 8.0 Liberation Sans |Preview
-107.9 508.0 8.0 Liberation Sans |5,251,055
-215.2 508.0 8.0 Liberation Sans |9%
-285.7 508.0 8.0 Liberation Sans |6,453,828
-431.9 508.0 8.0 Liberation Sans |6,453,828
-114.6 523.4 8.0 Liberation Sans |594,596
-215.2 523.4 8.0 Liberation Sans |3%
-292.3 523.4 8.0 Liberation Sans |643,056
-438.6 523.4 8.0 Liberation Sans |643,056
-119.0 538.4 8.0 Liberation Sans |47,091
-215.2 538.4 8.0 Liberation Sans |2%
-296.8 538.4 8.0 Liberation Sans |48,033
-443.0 538.4 8.0 Liberation Sans |48,033
-114.6 553.4 8.0 Liberation Sans |457,110
-215.2 553.4 8.0 Liberation Sans |5%
-292.3 553.4 8.0 Liberation Sans |484,765
-438.6 553.4 8.0 Liberation Sans |484,765
-107.9 568.4 8.0 Liberation Sans +b |6,349,851
-210.7 568.4 8.0 Liberation Sans +b |19%
-285.7 568.4 8.0 Liberation Sans +b |7,629,681
-382.8 568.4 8.0 Liberation Sans +b |0
-431.9 568.4 8.0 Liberation Sans +b |7,629,681
+items Line=278 Rect=22
+349.6 129.8 9.0 Liberation Sans |View
+369.1 129.8 9.0 Liberation Sans | 
+371.6 129.8 9.0 Liberation Sans |SP
+383.6 129.8 9.0 Liberation Sans | 
+386.1 129.8 9.0 Liberation Sans |Investment
+430.1 129.8 9.0 Liberation Sans | 
+432.6 129.8 9.0 Liberation Sans |&
+438.6 129.8 9.0 Liberation Sans | 
+441.1 129.8 9.0 Liberation Sans |Loans
+368.6 144.8 9.0 Liberation Sans |View
+388.1 144.8 9.0 Liberation Sans | 
+390.6 144.8 9.0 Liberation Sans |Strategic
+426.1 144.8 9.0 Liberation Sans | 
+428.6 144.8 9.0 Liberation Sans |Plan
+345.4 174.8 8.0 Liberation Sans |2014
+363.2 174.8 8.0 Liberation Sans | 
+365.4 174.8 8.0 Liberation Sans |Plan
+70.9 191.3 8.0 Liberation Sans |Preview
+148.4 191.3 8.0 Liberation Sans |Last
+163.5 191.3 8.0 Liberation Sans | 
+165.7 191.3 8.0 Liberation Sans |Saved
+259.5 191.3 8.0 Liberation Sans |Var.
+274.2 191.3 8.0 Liberation Sans | 
+276.4 191.3 8.0 Liberation Sans |%
+355.5 191.3 8.0 Liberation Sans |Indexed
+454.7 191.3 8.0 Liberation Sans |Adj.
+69.8 207.0 8.0 Liberation Sans |125,832,564
+174.0 207.0 8.0 Liberation Sans |125,832,564
+297.7 207.0 8.0 Liberation Sans |10%
+377.3 207.0 8.0 Liberation Sans |138,415,820
+74.2 222.0 8.0 Liberation Sans |51,563,839
+178.5 222.0 8.0 Liberation Sans |51,563,839
+302.2 222.0 8.0 Liberation Sans |2%
+381.7 222.0 8.0 Liberation Sans |52,595,115
+74.2 237.0 8.0 Liberation Sans +b |74,268,725
+178.5 237.0 8.0 Liberation Sans +b |74,268,725
+297.7 237.0 8.0 Liberation Sans +b |16%
+381.7 237.0 8.0 Liberation Sans +b |85,820,705
+493.1 237.0 8.0 Liberation Sans +b |0
+345.4 268.5 8.0 Liberation Sans |2014
+363.2 268.5 8.0 Liberation Sans | 
+365.4 268.5 8.0 Liberation Sans |Plan
+70.9 287.4 8.0 Liberation Sans |Preview
+148.4 287.4 8.0 Liberation Sans |Last
+163.5 287.4 8.0 Liberation Sans | 
+165.7 287.4 8.0 Liberation Sans |Saved
+259.5 287.4 8.0 Liberation Sans |Var.
+274.2 287.4 8.0 Liberation Sans | 
+276.4 287.4 8.0 Liberation Sans |%
+355.5 287.4 8.0 Liberation Sans |Indexed
+454.7 287.4 8.0 Liberation Sans |Adj.
+78.7 305.1 8.0 Liberation Sans |7,739,989
+182.9 305.1 8.0 Liberation Sans |7,739,989
+302.2 305.1 8.0 Liberation Sans |4%
+386.2 305.1 8.0 Liberation Sans |8,049,588
+78.7 319.4 8.0 Liberation Sans |1,444,065
+182.9 319.4 8.0 Liberation Sans |1,444,065
+302.2 319.4 8.0 Liberation Sans |2%
+386.2 319.4 8.0 Liberation Sans |1,472,946
+78.7 334.4 8.0 Liberation Sans |1,652,357
+182.9 334.4 8.0 Liberation Sans |1,652,357
+302.2 334.4 8.0 Liberation Sans |3%
+386.2 334.4 8.0 Liberation Sans |1,701,927
+74.2 349.4 8.0 Liberation Sans |11,413,422
+178.5 349.4 8.0 Liberation Sans |11,413,422
+302.2 349.4 8.0 Liberation Sans |3%
+381.7 349.4 8.0 Liberation Sans |11,755,825
+89.8 364.4 8.0 Liberation Sans |77,383
+194.0 364.4 8.0 Liberation Sans |77,384
+302.2 364.4 8.0 Liberation Sans |2%
+397.3 364.4 8.0 Liberation Sans |78,930
+85.3 379.4 8.0 Liberation Sans |250,796
+189.6 379.4 8.0 Liberation Sans |250,986
+302.2 379.4 8.0 Liberation Sans |1%
+392.8 379.4 8.0 Liberation Sans |253,304
+89.8 394.4 8.0 Liberation Sans |32,984
+194.0 394.4 8.0 Liberation Sans |32,984
+302.2 394.4 8.0 Liberation Sans |4%
+397.3 394.4 8.0 Liberation Sans |34,303
+85.3 409.4 8.0 Liberation Sans |340,732
+189.6 409.4 8.0 Liberation Sans |340,732
+302.2 409.4 8.0 Liberation Sans |2%
+392.8 409.4 8.0 Liberation Sans |347,547
+94.2 424.4 8.0 Liberation Sans |4,903
+198.5 424.4 8.0 Liberation Sans |4,903
+302.2 424.4 8.0 Liberation Sans |1%
+401.7 424.4 8.0 Liberation Sans |4,953
+74.2 439.4 8.0 Liberation Sans +b |22,956,631
+178.5 439.4 8.0 Liberation Sans +b |22,956,822
+302.2 439.4 8.0 Liberation Sans +b |1%
+381.7 439.4 8.0 Liberation Sans +b |23,699,324
+493.1 439.4 8.0 Liberation Sans +b |0
+345.4 472.8 8.0 Liberation Sans |2014
+363.2 472.8 8.0 Liberation Sans | 
+365.4 472.8 8.0 Liberation Sans |Plan
+70.9 491.9 8.0 Liberation Sans |Preview
+148.4 491.9 8.0 Liberation Sans |Last
+163.5 491.9 8.0 Liberation Sans | 
+165.7 491.9 8.0 Liberation Sans |Saved
+259.5 491.9 8.0 Liberation Sans |Var.
+274.2 491.9 8.0 Liberation Sans | 
+276.4 491.9 8.0 Liberation Sans |%
+355.5 491.9 8.0 Liberation Sans |Indexed
+454.7 491.9 8.0 Liberation Sans |Adj.
+78.7 508.0 8.0 Liberation Sans |5,920,943
+182.9 508.0 8.0 Liberation Sans |5,251,055
+302.2 508.0 8.0 Liberation Sans |9%
+386.2 508.0 8.0 Liberation Sans |6,453,828
+85.3 523.4 8.0 Liberation Sans |624,326
+189.6 523.4 8.0 Liberation Sans |594,596
+302.2 523.4 8.0 Liberation Sans |3%
+392.8 523.4 8.0 Liberation Sans |643,056
+89.8 538.4 8.0 Liberation Sans |47,091
+194.0 538.4 8.0 Liberation Sans |47,091
+302.2 538.4 8.0 Liberation Sans |2%
+397.3 538.4 8.0 Liberation Sans |48,033
+85.3 553.4 8.0 Liberation Sans |461,681
+189.6 553.4 8.0 Liberation Sans |457,110
+302.2 553.4 8.0 Liberation Sans |5%
+392.8 553.4 8.0 Liberation Sans |484,765
+78.7 568.4 8.0 Liberation Sans +b |7,054,040
+182.9 568.4 8.0 Liberation Sans +b |6,349,851
+297.7 568.4 8.0 Liberation Sans +b |19%
+386.2 568.4 8.0 Liberation Sans +b |7,629,681
+493.1 568.4 8.0 Liberation Sans +b |0
 
 page 3 612.0x792.0
-items Line=239
-337.1 174.8 8.0 Liberation Sans |2015
-354.9 174.8 8.0 Liberation Sans | 
-357.1 174.8 8.0 Liberation Sans |Plan
-79.7 191.3 8.0 Liberation Sans |Last
-94.9 191.3 8.0 Liberation Sans | 
-97.1 191.3 8.0 Liberation Sans |Saved
-227.2 191.3 8.0 Liberation Sans |Var.
-241.9 191.3 8.0 Liberation Sans | 
-244.1 191.3 8.0 Liberation Sans |%
-321.0 191.3 8.0 Liberation Sans |Indexed
-395.5 191.3 8.0 Liberation Sans |Adj.
-455.3 191.3 8.0 Liberation Sans |Preview
+items Line=194
+394.9 174.8 8.0 Liberation Sans |2015
+412.7 174.8 8.0 Liberation Sans | 
+414.9 174.8 8.0 Liberation Sans |Plan
+85.5 191.3 8.0 Liberation Sans |Preview
+177.6 191.3 8.0 Liberation Sans |Last
+192.7 191.3 8.0 Liberation Sans | 
+195.0 191.3 8.0 Liberation Sans |Saved
+345.0 191.3 8.0 Liberation Sans |Var.
+359.7 191.3 8.0 Liberation Sans | 
+361.9 191.3 8.0 Liberation Sans |%
+452.6 191.3 8.0 Liberation Sans |Indexed
 99.0 207.0 8.0 Liberation Sans |138,415,820
-272.9 207.0 8.0 Liberation Sans |5%
-337.5 207.0 8.0 Liberation Sans |145,336,611
-471.8 207.0 8.0 Liberation Sans |145,336,611
+203.3 207.0 8.0 Liberation Sans |138,415,820
+397.4 207.0 8.0 Liberation Sans |5%
+476.3 207.0 8.0 Liberation Sans |145,336,611
 103.5 222.0 8.0 Liberation Sans |52,595,115
-272.9 222.0 8.0 Liberation Sans |1%
-342.0 222.0 8.0 Liberation Sans |53,121,067
-476.2 222.0 8.0 Liberation Sans |53,121,067
+207.7 222.0 8.0 Liberation Sans |52,595,115
+397.4 222.0 8.0 Liberation Sans |1%
+480.7 222.0 8.0 Liberation Sans |53,121,067
 103.5 237.0 8.0 Liberation Sans +b |85,820,705
-272.9 237.0 8.0 Liberation Sans +b |4%
-342.0 237.0 8.0 Liberation Sans +b |92,215,545
-414.3 237.0 8.0 Liberation Sans +b |0
-476.2 237.0 8.0 Liberation Sans +b |92,215,545
-337.1 268.5 8.0 Liberation Sans |2015
-354.9 268.5 8.0 Liberation Sans | 
-357.1 268.5 8.0 Liberation Sans |Plan
-79.7 287.4 8.0 Liberation Sans |Last
-94.9 287.4 8.0 Liberation Sans | 
-97.1 287.4 8.0 Liberation Sans |Saved
-227.2 287.4 8.0 Liberation Sans |Var.
-241.9 287.4 8.0 Liberation Sans | 
-244.1 287.4 8.0 Liberation Sans |%
-321.0 287.4 8.0 Liberation Sans |Indexed
-395.5 287.4 8.0 Liberation Sans |Adj.
-455.3 287.4 8.0 Liberation Sans |Preview
+207.7 237.0 8.0 Liberation Sans +b |85,820,705
+397.4 237.0 8.0 Liberation Sans +b |4%
+480.7 237.0 8.0 Liberation Sans +b |92,215,545
+394.9 268.5 8.0 Liberation Sans |2015
+412.7 268.5 8.0 Liberation Sans | 
+414.9 268.5 8.0 Liberation Sans |Plan
+85.5 287.4 8.0 Liberation Sans |Preview
+177.6 287.4 8.0 Liberation Sans |Last
+192.7 287.4 8.0 Liberation Sans | 
+195.0 287.4 8.0 Liberation Sans |Saved
+345.0 287.4 8.0 Liberation Sans |Var.
+359.7 287.4 8.0 Liberation Sans | 
+361.9 287.4 8.0 Liberation Sans |%
+452.6 287.4 8.0 Liberation Sans |Indexed
 107.9 305.1 8.0 Liberation Sans |8,049,588
-272.9 305.1 8.0 Liberation Sans |5%
-346.4 305.1 8.0 Liberation Sans |8,452,068
-480.7 305.1 8.0 Liberation Sans |8,452,068
+212.2 305.1 8.0 Liberation Sans |8,049,588
+397.4 305.1 8.0 Liberation Sans |5%
+485.2 305.1 8.0 Liberation Sans |8,452,068
 107.9 319.4 8.0 Liberation Sans |1,472,946
-272.9 319.4 8.0 Liberation Sans |3%
-346.4 319.4 8.0 Liberation Sans |1,517,135
-480.7 319.4 8.0 Liberation Sans |1,517,135
+212.2 319.4 8.0 Liberation Sans |1,472,946
+397.4 319.4 8.0 Liberation Sans |3%
+485.2 319.4 8.0 Liberation Sans |1,517,135
 107.9 334.4 8.0 Liberation Sans |1,701,927
-272.9 334.4 8.0 Liberation Sans |2%
-346.4 334.4 8.0 Liberation Sans |1,735,966
-480.7 334.4 8.0 Liberation Sans |1,735,966
+212.2 334.4 8.0 Liberation Sans |1,701,927
+397.4 334.4 8.0 Liberation Sans |2%
+485.2 334.4 8.0 Liberation Sans |1,735,966
 103.5 349.4 8.0 Liberation Sans |11,755,825
-272.9 349.4 8.0 Liberation Sans |3%
-342.0 349.4 8.0 Liberation Sans |12,108,500
-476.2 349.4 8.0 Liberation Sans |12,108,500
+207.7 349.4 8.0 Liberation Sans |11,755,825
+397.4 349.4 8.0 Liberation Sans |3%
+480.7 349.4 8.0 Liberation Sans |12,108,500
 119.0 364.4 8.0 Liberation Sans |78,930
-272.9 364.4 8.0 Liberation Sans |2%
-357.5 364.4 8.0 Liberation Sans |80,509
-491.8 364.4 8.0 Liberation Sans |80,509
-114.6 379.4 8.0 Liberation Sans |253,531
-272.9 379.4 8.0 Liberation Sans |4%
-353.1 379.4 8.0 Liberation Sans |263,436
-487.3 379.4 8.0 Liberation Sans |263,436
+223.3 364.4 8.0 Liberation Sans |78,930
+397.4 364.4 8.0 Liberation Sans |2%
+496.3 364.4 8.0 Liberation Sans |80,509
+114.6 379.4 8.0 Liberation Sans |253,304
+218.8 379.4 8.0 Liberation Sans |253,531
+397.4 379.4 8.0 Liberation Sans |4%
+491.8 379.4 8.0 Liberation Sans |263,436
 119.0 394.4 8.0 Liberation Sans |34,303
-272.9 394.4 8.0 Liberation Sans |2%
-357.5 394.4 8.0 Liberation Sans |34,989
-491.8 394.4 8.0 Liberation Sans |34,989
+223.3 394.4 8.0 Liberation Sans |34,303
+397.4 394.4 8.0 Liberation Sans |2%
+496.3 394.4 8.0 Liberation Sans |34,989
 114.6 409.4 8.0 Liberation Sans |347,547
-272.9 409.4 8.0 Liberation Sans |1%
-353.1 409.4 8.0 Liberation Sans |351,022
-487.3 409.4 8.0 Liberation Sans |351,022
+218.8 409.4 8.0 Liberation Sans |347,547
+397.4 409.4 8.0 Liberation Sans |1%
+491.8 409.4 8.0 Liberation Sans |351,022
 123.5 424.4 8.0 Liberation Sans |4,953
-272.9 424.4 8.0 Liberation Sans |1%
-362.0 424.4 8.0 Liberation Sans |5,002
-496.2 424.4 8.0 Liberation Sans |5,002
-103.5 439.4 8.0 Liberation Sans +b |23,699,551
-272.9 439.4 8.0 Liberation Sans +b |1%
-342.0 439.4 8.0 Liberation Sans +b |24,548,626
-414.3 439.4 8.0 Liberation Sans +b |0
-476.2 439.4 8.0 Liberation Sans +b |24,548,626
-337.1 472.8 8.0 Liberation Sans |2015
-354.9 472.8 8.0 Liberation Sans | 
-357.1 472.8 8.0 Liberation Sans |Plan
-79.7 491.9 8.0 Liberation Sans |Last
-94.9 491.9 8.0 Liberation Sans | 
-97.1 491.9 8.0 Liberation Sans |Saved
-227.2 491.9 8.0 Liberation Sans |Var.
-241.9 491.9 8.0 Liberation Sans | 
-244.1 491.9 8.0 Liberation Sans |%
-321.0 491.9 8.0 Liberation Sans |Indexed
-395.5 491.9 8.0 Liberation Sans |Adj.
-455.3 491.9 8.0 Liberation Sans |Preview
-107.9 508.0 8.0 Liberation Sans |5,260,108
-272.9 508.0 8.0 Liberation Sans |6%
-346.4 508.0 8.0 Liberation Sans |6,841,057
-480.7 508.0 8.0 Liberation Sans |6,841,057
-114.6 523.4 8.0 Liberation Sans |594,596
-272.9 523.4 8.0 Liberation Sans |3%
-353.1 523.4 8.0 Liberation Sans |662,347
-487.3 523.4 8.0 Liberation Sans |662,347
+227.7 424.4 8.0 Liberation Sans |4,953
+397.4 424.4 8.0 Liberation Sans |1%
+500.7 424.4 8.0 Liberation Sans |5,002
+103.5 439.4 8.0 Liberation Sans +b |23,699,324
+207.7 439.4 8.0 Liberation Sans +b |23,699,551
+397.4 439.4 8.0 Liberation Sans +b |1%
+480.7 439.4 8.0 Liberation Sans +b |24,548,626
+394.9 472.8 8.0 Liberation Sans |2015
+412.7 472.8 8.0 Liberation Sans | 
+414.9 472.8 8.0 Liberation Sans |Plan
+85.5 491.9 8.0 Liberation Sans |Preview
+177.6 491.9 8.0 Liberation Sans |Last
+192.7 491.9 8.0 Liberation Sans | 
+195.0 491.9 8.0 Liberation Sans |Saved
+345.0 491.9 8.0 Liberation Sans |Var.
+359.7 491.9 8.0 Liberation Sans | 
+361.9 491.9 8.0 Liberation Sans |%
+452.6 491.9 8.0 Liberation Sans |Indexed
+107.9 508.0 8.0 Liberation Sans |6,453,828
+212.2 508.0 8.0 Liberation Sans |5,260,108
+397.4 508.0 8.0 Liberation Sans |6%
+485.2 508.0 8.0 Liberation Sans |6,841,057
+114.6 523.4 8.0 Liberation Sans |643,056
+218.8 523.4 8.0 Liberation Sans |594,596
+397.4 523.4 8.0 Liberation Sans |3%
+491.8 523.4 8.0 Liberation Sans |662,347
 119.0 538.4 8.0 Liberation Sans |48,033
-272.9 538.4 8.0 Liberation Sans |5%
-357.5 538.4 8.0 Liberation Sans |50,434
-491.8 538.4 8.0 Liberation Sans |50,434
-114.6 553.4 8.0 Liberation Sans |457,110
-272.9 553.4 8.0 Liberation Sans |1%
-353.1 553.4 8.0 Liberation Sans |489,612
-487.3 553.4 8.0 Liberation Sans |489,612
-107.9 568.4 8.0 Liberation Sans +b |6,359,847
-268.5 568.4 8.0 Liberation Sans +b |15%
-346.4 568.4 8.0 Liberation Sans +b |8,043,451
-414.3 568.4 8.0 Liberation Sans +b |0
-480.7 568.4 8.0 Liberation Sans +b |8,043,451
+223.3 538.4 8.0 Liberation Sans |48,033
+397.4 538.4 8.0 Liberation Sans |5%
+496.3 538.4 8.0 Liberation Sans |50,434
+114.6 553.4 8.0 Liberation Sans |484,765
+218.8 553.4 8.0 Liberation Sans |457,110
+397.4 553.4 8.0 Liberation Sans |1%
+491.8 553.4 8.0 Liberation Sans |489,612
+107.9 568.4 8.0 Liberation Sans +b |7,629,681
+212.2 568.4 8.0 Liberation Sans +b |6,359,847
+393.0 568.4 8.0 Liberation Sans +b |15%
+485.2 568.4 8.0 Liberation Sans +b |8,043,451
 
 page 4 612.0x792.0
-items Line=84
-79.7 191.3 8.0 Liberation Sans |Last
-94.9 191.3 8.0 Liberation Sans | 
-97.1 191.3 8.0 Liberation Sans |Saved
-175.8 191.3 8.0 Liberation Sans |TOTAL
-201.6 191.3 8.0 Liberation Sans | 
-203.8 191.3 8.0 Liberation Sans |PLAN
-99.0 207.0 8.0 Liberation Sans |145,336,611
-202.5 207.0 8.0 Liberation Sans |409,584,996
-103.5 222.0 8.0 Liberation Sans |53,121,067
-202.5 222.0 8.0 Liberation Sans |157,280,021
-103.5 237.0 8.0 Liberation Sans +b |92,215,545
-202.5 237.0 8.0 Liberation Sans +b |252,304,975
-79.7 287.4 8.0 Liberation Sans |Last
-94.9 287.4 8.0 Liberation Sans | 
-97.1 287.4 8.0 Liberation Sans |Saved
-175.8 287.4 8.0 Liberation Sans |TOTAL
-201.6 287.4 8.0 Liberation Sans | 
-203.8 287.4 8.0 Liberation Sans |PLAN
-107.9 305.1 8.0 Liberation Sans |8,452,068
-207.0 305.1 8.0 Liberation Sans |24,241,644
-107.9 319.4 8.0 Liberation Sans |1,517,135
-211.4 319.4 8.0 Liberation Sans |4,434,146
-107.9 334.4 8.0 Liberation Sans |1,735,966
-211.4 334.4 8.0 Liberation Sans |5,090,250
-103.5 349.4 8.0 Liberation Sans |12,108,500
-207.0 349.4 8.0 Liberation Sans |35,277,747
-119.0 364.4 8.0 Liberation Sans |80,512
-218.1 364.4 8.0 Liberation Sans |236,821
-114.6 379.4 8.0 Liberation Sans |263,440
-218.1 379.4 8.0 Liberation Sans |767,537
-119.0 394.4 8.0 Liberation Sans |34,989
-218.1 394.4 8.0 Liberation Sans |102,276
-114.6 409.4 8.0 Liberation Sans |351,022
-211.4 409.4 8.0 Liberation Sans |1,039,301
-123.5 424.4 8.0 Liberation Sans |5,002
-222.5 424.4 8.0 Liberation Sans |14,858
-103.5 439.4 8.0 Liberation Sans +b |24,548,634
-207.0 439.4 8.0 Liberation Sans +b |71,204,581
-79.7 491.9 8.0 Liberation Sans |Last
-94.9 491.9 8.0 Liberation Sans | 
-97.1 491.9 8.0 Liberation Sans |Saved
-175.8 491.9 8.0 Liberation Sans |TOTAL
-201.6 491.9 8.0 Liberation Sans | 
-203.8 491.9 8.0 Liberation Sans |PLAN
-107.9 508.0 8.0 Liberation Sans |5,266,869
-207.0 508.0 8.0 Liberation Sans |19,215,828
-114.6 523.4 8.0 Liberation Sans |594,596
-211.4 523.4 8.0 Liberation Sans |1,929,729
-119.0 538.4 8.0 Liberation Sans |50,434
-218.1 538.4 8.0 Liberation Sans |145,558
-114.6 553.4 8.0 Liberation Sans |457,110
-211.4 553.4 8.0 Liberation Sans |1,436,058
-107.9 568.4 8.0 Liberation Sans +b |6,369,009
-207.0 568.4 8.0 Liberation Sans +b |22,727,172
+items Line=172
+68.1 191.3 8.0 Liberation Sans |Adj.
+137.6 191.3 8.0 Liberation Sans |Preview
+239.9 191.3 8.0 Liberation Sans |Last
+255.0 191.3 8.0 Liberation Sans | 
+257.2 191.3 8.0 Liberation Sans |Saved
+350.2 191.3 8.0 Liberation Sans |TOTAL
+376.0 191.3 8.0 Liberation Sans | 
+378.2 191.3 8.0 Liberation Sans |PLAN
+161.3 207.0 8.0 Liberation Sans |145,336,611
+265.5 207.0 8.0 Liberation Sans |145,336,611
+384.0 207.0 8.0 Liberation Sans |409,584,996
+165.7 222.0 8.0 Liberation Sans |53,121,067
+270.0 222.0 8.0 Liberation Sans |53,121,067
+384.0 222.0 8.0 Liberation Sans |157,280,021
+89.6 237.0 8.0 Liberation Sans +b |0
+165.7 237.0 8.0 Liberation Sans +b |92,215,545
+270.0 237.0 8.0 Liberation Sans +b |92,215,545
+384.0 237.0 8.0 Liberation Sans +b |252,304,975
+68.1 287.4 8.0 Liberation Sans |Adj.
+137.6 287.4 8.0 Liberation Sans |Preview
+239.9 287.4 8.0 Liberation Sans |Last
+255.0 287.4 8.0 Liberation Sans | 
+257.2 287.4 8.0 Liberation Sans |Saved
+350.2 287.4 8.0 Liberation Sans |TOTAL
+376.0 287.4 8.0 Liberation Sans | 
+378.2 287.4 8.0 Liberation Sans |PLAN
+170.2 305.1 8.0 Liberation Sans |8,452,068
+274.4 305.1 8.0 Liberation Sans |8,452,068
+388.5 305.1 8.0 Liberation Sans |24,241,644
+170.2 319.4 8.0 Liberation Sans |1,517,135
+274.4 319.4 8.0 Liberation Sans |1,517,135
+392.9 319.4 8.0 Liberation Sans |4,434,146
+170.2 334.4 8.0 Liberation Sans |1,735,966
+274.4 334.4 8.0 Liberation Sans |1,735,966
+392.9 334.4 8.0 Liberation Sans |5,090,250
+165.7 349.4 8.0 Liberation Sans |12,108,500
+270.0 349.4 8.0 Liberation Sans |12,108,500
+388.5 349.4 8.0 Liberation Sans |35,277,747
+181.3 364.4 8.0 Liberation Sans |80,509
+285.5 364.4 8.0 Liberation Sans |80,512
+399.6 364.4 8.0 Liberation Sans |236,821
+176.8 379.4 8.0 Liberation Sans |263,436
+281.1 379.4 8.0 Liberation Sans |263,440
+399.6 379.4 8.0 Liberation Sans |767,537
+181.3 394.4 8.0 Liberation Sans |34,989
+285.5 394.4 8.0 Liberation Sans |34,989
+399.6 394.4 8.0 Liberation Sans |102,276
+176.8 409.4 8.0 Liberation Sans |351,022
+281.1 409.4 8.0 Liberation Sans |351,022
+392.9 409.4 8.0 Liberation Sans |1,039,301
+185.7 424.4 8.0 Liberation Sans |5,002
+290.0 424.4 8.0 Liberation Sans |5,002
+404.0 424.4 8.0 Liberation Sans |14,858
+89.6 439.4 8.0 Liberation Sans +b |0
+165.7 439.4 8.0 Liberation Sans +b |24,548,626
+270.0 439.4 8.0 Liberation Sans +b |24,548,634
+388.5 439.4 8.0 Liberation Sans +b |71,204,581
+68.1 491.9 8.0 Liberation Sans |Adj.
+137.6 491.9 8.0 Liberation Sans |Preview
+239.9 491.9 8.0 Liberation Sans |Last
+255.0 491.9 8.0 Liberation Sans | 
+257.2 491.9 8.0 Liberation Sans |Saved
+350.2 491.9 8.0 Liberation Sans |TOTAL
+376.0 491.9 8.0 Liberation Sans | 
+378.2 491.9 8.0 Liberation Sans |PLAN
+170.2 508.0 8.0 Liberation Sans |6,841,057
+274.4 508.0 8.0 Liberation Sans |5,266,869
+388.5 508.0 8.0 Liberation Sans |19,215,828
+176.8 523.4 8.0 Liberation Sans |662,347
+281.1 523.4 8.0 Liberation Sans |594,596
+392.9 523.4 8.0 Liberation Sans |1,929,729
+181.3 538.4 8.0 Liberation Sans |50,434
+285.5 538.4 8.0 Liberation Sans |50,434
+399.6 538.4 8.0 Liberation Sans |145,558
+176.8 553.4 8.0 Liberation Sans |489,612
+281.1 553.4 8.0 Liberation Sans |457,110
+392.9 553.4 8.0 Liberation Sans |1,436,058
+89.6 568.4 8.0 Liberation Sans +b |0
+170.2 568.4 8.0 Liberation Sans +b |8,043,451
+274.4 568.4 8.0 Liberation Sans +b |6,369,009
+388.5 568.4 8.0 Liberation Sans +b |22,727,172

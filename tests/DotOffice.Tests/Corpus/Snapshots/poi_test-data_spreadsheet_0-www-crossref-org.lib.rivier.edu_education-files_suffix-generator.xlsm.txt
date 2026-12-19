@@ -1,7 +1,7 @@
 pages 2
 
 page 1 595.3x841.9
-items Line=72 Polygon=51 Pop=149 Push=149
+items Line=44 Polygon=50 Pop=99 Push=99
 52.4 73.0 20.0 Liberation Sans +b |Suffix
 102.4 73.0 20.0 Liberation Sans +b | 
 108.0 73.0 20.0 Liberation Sans +b |generator
@@ -32,6 +32,9 @@ items Line=72 Polygon=51 Pop=149 Push=149
 431.2 96.2 16.0 Liberation Sans | 
 435.7 96.2 16.0 Liberation Sans |wish
 467.7 96.2 16.0 Liberation Sans | 
+472.1 96.2 16.0 Liberation Sans |to
+485.5 96.2 16.0 Liberation Sans | 
+489.9 96.2 16.0 Liberation Sans |gen
 52.4 141.8 20.0 Liberation Sans |Prefix
 52.4 168.9 20.0 Liberation Sans |Number
 123.5 168.9 20.0 Liberation Sans | 
@@ -46,12 +49,11 @@ items Line=72 Polygon=51 Pop=149 Push=149
 285.8 168.9 12.0 Liberation Sans |(max
 312.5 168.9 12.0 Liberation Sans | 
 315.8 168.9 12.0 Liberation Sans |1000)
-428.8 139.5 28.0 Liberation Sans +b |SUBMI
-428.8 177.7 28.0 Liberation Sans +b |T
-456.8 202.7 16.0 Liberation Sans |RESET
+533.8 139.5 28.0 Liberation Sans +b |SUBMI
+533.8 177.7 28.0 Liberation Sans +b |T
 
 page 2 595.3x841.9
 items Line=56 Polygon=51 Pop=149 Push=149
-3.6 139.5 28.0 Liberation Sans +b |SUBMI
-3.6 177.7 28.0 Liberation Sans +b |T
-31.6 202.7 16.0 Liberation Sans |RESET
+60.6 139.5 28.0 Liberation Sans +b |SUBMI
+60.6 177.7 28.0 Liberation Sans +b |T
+88.6 202.7 16.0 Liberation Sans |RESET
