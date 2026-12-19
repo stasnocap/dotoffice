@@ -351,7 +351,9 @@ public class SheetLayoutTests
         var sheet = Sheet((0, 0, Text("a")), (1, 1, Text("b")));
         Assert.Empty(Layout(sheet).Pages[0].Items.OfType<LineItem>());
         sheet.PageSetup.PrintGridLines = true;
-        Assert.NotEmpty(Layout(sheet).Pages[0].Items.OfType<LineItem>());
+        var lines = Layout(sheet).Pages[0].Items.OfType<LineItem>().ToList();
+        Assert.NotEmpty(lines);
+        Assert.All(lines, l => Assert.Equal((Color.Black, 0.14), (l.Color, l.Width))); // Excel prints black hairlines
     }
 
     [Fact]

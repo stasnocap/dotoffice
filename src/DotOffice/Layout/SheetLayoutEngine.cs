@@ -26,7 +26,9 @@ internal sealed partial class SheetLayoutEngine
 
     private const double MinScale = 0.1;
 
-    private static readonly Color GridColor = new(0xA6, 0xA6, 0xA6);
+    // Excel 2021 prints the automatic gridline color as black hairlines (0.14 pt in its PDFs), not the screen's gray.
+    private static readonly Color GridColor = Color.Black;
+    private const double GridWidth = 0.14;
 
     private readonly FontSelector _fonts;
     private readonly Itemizer _itemizer;
@@ -1339,11 +1341,11 @@ internal sealed partial class SheetLayoutEngine
             double width, double height, List<LayoutItem> items)
         {
             foreach (int c in columns)
-                items.Add(new LineItem(columnX[c], 0, columnX[c], height, 0.5, GridColor));
-            items.Add(new LineItem(width, 0, width, height, 0.5, GridColor));
+                items.Add(new LineItem(columnX[c], 0, columnX[c], height, GridWidth, GridColor));
+            items.Add(new LineItem(width, 0, width, height, GridWidth, GridColor));
             foreach (int r in rows)
-                items.Add(new LineItem(0, rowY[r], width, rowY[r], 0.5, GridColor));
-            items.Add(new LineItem(0, height, width, height, 0.5, GridColor));
+                items.Add(new LineItem(0, rowY[r], width, rowY[r], GridWidth, GridColor));
+            items.Add(new LineItem(0, height, width, height, GridWidth, GridColor));
         }
 
         private static void EmitBorders(BorderSet borders, double x, double y, double w, double h, List<LayoutItem> items)
