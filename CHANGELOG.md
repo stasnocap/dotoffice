@@ -5,6 +5,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Fixed
+- DOCX/DOC: list numbers in words (`cardinalText`, `ordinalText`) and in hexadecimal (`hex`); they were shown as digits.
 - XLSX: when the workbook's default font is missing, columns are measured in digits of the font used instead, as Excel does (dates in an Aptos Narrow workbook no longer show as `####`).
 - Sheets: a number shows as `####` only when it does not fit on Excel's whole-pixel screen measure, so dates that fill a column are shown; a General number that does not fit drops decimals, then switches to scientific notation, before it shows as `####`.
 - A Word or Excel 2007+ file with a `.doc` or `.xls` name is read as what it is, and a BIFF8 workbook stream saved without its compound file is read.
