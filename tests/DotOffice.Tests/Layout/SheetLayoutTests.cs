@@ -170,7 +170,7 @@ public class SheetLayoutTests
     }
 
     [Fact]
-    public void Columns_are_measured_in_digits_of_the_font_that_replaces_a_missing_default_font()
+    public void Columns_are_measured_in_whole_pixel_digits_of_the_default_font_or_the_font_that_replaces_it()
     {
         // Noto Sans 11 in place of the missing Aptos Narrow: a digit is 8 pixels, not 7, so every column is 8/7 as wide.
         var sheet = Sheet((0, 0, Text("a")), (0, 1, Text("b")));
@@ -181,7 +181,7 @@ public class SheetLayoutTests
 
         var installed = Sheet((0, 0, Text("a")), (0, 1, Text("b")));
         installed.ColumnWidths[0] = 63;
-        installed.DefaultFont = new RunProperties { FontFamily = "Noto Sans", FontSize = 11 };
+        installed.DefaultFont = new RunProperties { FontFamily = "Noto Sans", FontSize = 9 }; // a 6.86-pixel digit counts as 7
         var same = Layout(installed).Pages[0].Items.OfType<TextItem>().Single(t => t.Text == "b");
         Assert.Equal(installed.PageSetup.Margins.Left + 63 + 2, same.X, 1);
     }

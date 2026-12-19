@@ -15,7 +15,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 - Sheets: printed gridlines are black hairlines, as Excel prints them (were 0.5 pt gray).
 - Charts: a pie of one unnamed series has no automatic "Series1" title, as in Excel.
 - DOCX/DOC: list numbers in words (`cardinalText`, `ordinalText`) and in hexadecimal (`hex`); they were shown as digits.
-- XLSX: when the workbook's default font is missing, columns are measured in digits of the font used instead, as Excel does (dates in an Aptos Narrow workbook no longer show as `####`).
+- XLSX: columns are measured in whole-pixel digits of the workbook's default font, or of the font used in its place, as Excel does (a Verdana workbook's columns were too narrow, and dates in an Aptos Narrow workbook showed as `####`).
 - Sheets: a number shows as `####` only when it does not fit on Excel's whole-pixel screen measure, so dates that fill a column are shown; a General number that does not fit drops decimals, then switches to scientific notation, before it shows as `####`.
 - A Word or Excel 2007+ file with a `.doc` or `.xls` name is read as what it is, and a BIFF8 workbook stream saved without its compound file is read.
 - Word 1.x/2.0 documents, RTF files named `.doc`, Excel 2.x-4.0 workbooks and XML Spreadsheet 2003 files throw `NotSupportedException` naming the format (was `InvalidDataException`).

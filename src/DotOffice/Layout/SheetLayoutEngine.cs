@@ -512,7 +512,7 @@ internal sealed partial class SheetLayoutEngine
 
         public void Run()
         {
-            AdjustColumnWidthsToSubstituteFont();
+            AdjustColumnWidthsToDigitWidth();
             foreach (var merge in _sheet.Merges) _anchors[(merge.FirstRow, merge.FirstColumn)] = merge;
             // Each print area is printed as its own page set (Excel starts a new page for every area).
             if (_setup.PrintAreas.Count == 0) RunRange(null);
@@ -521,16 +521,14 @@ internal sealed partial class SheetLayoutEngine
         }
 
         /// <summary>
-        /// Excel measures column widths in digits of the Normal style's font. When that font is missing, it measures them
-        /// with the font it uses instead, so columns get wider (or narrower) with the text: Arial in place of Aptos Narrow
-        /// draws a digit 8 pixels wide, not 7, and dates that fill a column would otherwise show as ####.
+        /// Excel measures column widths in digits of the Normal style's font, a whole number of pixels at 96 dpi: 7 for Calibri 11 and
+        /// Arial 10, for which the widths were read, but 8 for Verdana 10, or for Arial drawn in place of a missing Aptos Narrow 11.
+        /// Without this, text that fills a column in Excel would be cut, and numbers and dates would show as ####.
         /// </summary>
-        private void AdjustColumnWidthsToSubstituteFont()
+        private void AdjustColumnWidthsToDigitWidth()
         {
             if (_sheet.DefaultFont is not { } font) return;
-            var resolved = _engine._fonts.ForCharacter(font, '0');
-            if (!resolved.IsSubstitute) return;
-            var face = resolved.Font;
+            var face = _engine._fonts.ForCharacter(font, '0').Font;
             double digit = face.GetAdvanceWidth(face.GetGlyphId('0')) / (double)face.UnitsPerEm * font.FontSize * 96 / 72;
             int pixels = (int)Math.Round(digit, MidpointRounding.AwayFromZero);
             if (pixels is 7 or < 1 or > 40) return;
