@@ -4,6 +4,8 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+## [0.1.0-preview.3] - 2026-12-19
+
 ### Breaking
 - Password-protected files, and Word 6/95 and Excel 5/95 files, throw `NotSupportedException` (was `InvalidDataException`); a password-protected DOCX, XLSX or PPTX is now recognized as such (was "not a valid zip package").
 - `ConversionWarningList.Warnings` returns a snapshot (was the live list).
@@ -50,6 +52,7 @@ First preview.
 - ODS, ODT, ODP (and flat ODF), XLS (BIFF8) and DOC (Word 97-2003): first versions.
 - Pure managed code with font embedding and subsetting, OpenType shaping for complex scripts, and font substitution with warnings.
 
-[Unreleased]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.2...HEAD
+[Unreleased]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.3...HEAD
+[0.1.0-preview.3]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.2...0.1.0-preview.3
 [0.1.0-preview.2]: https://github.com/stasnocap/dotoffice/compare/0.1.0-preview.1...0.1.0-preview.2
 [0.1.0-preview.1]: https://github.com/stasnocap/dotoffice/releases/tag/0.1.0-preview.1
