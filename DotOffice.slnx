@@ -3,16 +3,7 @@
     <Project Path="samples/DotOffice.Samples/DotOffice.Samples.csproj" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/DotOffice.Binary/DotOffice.Binary.csproj" />
-    <Project Path="src/DotOffice.Converter/DotOffice.Converter.csproj" />
-    <Project Path="src/DotOffice.Core/DotOffice.Core.csproj" />
-    <Project Path="src/DotOffice.Docx/DotOffice.Docx.csproj" />
-    <Project Path="src/DotOffice.Fonts/DotOffice.Fonts.csproj" />
-    <Project Path="src/DotOffice.Layout/DotOffice.Layout.csproj" />
-    <Project Path="src/DotOffice.Odf/DotOffice.Odf.csproj" />
-    <Project Path="src/DotOffice.Pdf/DotOffice.Pdf.csproj" />
-    <Project Path="src/DotOffice.Pptx/DotOffice.Pptx.csproj" />
-    <Project Path="src/DotOffice.Xlsx/DotOffice.Xlsx.csproj" />
+    <Project Path="src/DotOffice/DotOffice.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DotOffice.Tests/DotOffice.Tests.csproj" />

@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\DotOffice.Converter\DotOffice.Converter.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -11,5 +10,9 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DotOffice\DotOffice.csproj" />
+  </ItemGroup>
 
 </Project>

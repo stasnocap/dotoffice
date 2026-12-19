@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generates the Unicode tables used for bidirectional text and Arabic shaping:
 
-  src/DotOffice.Layout/Bidi/BidiData.g.cs      bidi classes, mirroring pairs, paired brackets (UAX #9)
-  src/DotOffice.Fonts/Shaping/JoiningData.g.cs Arabic joining types (ArabicShaping.txt), canonical
+  src/DotOffice/Layout/Bidi/BidiData.g.cs      bidi classes, mirroring pairs, paired brackets (UAX #9)
+  src/DotOffice/Fonts/Shaping/JoiningData.g.cs Arabic joining types (ArabicShaping.txt), canonical
                                                combining classes (UnicodeData.txt) for mark reordering and
                                                canonical decompositions (UnicodeData.txt,
                                                CompositionExclusions.txt) for normalization while shaping
@@ -121,7 +121,7 @@ def main():
             composes = len(parts) == 2 and cp not in exclusions and not combining[cp] and not combining[parts[0]]
             decompositions.append((cp, parts[0], parts[1] if len(parts) == 2 else 0, composes))
 
-    path = os.path.join(ROOT, "src", "DotOffice.Layout", "Bidi", "BidiData.g.cs")
+    path = os.path.join(ROOT, "src", "DotOffice", "Layout", "Bidi", "BidiData.g.cs")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     starts, values = ranges(bidi)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -141,7 +141,7 @@ def main():
         f.write("    };\n}\n")
     print(f"{len(starts)} bidi ranges, {len(mirrors)} mirrors, {len(brackets)} brackets written to {os.path.normpath(path)}")
 
-    path = os.path.join(ROOT, "src", "DotOffice.Fonts", "Shaping", "JoiningData.g.cs")
+    path = os.path.join(ROOT, "src", "DotOffice", "Fonts", "Shaping", "JoiningData.g.cs")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     starts, values = ranges(joining)
     ccc_starts, ccc_values = ranges(combining)

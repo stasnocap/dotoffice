@@ -5,11 +5,11 @@ Pure managed .NET library for converting office documents — no LibreOffice, no
 > **Status:** preview. DOCX, XLSX and PPTX to PDF are usable. The API may still change before 1.0.
 
 ```
-dotnet add package DotOffice.Converter --prerelease
+dotnet add package DotOffice --prerelease
 ```
 
 ```csharp
-using DotOffice.Converter;
+using DotOffice;
 
 await DocumentConverter.ConvertAsync("invoice.docx", "invoice.pdf");
 
@@ -29,12 +29,13 @@ await DocumentConverter.ConvertAsync(input, output, DocumentFormat.Xlsx, Documen
 | DOCX | Usable: styles, lists, tables, headers/footers, images, fields, floats, columns, footnotes, charts, complex scripts (bidi, Indic, Southeast Asian) |
 | XLSX | Usable: cell styles, number formats, merges, page setup, print areas and titles, breaks, headers/footers, charts |
 | PPTX | Usable: slide/layout/master inheritance, shapes and text, bullets and fields, tables, charts, SmartArt, pictures, OLE and media previews, shadows, hyperlinks |
-| ODS (`DotOffice.Odf`) | First version: cached cell values, number/date formats, cell styles (font, fill, borders, alignment), merges, column widths and row heights, hidden sheets/rows/columns, page size, margins and scaling. Also headers and footers (regions, page number, page count, sheet name) and print ranges. Not yet: formulas without cached values, drawings, images, charts, comments |
-| ODT (`DotOffice.Odf`) | First version: paragraphs and headings with styles and inheritance, spans, white-space rules, lists (bullets, numbers, indents), tables (spans, widths, borders, shading), pictures and text boxes (inline and floating), hyperlinks and bookmarks, footnotes, page number fields, page size and margins, headers and footers. Also tab stops and page-style changes (a new section where a paragraph or table names another page style; a first-page style is read as the style that follows it). Not yet: text sections, outline numbering of headings, drawing shapes, charts, columns, tracked changes |
-| ODP (`DotOffice.Odf`) | First version: slide size and master-page objects (footer, date and slide number follow the page's display flags), backgrounds (color, gradient, picture), text frames with outline levels, bullets and numbering, tables (template styles, spans, borders), pictures with cropping, rectangles, ellipses, lines and connectors with arrowheads, polygons, simple custom-shape presets and paths, fills (solid, gradient, picture, hatch), outlines, shadows, rotation. Not yet: charts, custom shapes defined by formulas (drawn as rectangles), arcs in paths, animations, notes, text auto-fit |
+| ODS | First version: cached cell values, number/date formats, cell styles (font, fill, borders, alignment), merges, column widths and row heights, hidden sheets/rows/columns, page size, margins and scaling. Also headers and footers (regions, page number, page count, sheet name) and print ranges. Not yet: formulas without cached values, drawings, images, charts, comments |
+| ODT | First version: paragraphs and headings with styles and inheritance, spans, white-space rules, lists (bullets, numbers, indents), tables (spans, widths, borders, shading), pictures and text boxes (inline and floating), hyperlinks and bookmarks, footnotes, page number fields, page size and margins, headers and footers. Also tab stops and page-style changes (a new section where a paragraph or table names another page style; a first-page style is read as the style that follows it). Not yet: text sections, outline numbering of headings, drawing shapes, charts, columns, tracked changes |
+| ODP | First version: slide size and master-page objects (footer, date and slide number follow the page's display flags), backgrounds (color, gradient, picture), text frames with outline levels, bullets and numbering, tables (template styles, spans, borders), pictures with cropping, rectangles, ellipses, lines and connectors with arrowheads, polygons, simple custom-shape presets and paths, fills (solid, gradient, picture, hatch), outlines, shadows, rotation. Not yet: charts, custom shapes defined by formulas (drawn as rectangles), arcs in paths, animations, notes, text auto-fit |
 | Flat ODF (`.fods`, `.fodt`, `.fodp`) | Read like the zipped formats |
-| XLS (`DotOffice.Binary`) | First version (Excel 97-2003, BIFF8, inside a compound file whose sector chains are checked for loops and sizes): cached cell values and formula results, shared strings, number and date formats, cell styles (fonts, fills, borders, alignment, rotation), merges, column widths and row heights, hidden sheets/rows/columns, page size, margins, scaling and fit-to-page, headers and footers. Encrypted files are rejected. Not yet: drawings, charts, images, comments, print areas, BIFF5 (Excel 5/95) |
-| ODP, DOC, XLS, PPT | Not supported (planned: ODF and the binary formats get their own readers, `DotOffice.Odf` and `DotOffice.Binary`) |
+| XLS | First version (Excel 97-2003, BIFF8, inside a compound file whose sector chains are checked for loops and sizes): cached cell values and formula results, shared strings, number and date formats, cell styles (fonts, fills, borders, alignment, rotation), merges, column widths and row heights, hidden sheets/rows/columns, page size, margins, scaling and fit-to-page, headers and footers. Encrypted files are rejected. Not yet: drawings, charts, images, comments, print areas, BIFF5 (Excel 5/95) |
+| DOC | First version (Word 97-2003): paragraph and character styles, lists, tables, headers and footers with page numbers, footnotes and endnotes, section page numbering, frames, floating text boxes, shapes and pictures, inline pictures. Not yet: Word 6/95 files, picture cropping, WordArt |
+| PPT | Not supported |
 
 Fonts the document names but that are not available are substituted (metric-compatible Liberation, Carlito and Caladea fonts are
 preferred when installed) and reported through `ConvertOptions.Warnings`. On Linux and in containers, install those fonts or pass
@@ -49,21 +50,13 @@ writer) are usable but may change in any 0.x release.
 - 100% managed code: runs anywhere .NET runs (containers, Linux, AOT)
 - No GPL/AGPL or restrictive-license dependencies
 
-## Packages
+## Package
 
-Install `DotOffice.Converter`; it brings in the others. Its public API is `DocumentConverter`, `ConvertOptions` and `DocumentFormat`, plus `FontCollection` (DotOffice.Fonts) and `ConversionWarning`, `IConversionWarningSink` and `ConversionWarningList` (DotOffice.Core). Everything else is internal; the other packages only split the implementation.
+One package, `DotOffice`. Its public API is `DocumentConverter`, `ConvertOptions`, `DocumentFormat`, `FontCollection`, `ConversionWarning`, `IConversionWarningSink` and `ConversionWarningList`, all in the `DotOffice` namespace; everything else is internal. The source is split by area under `src/DotOffice`: `Core` (document model and shared OPC/DrawingML/number-format helpers), `Fonts` (OpenType parsing, shaping, subsetting), `Pdf` (PDF writer), `Layout` (line breaking, pagination, tables, sheets and slides), `Docx`, `Xlsx`, `Pptx`, `Odf` and `Binary` (readers) and `Converter`.
 
-| Package | Contents (internal) |
-|---|---|
-| `DotOffice.Core` | Format-neutral document model, shared OPC/DrawingML/number-format helpers |
-| `DotOffice.Fonts` | OpenType parsing, shaping, subsetting, font resolution |
-| `DotOffice.Pdf` | PDF writer |
-| `DotOffice.Layout` | Line breaking, pagination, tables, sheets and slides |
-| `DotOffice.Docx` / `Xlsx` / `Pptx` | OOXML readers |
-| `DotOffice.Odf` / `Binary` | OpenDocument and Office 97-2003 readers |
-| `DotOffice.Converter` | Public facade |
+The public surface is recorded in `src/DotOffice/PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt`; the build fails when it changes without them.
 
-The public surface is recorded in each project's `PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt`; the build fails when it changes without them.
+Versions up to 0.1.0-preview.1 were published as ten packages (`DotOffice.Converter`, `DotOffice.Core`, ...); they are replaced by `DotOffice`.
 
 ## Roadmap
 

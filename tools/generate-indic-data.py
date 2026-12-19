@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generates the Unicode tables used by the Indic shaper:
 
-  src/DotOffice.Fonts/Shaping/IndicData.g.cs  shaping category and position of each character (as in
+  src/DotOffice/Fonts/Shaping/IndicData.g.cs  shaping category and position of each character (as in
                                               HarfBuzz's gen-indic-table.py)
-  src/DotOffice.Fonts/Shaping/KhmerData.g.cs  the Khmer shaper's categories of the Khmer block and the shared
+  src/DotOffice/Fonts/Shaping/KhmerData.g.cs  the Khmer shaper's categories of the Khmer block and the shared
                                               characters (the same script, with the Khmer-only categories)
-  src/DotOffice.Fonts/Shaping/MyanmarData.g.cs  the same for the Myanmar shaper
+  src/DotOffice/Fonts/Shaping/MyanmarData.g.cs  the same for the Myanmar shaper
 
 Usage: python3 tools/generate-indic-data.py [directory containing the UCD files]
 Without an argument the files are downloaded from unicode.org (version below).
@@ -199,7 +199,7 @@ def write(name, data, mode):
             "    public static ReadOnlySpan<ushort> RangeValues => new ushort[]\n    {\n"]
     out += wrap([f"0x{v:X}" for v in values])
     out += ["    };\n}\n"]
-    path = os.path.join(ROOT, f"src/DotOffice.Fonts/Shaping/{name}.g.cs")
+    path = os.path.join(ROOT, f"src/DotOffice/Fonts/Shaping/{name}.g.cs")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("".join(out))
     print(f"wrote {path}: {len(starts)} ranges")

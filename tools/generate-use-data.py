@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the Unicode table used by the Universal Shaping Engine shaper:
 
-  src/DotOffice.Fonts/Shaping/UseData.g.cs  USE category of each character, a port of the classification in
+  src/DotOffice/Fonts/Shaping/UseData.g.cs  USE category of each character, a port of the classification in
                                             HarfBuzz's gen-use-table.py (MIT license, see THIRD-PARTY-NOTICES.md)
 
 Only characters of the scripts DotOffice shapes with USE (Sinhala, Tibetan) and of the Common and Inherited scripts
@@ -220,7 +220,7 @@ def main():
             "    public static ReadOnlySpan<byte> RangeValues => new byte[]\n    {\n"]
     out += wrap([str(v) for v in values])
     out += ["    };\n}\n"]
-    path = os.path.join(ROOT, "src/DotOffice.Fonts/Shaping/UseData.g.cs")
+    path = os.path.join(ROOT, "src/DotOffice/Fonts/Shaping/UseData.g.cs")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("".join(out))
     print(f"wrote {path}: {len(starts)} ranges, {len(data)} characters")

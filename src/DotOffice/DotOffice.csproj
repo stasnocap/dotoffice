@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <PackageId>DotOffice</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Layout\Hyphenation\hyph_*.dic" LogicalName="DotOffice.Hyphenation.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="DotOffice.Tests" />
+  </ItemGroup>
+
+</Project>

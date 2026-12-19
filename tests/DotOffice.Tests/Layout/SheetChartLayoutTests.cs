@@ -35,7 +35,7 @@ public class SheetChartLayoutTests
         sheet.Charts.Add(chart);
         var workbook = new Workbook();
         workbook.Sheets.Add(sheet);
-        return new SheetLayoutEngine(new LayoutOptions { Fonts = new DotOffice.Fonts.FontResolver(new DotOffice.Fonts.FontCollection().Add(Liberation)) }).Layout(workbook).Pages[0];
+        return new SheetLayoutEngine(new LayoutOptions { Fonts = new DotOffice.Fonts.FontResolver(new DotOffice.FontCollection().Add(Liberation)) }).Layout(workbook).Pages[0];
     }
 
     private static string Text(LayoutPage page) => string.Concat(page.Items.OfType<TextItem>().Select(t => t.Text));

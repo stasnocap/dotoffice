@@ -1,6 +1,4 @@
-using DotOffice.Converter;
-using DotOffice.Core;
-using DotOffice.Fonts;
+using DotOffice;
 using DotOffice.Samples;
 
 // Usage:

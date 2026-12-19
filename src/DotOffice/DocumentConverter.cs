@@ -3,11 +3,12 @@ using DotOffice.Docx;
 using DotOffice.Fonts;
 using DotOffice.Layout;
 using DotOffice.Binary;
+using DotOffice.Converter;
 using DotOffice.Odf;
 using DotOffice.Pptx;
 using DotOffice.Xlsx;
 
-namespace DotOffice.Converter;
+namespace DotOffice;
 
 public enum DocumentFormat { Docx, Xlsx, Pptx, Pdf, Ods, Odt, Odp, Xls, Doc }
 

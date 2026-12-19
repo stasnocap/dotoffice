@@ -1,4 +1,4 @@
-namespace DotOffice.Core;
+namespace DotOffice;
 
 /// <summary>A non-fatal problem found during conversion (unsupported content, substituted font…).</summary>
 public sealed record ConversionWarning(string Code, string Message)

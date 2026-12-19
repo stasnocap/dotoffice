@@ -7,7 +7,7 @@ namespace DotOffice.Binary;
 internal sealed class BinaryReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
-    public DotOffice.Core.IConversionWarningSink? Warnings { get; init; }
+    public DotOffice.IConversionWarningSink? Warnings { get; init; }
 
     /// <summary>Maximum size of the whole file.</summary>
     public long MaxFileSize { get; init; } = 512L * 1024 * 1024;

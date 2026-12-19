@@ -19,14 +19,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\DotOffice.Converter\DotOffice.Converter.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="Assets/**" CopyToOutputDirectory="PreserveNewest" />
-    <ProjectReference Include="..\..\src\DotOffice.Pdf\DotOffice.Pdf.csproj" />
-    <ProjectReference Include="..\..\src\DotOffice.Binary\DotOffice.Binary.csproj" />
-    <ProjectReference Include="..\..\src\DotOffice.Odf\DotOffice.Odf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DotOffice\DotOffice.csproj" />
   </ItemGroup>
 
 </Project>
