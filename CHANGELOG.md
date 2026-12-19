@@ -5,6 +5,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Added
+- `FontCollection.AddDirectory` and the installed-font index also read `.otf` (CFF) fonts, after all `.ttf`/`.ttc` files, so a family that exists both ways keeps its TrueType faces.
 - Symbol packages (`.snupkg`) with SourceLink, so a debugger can step into DotOffice.
 - A versioning and support policy (README) and SECURITY.md; ODF, DOC and XLS input are marked preview.
 

@@ -136,15 +136,22 @@ internal static class FontDirectories
 
     internal static IEnumerable<string> EnumerateFontFiles(IEnumerable<string> directories)
     {
+        var dirs = directories.Where(Directory.Exists).ToList();
+        // TrueType files of every directory come first, then CFF-flavoured .otf files: where a family exists both ways,
+        // the earlier file wins ties, so adding .otf support did not change the faces already chosen.
+        foreach (var dir in dirs)
+            foreach (var file in Enumerate(dir, "*.ttf", "*.ttc")) yield return file;
+        foreach (var dir in dirs)
+            foreach (var file in Enumerate(dir, "*.otf")) yield return file;
+    }
+
+    private static IEnumerable<string> Enumerate(string dir, params string[] patterns)
+    {
         var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, MatchCasing = MatchCasing.CaseInsensitive };
-        foreach (var dir in directories)
-        {
-            if (!Directory.Exists(dir)) continue;
-            // Sorted: the order decides which family is the fallback, and file systems list files in different orders.
-            var files = Directory.EnumerateFiles(dir, "*.ttf", options).Concat(Directory.EnumerateFiles(dir, "*.ttc", options))
-                .Select(f => (Relative: Path.GetRelativePath(dir, f).Replace('\\', '/'), Full: f))
-                .OrderBy(f => f.Relative, StringComparer.Ordinal);
-            foreach (var file in files) yield return file.Full;
-        }
+        // Sorted: the order decides which family is the fallback, and file systems list files in different orders.
+        return patterns.SelectMany(p => Directory.EnumerateFiles(dir, p, options))
+            .Select(f => (Relative: Path.GetRelativePath(dir, f).Replace('\\', '/'), Full: f))
+            .OrderBy(f => f.Relative, StringComparer.Ordinal)
+            .Select(f => f.Full);
     }
 }

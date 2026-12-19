@@ -5,7 +5,7 @@ namespace DotOffice;
 /// <summary>
 /// Fonts supplied by the application, for <see cref="ConvertOptions.Fonts"/>: consulted before installed fonts, and the
 /// only fonts used when <see cref="ConvertOptions.UseSystemFonts"/> is false. Fill it once and share it; it is thread-safe.
-/// TrueType outlines (.ttf, and the TrueType faces of .ttc collections) are supported.
+/// TrueType (.ttf, .ttc) and OpenType CFF (.otf) fonts are supported.
 /// </summary>
 public sealed class FontCollection : IFontProvider
 {
@@ -48,7 +48,7 @@ public sealed class FontCollection : IFontProvider
         return Add(File.ReadAllBytes(path));
     }
 
-    /// <summary>Adds every .ttf and .ttc font in a directory and its subdirectories, skipping files that cannot be read.</summary>
+    /// <summary>Adds every .ttf, .ttc and .otf font in a directory and its subdirectories (.otf files after the others), skipping files that cannot be read.</summary>
     /// <returns>This collection.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="path"/> is null.</exception>
     public FontCollection AddDirectory(string path)
