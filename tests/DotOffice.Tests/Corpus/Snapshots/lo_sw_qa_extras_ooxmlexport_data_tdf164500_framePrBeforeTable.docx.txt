@@ -1,0 +1,42 @@
+pages 1
+
+page 1 419.6x297.7
+items Anchor=1 Line=32 Rect=2
+72.0 82.5 11.0 Liberation Sans |Table1
+215.2 82.5 11.0 Liberation Sans |Needs
+247.0 82.5 11.0 Liberation Sans | 
+250.1 82.5 11.0 Liberation Sans |dummy
+286.1 82.5 11.0 Liberation Sans | 
+289.2 82.5 11.0 Liberation Sans |para
+72.0 145.7 11.0 Liberation Sans |1
+90.0 145.7 11.0 Liberation Sans |2
+72.0 158.8 11.0 Liberation Sans |3
+90.0 158.8 11.0 Liberation Sans |4
+72.0 172.0 11.0 Liberation Sans |Table2
+119.7 145.2 11.0 Liberation Sans |Needs
+151.5 145.2 11.0 Liberation Sans | 
+154.6 145.2 11.0 Liberation Sans |empy
+181.5 145.2 11.0 Liberation Sans | 
+184.5 145.2 11.0 Liberation Sans |para
+206.5 145.2 11.0 Liberation Sans | 
+209.6 145.2 11.0 Liberation Sans |for
+222.4 145.2 11.0 Liberation Sans | 
+225.5 145.2 11.0 Liberation Sans |frame
+72.0 95.6 11.0 Liberation Sans |Text
+93.4 95.6 11.0 Liberation Sans | 
+96.4 95.6 11.0 Liberation Sans |to
+105.6 95.6 11.0 Liberation Sans | 
+108.7 95.6 11.0 Liberation Sans |be
+120.9 95.6 11.0 Liberation Sans | 
+124.0 95.6 11.0 Liberation Sans |framed
+72.0 120.2 11.0 Liberation Sans |Framed
+109.9 120.2 11.0 Liberation Sans | 
+113.0 120.2 11.0 Liberation Sans |–
+119.1 120.2 11.0 Liberation Sans | 
+122.1 120.2 11.0 Liberation Sans |together
+162.5 120.2 11.0 Liberation Sans | 
+165.5 120.2 11.0 Liberation Sans |with
+185.1 120.2 11.0 Liberation Sans | 
+188.2 120.2 11.0 Liberation Sans |this
+205.3 120.2 11.0 Liberation Sans | 
+208.3 120.2 11.0 Liberation Sans |paragraph

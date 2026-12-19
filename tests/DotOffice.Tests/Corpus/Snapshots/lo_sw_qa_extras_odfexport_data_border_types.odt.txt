@@ -1,0 +1,29 @@
+pages 1
+
+page 1 595.3x841.9
+items Line=36
+59.4 73.0 12.0 Noto Sans |solid
+59.4 120.5 12.0 Noto Sans |dotted
+59.4 168.1 12.0 Noto Sans |long
+84.6 168.1 12.0 Noto Sans | 
+87.7 168.1 12.0 Noto Sans |dashed
+59.4 215.6 12.0 Noto Sans |fine
+80.9 215.6 12.0 Noto Sans | 
+84.0 215.6 12.0 Noto Sans |dashed
+59.4 263.2 12.0 Noto Sans |dash-
+90.6 263.2 12.0 Noto Sans |dot
+59.4 310.8 12.0 Noto Sans |dash-
+90.6 310.8 12.0 Noto Sans |dot-
+113.4 310.8 12.0 Noto Sans |dot
+59.4 358.5 12.0 Noto Sans |yet
+76.7 358.5 12.0 Noto Sans | 
+79.8 358.5 12.0 Noto Sans |another
+124.7 358.5 12.0 Noto Sans | 
+127.8 358.5 12.0 Noto Sans |solid
+154.4 358.5 12.0 Noto Sans | 
+157.5 358.5 12.0 Noto Sans |line
+59.4 407.7 12.0 Noto Sans |fine
+80.9 407.7 12.0 Noto Sans | 
+84.0 407.7 12.0 Noto Sans |double
+123.3 407.7 12.0 Noto Sans | 
+126.4 407.7 12.0 Noto Sans |line

@@ -1,0 +1,4 @@
+pages 1
+
+page 1 720.0x540.0
+items Anchor=1 Line=12 Pop=12 Push=12 Rect=1

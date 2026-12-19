@@ -1,0 +1,13 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 63.3 10.0 Liberation Sans |hyperlink
+96.0 63.3 10.0 Liberation Sans | 
+98.8 63.3 10.0 Liberation Sans |with
+116.6 63.3 10.0 Liberation Sans | 
+119.4 63.3 10.0 Liberation Sans |#
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1

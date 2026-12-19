@@ -1,0 +1,67 @@
+pages 3
+
+page 1 793.7x446.5
+items Pop=1 Push=1
+384.6 71.4 44.0 Liberation Sans |1
+
+page 2 793.7x446.5
+items Pop=2 Push=2
+384.6 71.4 44.0 Liberation Sans |2
+55.4 153.3 32.0 Liberation Sans |•
+80.9 153.3 32.0 Liberation Sans |Lorem
+171.6 153.3 32.0 Liberation Sans | 
+180.5 153.3 32.0 Liberation Sans |ipsum
+265.9 153.3 32.0 Liberation Sans | 
+274.7 153.3 32.0 Liberation Sans |dolor
+345.9 153.3 32.0 Liberation Sans | 
+354.8 153.3 32.0 Liberation Sans |sit
+386.8 153.3 32.0 Liberation Sans | 
+395.7 153.3 32.0 Liberation Sans |amet,
+475.7 153.3 32.0 Liberation Sans | 
+484.6 153.3 32.0 Liberation Sans |consectetur
+80.9 191.7 32.0 Liberation Sans |adipiscing
+223.2 191.7 32.0 Liberation Sans | 
+232.1 191.7 32.0 Liberation Sans |elit.
+281.9 191.7 32.0 Liberation Sans | 
+290.8 191.7 32.0 Liberation Sans |Maecenas
+438.4 191.7 32.0 Liberation Sans | 
+447.3 191.7 32.0 Liberation Sans |et
+474.0 191.7 32.0 Liberation Sans | 
+482.9 191.7 32.0 Liberation Sans |massa
+577.2 191.7 32.0 Liberation Sans | 
+586.0 191.7 32.0 Liberation Sans |ipsum.
+80.9 230.1 32.0 Liberation Sans |Nullam
+180.5 230.1 32.0 Liberation Sans | 
+189.4 230.1 32.0 Liberation Sans |laoreet
+287.2 230.1 32.0 Liberation Sans | 
+296.1 230.1 32.0 Liberation Sans |volutpat
+408.2 230.1 32.0 Liberation Sans | 
+417.1 230.1 32.0 Liberation Sans |ornare.
+518.5 230.1 32.0 Liberation Sans | 
+527.4 230.1 32.0 Liberation Sans |In
+554.0 230.1 32.0 Liberation Sans | 
+562.9 230.1 32.0 Liberation Sans |id
+587.8 230.1 32.0 Liberation Sans | 
+596.7 230.1 32.0 Liberation Sans |lobortis
+80.9 268.5 32.0 Liberation Sans |tortor.
+164.5 268.5 32.0 Liberation Sans | 
+173.4 268.5 32.0 Liberation Sans |Donec
+265.9 268.5 32.0 Liberation Sans | 
+274.8 268.5 32.0 Liberation Sans |convallis
+397.5 268.5 32.0 Liberation Sans | 
+406.4 268.5 32.0 Liberation Sans |ligula
+481.1 268.5 32.0 Liberation Sans | 
+490.0 268.5 32.0 Liberation Sans |lorem,
+578.9 268.5 32.0 Liberation Sans | 
+587.8 268.5 32.0 Liberation Sans |in
+80.9 306.9 32.0 Liberation Sans |consectetur
+246.3 306.9 32.0 Liberation Sans | 
+255.2 306.9 32.0 Liberation Sans |lectus
+338.8 306.9 32.0 Liberation Sans | 
+347.7 306.9 32.0 Liberation Sans |congue
+452.7 306.9 32.0 Liberation Sans | 
+461.6 306.9 32.0 Liberation Sans |vel.
+
+page 3 793.7x446.5
+items Pop=1 Push=1
+384.6 71.4 44.0 Liberation Sans |3

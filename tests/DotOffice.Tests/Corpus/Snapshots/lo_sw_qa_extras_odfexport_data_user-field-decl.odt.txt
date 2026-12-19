@@ -1,0 +1,6 @@
+pages 1
+
+page 1 595.3x841.9
+items Line=12
+59.5 73.0 12.0 Noto Sans |valueTable
+56.7 117.8 12.0 Noto Sans |value

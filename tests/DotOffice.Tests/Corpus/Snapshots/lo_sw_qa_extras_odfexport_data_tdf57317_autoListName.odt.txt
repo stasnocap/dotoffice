@@ -1,0 +1,18 @@
+pages 1
+
+page 1 419.6x297.6
+items 
+121.6 70.2 12.0 Noto Sans |Changing
+176.1 70.2 12.0 Noto Sans | 
+179.2 70.2 12.0 Noto Sans |numbering
+242.2 70.2 12.0 Noto Sans | 
+245.4 70.2 12.0 Noto Sans |to
+256.9 70.2 12.0 Noto Sans | 
+260.1 70.2 12.0 Noto Sans |bullets
+74.7 88.4 12.0 Noto Sans |>1<
+127.6 88.4 12.0 Noto Sans |bullet
+159.7 88.4 12.0 Noto Sans | 
+162.8 88.4 12.0 Noto Sans |&
+171.6 88.4 12.0 Noto Sans | 
+174.7 88.4 12.0 Noto Sans |round-
+213.0 88.4 12.0 Noto Sans |trip

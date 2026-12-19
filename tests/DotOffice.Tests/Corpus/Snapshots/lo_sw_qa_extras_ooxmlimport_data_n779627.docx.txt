@@ -1,0 +1,9 @@
+pages 1
+
+page 1 612.0x792.0
+items Line=20
+92.4 82.0 11.0 Liberation Sans |a
+161.5 82.0 11.0 Liberation Sans |b
+250.6 82.0 11.0 Liberation Sans |c
+366.4 82.0 11.0 Liberation Sans |d
+458.0 82.0 11.0 Liberation Sans |e

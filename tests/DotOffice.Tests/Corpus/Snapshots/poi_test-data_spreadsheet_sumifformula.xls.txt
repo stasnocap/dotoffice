@@ -1,0 +1,15 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+75.5 81.2 10.0 Liberation Sans |1000
+137.9 81.2 10.0 Liberation Sans |1
+183.7 81.2 10.0 Liberation Sans |5
+75.5 94.0 10.0 Liberation Sans |2000
+137.9 94.0 10.0 Liberation Sans |2
+75.5 106.7 10.0 Liberation Sans |3000
+137.9 106.7 10.0 Liberation Sans |3
+75.5 119.5 10.0 Liberation Sans |4000
+137.9 119.5 10.0 Liberation Sans |4
+75.5 132.2 10.0 Liberation Sans |5000
+137.9 132.2 10.0 Liberation Sans |5

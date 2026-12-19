@@ -1,0 +1,11 @@
+pages 1
+
+page 1 793.7x446.5
+items Pop=2 Push=2
+303.9 71.4 44.0 Liberation Sans |Tdf90626
+46.9 201.4 32.0 Liberation Sans |T
+66.4 201.4 10.0 Liberation Sans |est
+46.9 239.8 10.0 Liberation Sans |T
+53.0 239.8 32.0 Liberation Sans |est
+46.9 278.2 32.0 Liberation Sans |Test
+46.9 295.2 10.0 Liberation Sans |Test

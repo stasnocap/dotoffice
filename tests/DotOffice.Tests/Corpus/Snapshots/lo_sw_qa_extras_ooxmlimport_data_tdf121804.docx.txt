@@ -1,0 +1,8 @@
+pages 1
+
+page 1 612.0x792.0
+items Anchor=1 Line=8 Pop=2 Push=2 Rect=2
+119.0 110.7 11.0 Liberation Sans |aaa
+137.3 107.0 7.3 Liberation Sans |bbb
+149.5 112.2 7.3 Liberation Sans |ccc
+268.2 128.3 11.0 Liberation Sans |second

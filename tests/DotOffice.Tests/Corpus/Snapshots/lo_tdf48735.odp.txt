@@ -1,0 +1,24 @@
+pages 1
+
+page 1 793.7x595.3
+items Image=1 Pop=3 Push=3
+59.3 63.4 44.0 Liberation Sans |Crop
+154.7 63.4 44.0 Liberation Sans | 
+166.9 63.4 44.0 Liberation Sans |test:
+250.1 63.4 44.0 Liberation Sans | 
+262.3 63.4 44.0 Liberation Sans |if
+284.3 63.4 44.0 Liberation Sans | 
+296.5 63.4 44.0 Liberation Sans |you
+367.4 63.4 44.0 Liberation Sans | 
+379.7 63.4 44.0 Liberation Sans |see
+450.6 63.4 44.0 Liberation Sans | 
+462.8 63.4 44.0 Liberation Sans |green
+575.4 63.4 44.0 Liberation Sans | 
+587.6 63.4 44.0 Liberation Sans |square,
+247.6 116.2 44.0 Liberation Sans |then
+333.3 116.2 44.0 Liberation Sans | 
+345.5 116.2 44.0 Liberation Sans |crop
+431.1 116.2 44.0 Liberation Sans | 
+443.3 116.2 44.0 Liberation Sans |is
+475.1 116.2 44.0 Liberation Sans | 
+487.3 116.2 44.0 Liberation Sans |ok.

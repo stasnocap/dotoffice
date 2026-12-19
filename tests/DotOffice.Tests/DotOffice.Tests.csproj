@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <None Include="Assets/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Corpus/Files/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

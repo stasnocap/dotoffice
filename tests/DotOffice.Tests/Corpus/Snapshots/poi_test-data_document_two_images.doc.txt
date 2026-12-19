@@ -1,0 +1,15 @@
+pages 1
+
+page 1 595.3x841.9
+items Image=2
+110.0 92.0 12.0 Noto Sans | 
+113.1 92.0 12.0 Noto Sans |the
+131.6 92.0 12.0 Noto Sans | 
+134.8 92.0 12.0 Noto Sans |jpg
+152.6 92.0 12.0 Noto Sans | 
+155.7 92.0 12.0 Noto Sans |file
+110.0 135.0 12.0 Noto Sans |the
+128.5 135.0 12.0 Noto Sans | 
+131.6 135.0 12.0 Noto Sans |png
+153.8 135.0 12.0 Noto Sans | 
+156.9 135.0 12.0 Noto Sans |file

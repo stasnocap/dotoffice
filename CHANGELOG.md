@@ -4,6 +4,9 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- Tests: layout snapshots of 111 real-world documents in all eight input formats, and a CI job that publishes with Native AOT.
+
 ## [0.1.0-preview.2] - 2026-12-19
 
 ### Breaking

@@ -1,0 +1,42 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+78.9 65.4 11.0 Liberation Sans |2.1
+133.8 65.4 11.0 Liberation Sans |0
+78.9 80.7 11.0 Liberation Sans |2.2
+133.8 80.7 11.0 Liberation Sans |0
+78.9 96.0 11.0 Liberation Sans |2.3
+133.8 96.0 11.0 Liberation Sans |0
+78.9 111.3 11.0 Liberation Sans |2.4
+133.8 111.3 11.0 Liberation Sans |0
+78.9 126.6 11.0 Liberation Sans |2.5
+133.8 126.6 11.0 Liberation Sans |0
+78.9 141.9 11.0 Liberation Sans |2.6
+133.8 141.9 11.0 Liberation Sans |0
+78.9 157.2 11.0 Liberation Sans |2.7
+133.8 157.2 11.0 Liberation Sans |0
+78.9 172.5 11.0 Liberation Sans |2.8
+133.8 172.5 11.0 Liberation Sans |0
+78.9 187.8 11.0 Liberation Sans |2.9
+133.8 187.8 11.0 Liberation Sans |0
+88.0 203.1 11.0 Liberation Sans |3
+133.8 203.1 11.0 Liberation Sans |1
+78.9 218.4 11.0 Liberation Sans |3.1
+133.8 218.4 11.0 Liberation Sans |1
+78.9 233.7 11.0 Liberation Sans |3.2
+133.8 233.7 11.0 Liberation Sans |1
+78.9 249.0 11.0 Liberation Sans |3.3
+133.8 249.0 11.0 Liberation Sans |1
+78.9 264.3 11.0 Liberation Sans |3.4
+133.8 264.3 11.0 Liberation Sans |1
+78.9 279.6 11.0 Liberation Sans |3.5
+133.8 279.6 11.0 Liberation Sans |1
+78.9 294.9 11.0 Liberation Sans |3.6
+133.8 294.9 11.0 Liberation Sans |1
+78.9 310.2 11.0 Liberation Sans |3.7
+133.8 310.2 11.0 Liberation Sans |1
+78.9 325.5 11.0 Liberation Sans |3.8
+133.8 325.5 11.0 Liberation Sans |1
+78.9 340.8 11.0 Liberation Sans |3.9
+133.8 340.8 11.0 Liberation Sans |1

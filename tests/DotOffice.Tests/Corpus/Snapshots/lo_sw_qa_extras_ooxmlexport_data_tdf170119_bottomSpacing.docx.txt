@@ -1,0 +1,73 @@
+pages 4
+
+page 1 419.6x297.7
+items 
+72.0 82.0 11.0 Liberation Sans |A
+79.3 82.0 11.0 Liberation Sans | 
+82.4 82.0 11.0 Liberation Sans |continuous
+135.6 82.0 11.0 Liberation Sans | 
+138.7 82.0 11.0 Liberation Sans |section
+173.5 82.0 11.0 Liberation Sans | 
+176.6 82.0 11.0 Liberation Sans |break
+204.1 82.0 11.0 Liberation Sans | 
+207.1 82.0 11.0 Liberation Sans |can
+224.9 82.0 11.0 Liberation Sans | 
+227.9 82.0 11.0 Liberation Sans |have
+251.8 82.0 11.0 Liberation Sans | 
+254.8 82.0 11.0 Liberation Sans |a
+261.0 82.0 11.0 Liberation Sans | 
+264.0 82.0 11.0 Liberation Sans |large
+288.5 82.0 11.0 Liberation Sans | 
+291.5 82.0 11.0 Liberation Sans |below
+72.0 96.5 11.0 Liberation Sans |spacing.
+72.0 121.1 11.0 Liberation Sans |X
+
+page 2 419.6x297.7
+items 
+
+page 3 419.6x297.7
+items 
+72.0 232.0 11.0 Liberation Sans |However,
+118.5 232.0 11.0 Liberation Sans | 
+121.5 232.0 11.0 Liberation Sans |it
+127.0 232.0 11.0 Liberation Sans | 
+130.1 232.0 11.0 Liberation Sans |doesn’t
+165.5 232.0 11.0 Liberation Sans | 
+168.6 232.0 11.0 Liberation Sans |directly
+203.4 232.0 11.0 Liberation Sans | 
+206.5 232.0 11.0 Liberation Sans |affect
+233.4 232.0 11.0 Liberation Sans | 
+236.5 232.0 11.0 Liberation Sans |the
+251.7 232.0 11.0 Liberation Sans | 
+254.8 232.0 11.0 Liberation Sans |layout.
+287.2 232.0 11.0 Liberation Sans | 
+290.3 232.0 11.0 Liberation Sans |It
+296.4 232.0 11.0 Liberation Sans | 
+299.4 232.0 11.0 Liberation Sans |only
+
+page 4 419.6x297.7
+items 
+72.0 82.0 11.0 Liberation Sans |(indirectly)
+122.7 82.0 11.0 Liberation Sans | 
+125.8 82.0 11.0 Liberation Sans |affects
+158.2 82.0 11.0 Liberation Sans | 
+161.2 82.0 11.0 Liberation Sans |the
+176.5 82.0 11.0 Liberation Sans | 
+179.6 82.0 11.0 Liberation Sans |top
+194.9 82.0 11.0 Liberation Sans | 
+197.9 82.0 11.0 Liberation Sans |margin
+231.6 82.0 11.0 Liberation Sans | 
+234.6 82.0 11.0 Liberation Sans |of
+243.8 82.0 11.0 Liberation Sans | 
+246.9 82.0 11.0 Liberation Sans |the
+262.1 82.0 11.0 Liberation Sans | 
+265.2 82.0 11.0 Liberation Sans |following
+72.0 96.5 11.0 Liberation Sans |paragraph
+122.1 96.5 11.0 Liberation Sans | 
+125.2 96.5 11.0 Liberation Sans |–
+131.3 96.5 11.0 Liberation Sans | 
+134.4 96.5 11.0 Liberation Sans |consolidating
+198.6 96.5 11.0 Liberation Sans | 
+201.6 96.5 11.0 Liberation Sans |the
+216.9 96.5 11.0 Liberation Sans | 
+220.0 96.5 11.0 Liberation Sans |gap.

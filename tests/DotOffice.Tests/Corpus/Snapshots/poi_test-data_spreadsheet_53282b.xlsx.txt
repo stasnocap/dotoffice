@@ -1,0 +1,6 @@
+pages 1
+
+page 1 595.3x841.9
+items Line=1
+52.4 65.1 11.0 Liberation Sans |ABC
+52.4 80.1 11.0 Liberation Sans |#@_#

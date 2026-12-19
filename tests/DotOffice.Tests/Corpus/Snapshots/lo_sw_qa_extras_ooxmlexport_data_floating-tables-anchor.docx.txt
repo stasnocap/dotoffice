@@ -1,0 +1,13 @@
+pages 1
+
+page 1 595.3x841.9
+items Anchor=1 Line=8
+90.0 82.0 11.0 Liberation Sans |Anchor
+124.9 82.0 11.0 Liberation Sans | 
+127.9 82.0 11.0 Liberation Sans |point
+137.3 163.9 12.0 Liberation Sans |First
+160.6 163.9 12.0 Liberation Sans | 
+163.9 163.9 12.0 Liberation Sans |table
+138.8 280.3 12.0 Liberation Sans |Second
+179.5 280.3 12.0 Liberation Sans | 
+182.8 280.3 12.0 Liberation Sans |table

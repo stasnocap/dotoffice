@@ -1,0 +1,31 @@
+pages 3
+
+page 1 419.6x297.6
+items Rect=3
+167.6 70.2 12.0 Noto Sans |Default
+208.8 70.2 12.0 Noto Sans | 
+211.9 70.2 12.0 Noto Sans |header
+170.3 236.2 12.0 Noto Sans |Default
+211.5 236.2 12.0 Noto Sans | 
+214.6 236.2 12.0 Noto Sans |footer
+182.3 153.8 48.0 Noto Sans |1
+
+page 2 419.6x297.6
+items Rect=3
+167.6 70.2 12.0 Noto Sans |Default
+208.8 70.2 12.0 Noto Sans | 
+211.9 70.2 12.0 Noto Sans |header
+170.3 236.2 12.0 Noto Sans |Default
+211.5 236.2 12.0 Noto Sans | 
+214.6 236.2 12.0 Noto Sans |footer
+182.3 153.8 48.0 Noto Sans |2
+
+page 3 419.6x297.6
+items Rect=3
+167.6 70.2 12.0 Noto Sans |Default
+208.8 70.2 12.0 Noto Sans | 
+211.9 70.2 12.0 Noto Sans |header
+170.3 236.2 12.0 Noto Sans |Default
+211.5 236.2 12.0 Noto Sans | 
+214.6 236.2 12.0 Noto Sans |footer
+182.3 153.8 48.0 Noto Sans |3

@@ -1,0 +1,36 @@
+pages 2
+
+page 1 612.0x792.0
+items 
+110.7 61.0 10.0 Liberation Sans |1
+175.0 61.0 10.0 Liberation Sans |1
+233.7 61.0 10.0 Liberation Sans |10
+110.7 71.6 10.0 Liberation Sans |2
+175.0 71.6 10.0 Liberation Sans |2
+110.7 82.1 10.0 Liberation Sans |3
+175.0 82.1 10.0 Liberation Sans |3
+110.7 92.7 10.0 Liberation Sans |4
+175.0 92.7 10.0 Liberation Sans |4
+110.7 103.2 10.0 Liberation Sans |5
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1
+
+page 2 612.0x792.0
+items 
+110.7 63.3 10.0 Liberation Sans |6
+175.0 63.3 10.0 Liberation Sans |5
+110.7 76.1 10.0 Liberation Sans |7
+175.0 76.1 10.0 Liberation Sans |7
+110.7 101.7 10.0 Liberation Sans |1
+175.0 101.7 10.0 Liberation Sans |2
+239.0 101.7 10.0 Liberation Sans |3
+110.7 114.6 10.0 Liberation Sans |4
+175.0 114.6 10.0 Liberation Sans |5
+239.0 114.6 10.0 Liberation Sans |6
+110.7 127.4 10.0 Liberation Sans |5
+288.6 31.8 11.0 Liberation Sans |Sheet2
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |2

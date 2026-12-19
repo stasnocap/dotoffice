@@ -1,0 +1,25 @@
+pages 2
+
+page 1 612.0x792.0
+items Image=2 Line=4 Path=210 Polygon=1 Pop=9 Push=9
+248.0 304.3 11.0 Liberation Sans |Sheet
+276.7 304.3 11.0 Liberation Sans | 
+279.8 304.3 11.0 Liberation Sans |with
+299.3 304.3 11.0 Liberation Sans | 
+302.4 304.3 11.0 Liberation Sans |various
+337.8 304.3 11.0 Liberation Sans | 
+340.9 304.3 11.0 Liberation Sans |pictures
+241.2 319.3 11.0 Liberation Sans |(jpeg,
+268.8 319.3 11.0 Liberation Sans | 
+271.8 319.3 11.0 Liberation Sans |png,
+293.2 319.3 11.0 Liberation Sans | 
+296.3 319.3 11.0 Liberation Sans |wmf,
+319.5 319.3 11.0 Liberation Sans | 
+322.6 319.3 11.0 Liberation Sans |emf
+340.9 319.3 11.0 Liberation Sans | 
+343.9 319.3 11.0 Liberation Sans |and
+362.3 319.3 11.0 Liberation Sans | 
+365.4 319.3 11.0 Liberation Sans |pict)
+
+page 2 612.0x792.0
+items Image=1 Path=90 Pop=3 Push=3

@@ -1,0 +1,36 @@
+pages 1
+
+page 1 419.6x297.7
+items 
+131.4 85.4 12.0 Noto Sans +b |1.
+149.5 85.4 12.0 Noto Sans +b |ОБЩИЕ
+194.1 85.4 12.0 Noto Sans +b | 
+197.2 85.4 12.0 Noto Sans +b |ПОЛОЖЕНИЯ
+106.2 103.9 11.0 Noto Sans +b |Heading
+149.9 103.9 11.0 Noto Sans +b | 
+152.7 103.9 11.0 Noto Sans +b |1
+159.0 103.9 11.0 Noto Sans +b | 
+161.9 103.9 11.0 Noto Sans +b |is
+170.0 103.9 11.0 Noto Sans +b | 
+172.8 103.9 11.0 Noto Sans +b |not
+190.3 103.9 11.0 Noto Sans +b | 
+193.1 103.9 11.0 Noto Sans +b |numbered.
+250.4 103.9 11.0 Noto Sans +b | 
+253.3 103.9 11.0 Noto Sans +b |Why
+275.9 103.9 11.0 Noto Sans +b | 
+278.8 103.9 11.0 Noto Sans +b |not?
+35.4 122.0 11.0 Noto Sans +b +i |Heading
+79.1 122.0 11.0 Noto Sans +b +i | 
+82.0 122.0 11.0 Noto Sans +b +i |2
+88.3 122.0 11.0 Noto Sans +b +i | 
+91.2 122.0 11.0 Noto Sans +b +i |is
+99.3 122.0 11.0 Noto Sans +b +i | 
+102.1 122.0 11.0 Noto Sans +b +i |not
+119.5 122.0 11.0 Noto Sans +b +i | 
+122.4 122.0 11.0 Noto Sans +b +i |numbered
+176.8 122.0 11.0 Noto Sans +b +i | 
+179.6 122.0 11.0 Noto Sans +b +i |–
+185.1 122.0 11.0 Noto Sans +b +i | 
+188.0 122.0 11.0 Noto Sans +b +i |why
+209.0 122.0 11.0 Noto Sans +b +i | 
+211.9 122.0 11.0 Noto Sans +b +i |not?

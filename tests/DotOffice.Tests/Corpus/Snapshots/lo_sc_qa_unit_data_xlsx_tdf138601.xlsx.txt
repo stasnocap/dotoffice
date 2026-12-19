@@ -1,0 +1,11 @@
+pages 1
+
+page 1 595.3x841.9
+items Line=28 Rect=7
+71.1 65.5 12.0 Liberation Sans +b |4
+115.7 65.5 12.0 Liberation Sans +b |10
+185.7 65.5 12.0 Liberation Sans +b |5
+71.1 81.3 12.0 Liberation Sans +b |6
+119.1 81.3 12.0 Liberation Sans +b |2
+71.1 97.0 12.0 Liberation Sans +b |3
+119.1 97.0 12.0 Liberation Sans +b |7

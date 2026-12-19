@@ -1,0 +1,37 @@
+pages 1
+
+page 1 612.0x792.0
+items Pop=2 Push=2
+70.8 80.8 11.0 Liberation Sans |5
+180.9 68.5 11.0 Liberation Sans |Das
+200.5 68.5 11.0 Liberation Sans | 
+203.5 68.5 11.0 Liberation Sans |ist
+180.9 83.1 11.0 Liberation Sans |ein
+195.6 83.1 11.0 Liberation Sans | 
+198.6 83.1 11.0 Liberation Sans |sehr
+180.9 97.6 11.0 Liberation Sans |sehr
+180.9 112.1 11.0 Liberation Sans |sehr
+180.9 126.7 11.0 Liberation Sans |sehr
+180.9 141.2 11.0 Liberation Sans |sehr
+180.9 155.8 11.0 Liberation Sans |sehr
+180.9 170.3 11.0 Liberation Sans |sehr
+180.9 184.9 11.0 Liberation Sans |sehr
+180.9 199.4 11.0 Liberation Sans |sehr
+180.9 214.0 11.0 Liberation Sans |langer
+180.9 228.5 11.0 Liberation Sans |Text.
+273.0 68.5 11.0 Liberation Sans |Das
+292.6 68.5 11.0 Liberation Sans | 
+295.6 68.5 11.0 Liberation Sans |ist
+273.0 83.1 11.0 Liberation Sans |ein
+287.7 83.1 11.0 Liberation Sans | 
+290.7 83.1 11.0 Liberation Sans |sehr
+273.0 97.6 11.0 Liberation Sans |sehr
+273.0 112.1 11.0 Liberation Sans |sehr
+273.0 126.7 11.0 Liberation Sans |sehr
+273.0 141.2 11.0 Liberation Sans |sehr
+273.0 155.8 11.0 Liberation Sans |sehr
+273.0 170.3 11.0 Liberation Sans |sehr
+273.0 184.9 11.0 Liberation Sans |sehr
+273.0 199.4 11.0 Liberation Sans |sehr
+273.0 214.0 11.0 Liberation Sans |langer
+273.0 228.5 11.0 Liberation Sans |Text.

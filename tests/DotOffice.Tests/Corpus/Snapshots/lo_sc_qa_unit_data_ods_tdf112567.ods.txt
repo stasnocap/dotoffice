@@ -1,0 +1,8 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1

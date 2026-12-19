@@ -1,0 +1,23 @@
+pages 2
+
+page 1 612.0x792.0
+items 
+56.0 63.3 10.0 Liberation Sans |1One
+120.0 63.3 10.0 Liberation Sans |1One
+56.0 76.1 10.0 Liberation Sans |2Two
+56.0 88.9 10.0 Liberation Sans |3Three
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Oldal
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1
+
+page 2 612.0x792.0
+items 
+56.0 63.3 10.0 Liberation Sans |One
+120.0 63.3 10.0 Liberation Sans |Two
+56.0 76.1 10.0 Liberation Sans |Two
+56.0 88.9 10.0 Liberation Sans |Three
+288.6 31.8 11.0 Liberation Sans |Sheet2
+288.6 767.4 11.0 Liberation Sans |Oldal
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |2

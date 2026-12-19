@@ -1,0 +1,104 @@
+pages 2
+
+page 1 419.6x297.6
+items Line=1 Rect=1
+74.7 82.7 12.0 Noto Sans |1.
+92.7 82.7 12.0 Noto Sans |Footnote
+143.5 74.7 16.0 Noto Sans +b +i |1
+152.7 82.7 12.0 Noto Sans | 
+155.8 82.7 12.0 Noto Sans |test
+56.7 137.4 12.0 Noto Sans |Apparently
+118.5 137.4 12.0 Noto Sans | 
+121.7 137.4 12.0 Noto Sans |in
+132.2 137.4 12.0 Noto Sans | 
+135.3 137.4 12.0 Noto Sans |RTF,
+158.9 137.4 12.0 Noto Sans | 
+162.0 137.4 12.0 Noto Sans |the
+180.5 137.4 12.0 Noto Sans | 
+183.6 137.4 12.0 Noto Sans |numbering
+246.7 137.4 12.0 Noto Sans | 
+249.8 137.4 12.0 Noto Sans |format
+288.4 137.4 12.0 Noto Sans | 
+291.5 137.4 12.0 Noto Sans |is
+300.4 137.4 12.0 Noto Sans | 
+303.5 137.4 12.0 Noto Sans |retained
+56.7 155.6 12.0 Noto Sans |in
+67.2 155.6 12.0 Noto Sans | 
+70.3 155.6 12.0 Noto Sans |future
+105.3 155.6 12.0 Noto Sans | 
+108.5 155.6 12.0 Noto Sans |paragraph's
+176.6 155.6 12.0 Noto Sans | 
+179.7 155.6 12.0 Noto Sans |if
+186.9 155.6 12.0 Noto Sans | 
+190.0 155.6 12.0 Noto Sans |the
+208.6 155.6 12.0 Noto Sans | 
+211.7 155.6 12.0 Noto Sans |footnote
+260.4 155.6 12.0 Noto Sans | 
+263.5 155.6 12.0 Noto Sans |"inherits"
+316.2 155.6 12.0 Noto Sans | 
+319.3 155.6 12.0 Noto Sans |the
+56.7 173.8 12.0 Noto Sans |paragraph
+116.4 173.8 12.0 Noto Sans | 
+119.5 173.8 12.0 Noto Sans |properties.
+56.7 229.0 16.0 Noto Sans +b +i |1
+65.8 237.0 10.0 Noto Sans |Works
+95.5 237.0 10.0 Noto Sans | 
+98.1 237.0 10.0 Noto Sans |in
+106.8 237.0 10.0 Noto Sans | 
+109.4 237.0 10.0 Noto Sans |docx,
+134.4 237.0 10.0 Noto Sans | 
+137.0 237.0 10.0 Noto Sans |but
+152.9 237.0 10.0 Noto Sans | 
+155.5 237.0 10.0 Noto Sans |not
+171.4 237.0 10.0 Noto Sans | 
+174.0 237.0 10.0 Noto Sans |in
+182.7 237.0 10.0 Noto Sans | 
+185.3 237.0 10.0 Noto Sans |rtf
+
+page 2 419.6x297.6
+items 
+56.7 70.2 12.0 Noto Sans |The
+77.5 70.2 12.0 Noto Sans | 
+80.7 70.2 12.0 Noto Sans |character
+134.1 70.2 12.0 Noto Sans | 
+137.2 70.2 12.0 Noto Sans |properties
+195.8 70.2 12.0 Noto Sans | 
+199.0 70.2 12.0 Noto Sans |seem
+229.5 70.2 12.0 Noto Sans | 
+232.6 70.2 12.0 Noto Sans |to
+244.2 70.2 12.0 Noto Sans | 
+247.3 70.2 12.0 Noto Sans |be
+261.4 70.2 12.0 Noto Sans | 
+264.6 70.2 12.0 Noto Sans |saved
+297.3 70.2 12.0 Noto Sans | 
+300.4 70.2 12.0 Noto Sans |in
+310.9 70.2 12.0 Noto Sans | 
+314.0 70.2 12.0 Noto Sans |the
+56.7 88.4 12.0 Noto Sans |wrong
+93.1 88.4 12.0 Noto Sans | 
+96.3 88.4 12.0 Noto Sans |section
+136.6 88.4 12.0 Noto Sans | 
+139.8 88.4 12.0 Noto Sans |of
+151.1 88.4 12.0 Noto Sans | 
+154.3 88.4 12.0 Noto Sans |the
+172.8 88.4 12.0 Noto Sans | 
+175.9 88.4 12.0 Noto Sans |file
+193.0 88.4 12.0 Noto Sans | 
+196.1 88.4 12.0 Noto Sans |-
+200.0 88.4 12.0 Noto Sans | 
+203.1 88.4 12.0 Noto Sans |the
+221.6 88.4 12.0 Noto Sans | 
+224.7 88.4 12.0 Noto Sans |char
+249.6 88.4 12.0 Noto Sans | 
+252.7 88.4 12.0 Noto Sans |props
+285.4 88.4 12.0 Noto Sans | 
+288.6 88.4 12.0 Noto Sans |apply
+319.3 88.4 12.0 Noto Sans | 
+322.4 88.4 12.0 Noto Sans |to
+334.0 88.4 12.0 Noto Sans | 
+337.1 88.4 12.0 Noto Sans |the
+56.7 106.6 12.0 Noto Sans |footnote
+105.4 106.6 12.0 Noto Sans | 
+108.6 106.6 12.0 Noto Sans |text
+130.3 106.6 12.0 Noto Sans | 
+133.5 106.6 12.0 Noto Sans |instead.

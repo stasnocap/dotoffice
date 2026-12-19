@@ -1,0 +1,18 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 63.3 10.0 Liberation Sans |A5
+174.5 63.3 10.0 Liberation Sans |5
+110.4 76.1 10.0 Liberation Sans |5
+174.5 76.1 10.0 Liberation Sans |5
+110.4 88.9 10.0 Liberation Sans |0
+168.9 88.9 10.0 Liberation Sans |20
+104.9 101.7 10.0 Liberation Sans |20
+168.9 101.7 10.0 Liberation Sans |20
+110.4 114.6 10.0 Liberation Sans |0
+174.5 114.6 10.0 Liberation Sans |0
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.9 767.4 11.0 Liberation Sans |Seite
+313.9 767.4 11.0 Liberation Sans | 
+317.0 767.4 11.0 Liberation Sans |1

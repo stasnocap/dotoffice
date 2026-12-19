@@ -1,0 +1,6 @@
+pages 1
+
+page 1 595.4x842.0
+items Anchor=1 Line=12 Rect=1
+77.6 82.5 11.0 Liberation Sans |Test1
+303.0 82.5 11.0 Liberation Sans |Test2

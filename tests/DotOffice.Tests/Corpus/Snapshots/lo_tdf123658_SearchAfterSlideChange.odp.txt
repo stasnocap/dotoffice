@@ -1,0 +1,19 @@
+pages 3
+
+page 1 793.7x446.5
+items Pop=1 Push=1
+347.9 202.5 32.0 Liberation Sans |Slide
+419.1 202.5 32.0 Liberation Sans | 
+428.0 202.5 32.0 Liberation Sans |1
+
+page 2 793.7x446.5
+items Pop=1 Push=1
+347.9 202.5 32.0 Liberation Sans |Slide
+419.1 202.5 32.0 Liberation Sans | 
+428.0 202.5 32.0 Liberation Sans |2
+
+page 3 793.7x446.5
+items Pop=1 Push=1
+347.9 202.5 32.0 Liberation Sans |Slide
+419.1 202.5 32.0 Liberation Sans | 
+428.0 202.5 32.0 Liberation Sans |3

@@ -1,0 +1,8 @@
+pages 1
+
+page 1 612.0x792.0
+items Rect=1
+56.0 81.2 10.0 Liberation Sans |replaceMe
+56.0 94.0 10.0 Liberation Sans +b |replaceMe
+56.0 106.7 10.0 Liberation Sans |replaceMe
+56.0 133.3 36.0 Noto Sans |replaceMe

@@ -1,0 +1,10 @@
+pages 1
+
+page 1 612.0x792.0
+items Rect=2
+90.3 65.1 11.0 Liberation Sans |5
+84.2 80.1 11.0 Liberation Sans |10
+84.2 95.1 11.0 Liberation Sans |15
+90.3 110.1 11.0 Liberation Sans |1
+84.2 125.1 11.0 Liberation Sans |20
+90.3 140.1 11.0 Liberation Sans |9

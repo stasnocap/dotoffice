@@ -1,0 +1,12 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 82.4 11.0 Liberation Sans |あ
+101.8 82.4 11.0 Liberation Sans |b
+56.0 95.9 11.0 Liberation Sans |あ
+101.8 95.9 11.0 Liberation Sans |a
+56.0 109.4 11.0 Liberation Sans |い
+101.8 109.4 11.0 Liberation Sans |b
+56.0 122.9 11.0 Liberation Sans |う
+101.8 122.9 11.0 Liberation Sans |c

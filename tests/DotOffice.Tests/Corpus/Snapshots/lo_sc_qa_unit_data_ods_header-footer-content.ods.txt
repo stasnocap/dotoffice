@@ -1,0 +1,15 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+93.8 63.3 10.0 Liberation Sans |1111
+264.7 31.8 11.0 Liberation Sans |first
+282.4 31.8 11.0 Liberation Sans | 
+285.5 31.8 11.0 Liberation Sans |page
+310.0 31.8 11.0 Liberation Sans | 
+313.0 31.8 11.0 Liberation Sans |header
+267.8 767.4 11.0 Liberation Sans |first
+285.5 767.4 11.0 Liberation Sans | 
+288.6 767.4 11.0 Liberation Sans |page
+313.0 767.4 11.0 Liberation Sans | 
+316.1 767.4 11.0 Liberation Sans |footer

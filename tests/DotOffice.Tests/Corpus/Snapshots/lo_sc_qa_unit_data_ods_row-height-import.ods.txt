@@ -1,0 +1,26 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 80.5 10.0 Liberation Sans |30pt
+56.0 140.5 10.0 Liberation Sans |60pt
+56.0 230.5 10.0 Liberation Sans |90pt
+56.0 242.6 10.0 Liberation Sans |automatic
+99.4 242.6 10.0 Liberation Sans | 
+102.1 242.6 10.0 Liberation Sans |height
+56.0 362.6 10.0 Liberation Sans |120pt
+56.0 374.7 10.0 Liberation Sans |automatic
+99.4 374.7 10.0 Liberation Sans | 
+102.1 374.7 10.0 Liberation Sans |height
+129.4 374.7 10.0 Liberation Sans | 
+132.2 374.7 10.0 Liberation Sans |from
+152.2 374.7 10.0 Liberation Sans | 
+154.9 374.7 10.0 Liberation Sans |this
+170.5 374.7 10.0 Liberation Sans | 
+173.3 374.7 10.0 Liberation Sans |point
+195.0 374.7 10.0 Liberation Sans | 
+197.7 374.7 10.0 Liberation Sans |on.
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1

@@ -61,6 +61,18 @@ public static class DocumentConverter
             source = copy;
         }
 
+        var layout = Layout(source, from, options, ct);
+
+        ct.ThrowIfCancellationRequested();
+        using var pdf = new MemoryStream();
+        new PdfRenderer(options.EmbedFonts, options.Warnings).Render(layout, pdf);
+        pdf.Position = 0;
+        await pdf.CopyToAsync(output, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>Reads <paramref name="source"/> and lays it out into pages (the conversion without the PDF writer).</summary>
+    internal static LayoutDocument Layout(Stream source, DocumentFormat from, ConvertOptions options, CancellationToken ct = default)
+    {
         ct.ThrowIfCancellationRequested();
         LayoutDocument layout;
         if (from is DocumentFormat.Xlsx or DocumentFormat.Ods or DocumentFormat.Xls)
@@ -104,11 +116,7 @@ public static class DocumentConverter
             layout = new LayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings }).Layout(document, ct);
         }
 
-        ct.ThrowIfCancellationRequested();
-        using var pdf = new MemoryStream();
-        new PdfRenderer(options.EmbedFonts, options.Warnings).Render(layout, pdf);
-        pdf.Position = 0;
-        await pdf.CopyToAsync(output, ct).ConfigureAwait(false);
+        return layout;
     }
 
     private static FontResolver CreateResolver(ConvertOptions options) => (options.Fonts, options.UseSystemFonts) switch

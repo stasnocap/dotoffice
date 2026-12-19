@@ -1,0 +1,62 @@
+pages 1
+
+page 1 612.0x792.0
+items Line=200 Rect=7
+80.0 64.8 12.0 Liberation Sans +b |ID
+131.3 64.8 12.0 Liberation Sans +b |Weight
+198.7 64.8 12.0 Liberation Sans +b |Value
+272.7 64.8 12.0 Liberation Sans +b |Xi
+380.9 64.8 12.0 Liberation Sans +b |Total
+407.6 64.8 12.0 Liberation Sans +b | 
+410.9 64.8 12.0 Liberation Sans +b |Value
+82.7 79.8 12.0 Liberation Sans |0
+141.7 79.8 12.0 Liberation Sans |2.6
+204.0 79.8 12.0 Liberation Sans |132
+274.7 79.8 12.0 Liberation Sans |0
+401.2 79.8 12.0 Liberation Sans |565
+82.7 94.8 12.0 Liberation Sans |1
+141.7 94.8 12.0 Liberation Sans |1.8
+207.3 94.8 12.0 Liberation Sans |94
+274.7 94.8 12.0 Liberation Sans |0
+82.7 109.8 12.0 Liberation Sans |2
+146.7 109.8 12.0 Liberation Sans |2
+204.0 109.8 12.0 Liberation Sans |110
+274.7 109.8 12.0 Liberation Sans |1
+377.6 109.8 12.0 Liberation Sans +b |Total
+404.2 109.8 12.0 Liberation Sans +b | 
+407.6 109.8 12.0 Liberation Sans +b |Weight
+82.7 124.8 12.0 Liberation Sans |3
+141.7 124.8 12.0 Liberation Sans |3.5
+204.0 124.8 12.0 Liberation Sans |190
+274.7 124.8 12.0 Liberation Sans |0
+404.6 124.8 12.0 Liberation Sans |10
+82.7 139.8 12.0 Liberation Sans |4
+141.7 139.8 12.0 Liberation Sans |2.3
+204.0 139.8 12.0 Liberation Sans |120
+274.7 139.8 12.0 Liberation Sans |1
+82.7 154.7 12.0 Liberation Sans |5
+146.7 154.7 12.0 Liberation Sans |3
+204.0 154.7 12.0 Liberation Sans |175
+274.7 154.7 12.0 Liberation Sans |1
+387.9 154.7 12.0 Liberation Sans +b |Capacity
+82.7 169.7 12.0 Liberation Sans |6
+141.7 169.7 12.0 Liberation Sans |1.6
+207.3 169.7 12.0 Liberation Sans |90
+274.7 169.7 12.0 Liberation Sans |0
+404.6 169.7 12.0 Liberation Sans |10
+82.7 184.7 12.0 Liberation Sans |7
+141.7 184.7 12.0 Liberation Sans |1.4
+207.3 184.7 12.0 Liberation Sans |80
+274.7 184.7 12.0 Liberation Sans |0
+82.7 199.7 12.0 Liberation Sans |8
+141.7 199.7 12.0 Liberation Sans |2.2
+204.0 199.7 12.0 Liberation Sans |115
+274.7 199.7 12.0 Liberation Sans |0
+82.7 214.7 12.0 Liberation Sans |9
+141.7 214.7 12.0 Liberation Sans |2.7
+204.0 214.7 12.0 Liberation Sans |160
+274.7 214.7 12.0 Liberation Sans |1
+294.4 31.8 11.0 Liberation Sans |Data
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1

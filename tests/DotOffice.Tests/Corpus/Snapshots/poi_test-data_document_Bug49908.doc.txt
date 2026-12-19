@@ -1,0 +1,13 @@
+pages 1
+
+page 1 595.3x841.9
+items 
+70.8 82.1 10.0 Noto Sans |This
+90.0 82.1 10.0 Noto Sans | 
+92.6 82.1 10.0 Noto Sans |is
+99.9 82.1 10.0 Noto Sans | 
+102.5 82.1 10.0 Noto Sans |a
+108.1 82.1 10.0 Noto Sans | 
+110.7 82.1 10.0 Noto Sans |symbol:
+147.4 82.1 10.0 Noto Sans | 
+150.0 82.1 10.0 Noto Sans |(

@@ -1,0 +1,5 @@
+pages 1
+
+page 1 720.0x540.0
+items Anchor=1 Line=21 Polygon=51 Pop=52 Push=52 Rect=1
+319.0 195.6 8.0 Noto Sans +b |Test

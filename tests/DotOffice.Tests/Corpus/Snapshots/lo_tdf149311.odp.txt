@@ -1,0 +1,9 @@
+pages 2
+
+page 1 793.7x446.5
+items Pop=1 Push=1
+55.4 153.3 32.0 Liberation Sans |•
+80.9 153.3 32.0 Liberation Sans |Slide2
+
+page 2 793.7x446.5
+items 

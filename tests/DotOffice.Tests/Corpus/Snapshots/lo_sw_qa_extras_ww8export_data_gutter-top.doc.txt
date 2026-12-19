@@ -1,0 +1,15 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+72.0 82.0 11.0 Liberation Sans |Half
+91.6 82.0 11.0 Liberation Sans | 
+94.6 82.0 11.0 Liberation Sans |inch
+114.8 82.0 11.0 Liberation Sans | 
+117.9 82.0 11.0 Liberation Sans |gutter
+146.0 82.0 11.0 Liberation Sans | 
+149.0 82.0 11.0 Liberation Sans |on
+161.3 82.0 11.0 Liberation Sans | 
+164.3 82.0 11.0 Liberation Sans |the
+179.6 82.0 11.0 Liberation Sans | 
+182.7 82.0 11.0 Liberation Sans |top

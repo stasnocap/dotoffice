@@ -1,0 +1,14 @@
+pages 1
+
+page 1 960.0x540.0
+items Anchor=1 Line=8 Polygon=2 Pop=2 Push=2 Rect=1
+210.0 277.2 18.0 Liberation Sans |Repeat
+268.1 277.2 18.0 Liberation Sans | 
+273.1 277.2 18.0 Liberation Sans |3
+283.1 277.2 18.0 Liberation Sans | 
+288.1 277.2 18.0 Liberation Sans |times
+648.3 277.2 18.0 Liberation Sans |Until
+684.3 277.2 18.0 Liberation Sans | 
+689.3 277.2 18.0 Liberation Sans |Next
+726.3 277.2 18.0 Liberation Sans | 
+731.3 277.2 18.0 Liberation Sans |Click

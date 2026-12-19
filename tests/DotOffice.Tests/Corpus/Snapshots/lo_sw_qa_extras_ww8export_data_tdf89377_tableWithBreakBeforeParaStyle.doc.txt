@@ -1,0 +1,22 @@
+pages 1
+
+page 1 419.6x297.6
+items Line=4
+62.2 88.7 12.0 Noto Sans |Paragraph
+121.8 88.7 12.0 Noto Sans | 
+124.9 88.7 12.0 Noto Sans |style
+151.0 88.7 12.0 Noto Sans | 
+154.1 88.7 12.0 Noto Sans |with
+178.3 88.7 12.0 Noto Sans | 
+181.5 88.7 12.0 Noto Sans |PageBreak.
+245.5 88.7 12.0 Noto Sans | 
+248.6 88.7 12.0 Noto Sans |Table
+279.3 88.7 12.0 Noto Sans | 
+282.4 88.7 12.0 Noto Sans |also
+305.2 88.7 12.0 Noto Sans | 
+308.3 88.7 12.0 Noto Sans |has
+62.2 106.9 12.0 Noto Sans |page
+90.5 106.9 12.0 Noto Sans | 
+93.6 106.9 12.0 Noto Sans |break
+125.8 106.9 12.0 Noto Sans | 
+129.0 106.9 12.0 Noto Sans |set.

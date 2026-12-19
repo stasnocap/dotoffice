@@ -1,0 +1,65 @@
+pages 2
+
+page 1 612.0x792.0
+items 
+58.7 84.9 11.0 Liberation Sans |Name
+119.4 84.9 11.0 Liberation Sans |Type
+180.2 84.9 11.0 Liberation Sans |Price
+58.7 99.9 11.0 Liberation Sans |X1
+119.4 99.9 11.0 Liberation Sans |A
+218.6 99.9 11.0 Liberation Sans |100
+58.7 114.9 11.0 Liberation Sans |X2
+119.4 114.9 11.0 Liberation Sans |B
+218.6 114.9 11.0 Liberation Sans |200
+58.7 129.9 11.0 Liberation Sans |X3
+119.4 129.9 11.0 Liberation Sans |B
+218.6 129.9 11.0 Liberation Sans |150
+58.7 144.9 11.0 Liberation Sans |X4
+119.4 144.9 11.0 Liberation Sans |C
+218.6 144.9 11.0 Liberation Sans |100
+58.7 159.9 11.0 Liberation Sans |X5
+119.4 159.9 11.0 Liberation Sans |A
+224.7 159.9 11.0 Liberation Sans |50
+288.6 66.9 11.0 Liberation Sans |Sheet1
+288.6 732.3 11.0 Liberation Sans |Page
+314.3 732.3 11.0 Liberation Sans | 
+317.3 732.3 11.0 Liberation Sans |1
+
+page 2 612.0x792.0
+items Line=30 Rect=30
+112.4 64.1 10.0 Liberation Sans +b |Type
+152.9 64.1 10.0 Liberation Sans +b |Name
+112.4 78.8 11.0 Liberation Sans +b |A
+197.9 78.8 11.0 Liberation Sans +b |A
+205.2 78.8 11.0 Liberation Sans +b | 
+208.3 78.8 11.0 Liberation Sans +b |Tota
+233.2 78.8 11.0 Liberation Sans +b |B
+275.2 78.8 11.0 Liberation Sans +b |B
+282.5 78.8 11.0 Liberation Sans +b | 
+285.5 78.8 11.0 Liberation Sans +b |Tota
+310.4 78.8 11.0 Liberation Sans +b |C
+331.4 78.8 11.0 Liberation Sans +b |C
+339.3 78.8 11.0 Liberation Sans +b | 
+342.4 78.8 11.0 Liberation Sans +b |Tota
+367.4 78.8 11.0 Liberation Sans +b |Grand
+398.0 78.8 11.0 Liberation Sans +b | 
+401.0 78.8 11.0 Liberation Sans +b |Total
+112.4 93.8 11.0 Liberation Sans +b |X1
+152.9 93.8 11.0 Liberation Sans +b |X5
+233.2 93.8 11.0 Liberation Sans +b |X2
+254.2 93.8 11.0 Liberation Sans +b |X3
+310.4 93.8 11.0 Liberation Sans +b |X4
+52.4 108.8 11.0 Liberation Sans +b |Sum
+75.0 108.8 11.0 Liberation Sans +b | 
+78.1 108.8 11.0 Liberation Sans +b |of
+87.2 108.8 11.0 Liberation Sans +b | 
+90.3 108.8 11.0 Liberation Sans +b |Pric
+132.2 109.1 10.0 Liberation Sans |100
+182.8 109.1 10.0 Liberation Sans |50
+212.5 109.1 10.0 Liberation Sans |150
+233.5 109.1 10.0 Liberation Sans |200
+254.5 109.1 10.0 Liberation Sans |150
+289.7 109.1 10.0 Liberation Sans |350
+310.7 109.1 10.0 Liberation Sans |100
+346.7 109.1 10.0 Liberation Sans |100
+403.0 109.1 10.0 Liberation Sans +b |600

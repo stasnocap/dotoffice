@@ -1,0 +1,9 @@
+pages 1
+
+page 1 612.0x792.0
+items Anchor=1
+72.0 93.7 24.0 Liberation Sans +b |Combine
+168.0 93.7 24.0 Liberation Sans +b | 
+174.7 93.7 24.0 Liberation Sans +b |Characters
+292.1 93.7 24.0 Liberation Sans +b | 
+298.8 93.7 24.0 Liberation Sans +b |ale

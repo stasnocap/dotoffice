@@ -154,3 +154,7 @@ The Noto fonts in `tests/DotOffice.Tests/Assets` (`NotoSans`, `NotoSansArabic`, 
 `NotoNastaliqUrdu`, `NotoSansDevanagari`, `NotoSansBengali`, `NotoSansTamil`, `NotoSansSinhala`, `NotoSerifTibetan`, `NotoSansKhmer` and `NotoSansMyanmar`) are licensed under the SIL Open
 Font License 1.1 (see the `-OFL.txt` file next to each). They are used by tests only and are not shipped in
 packages.
+
+## Test corpus
+
+`tests/DotOffice.Tests/Corpus/Files` holds unmodified test documents from LibreOffice (MPL-2.0), Apache POI (Apache-2.0) and python-pptx (MIT), used only by the tests and not shipped in the package. `tests/DotOffice.Tests/Corpus/README.md` lists each file, its source and licence.

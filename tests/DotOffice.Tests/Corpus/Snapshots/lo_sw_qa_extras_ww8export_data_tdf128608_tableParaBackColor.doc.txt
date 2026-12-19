@@ -1,0 +1,146 @@
+pages 1
+
+page 1 595.3x841.9
+items Image=1 Line=24
+249.5 135.9 12.0 Noto Sans +i |Agencia
+294.3 135.9 12.0 Noto Sans +i | 
+297.4 135.9 12.0 Noto Sans +i |de
+311.6 135.9 12.0 Noto Sans +i | 
+314.7 135.9 12.0 Noto Sans +i |viajes
+346.2 135.9 12.0 Noto Sans +i | 
+349.3 135.9 12.0 Noto Sans +i |y
+355.5 135.9 12.0 Noto Sans +i | 
+358.6 135.9 12.0 Noto Sans +i |turismo
+478.9 149.6 8.0 Noto Sans |AT-
+491.0 149.6 8.0 Noto Sans |R
+496.0 149.6 8.0 Noto Sans | 
+498.1 149.6 8.0 Noto Sans |0065/75
+528.5 149.6 8.0 Noto Sans | 
+530.6 149.6 8.0 Noto Sans |-
+533.2 149.6 8.0 Noto Sans | 
+535.3 149.6 8.0 Noto Sans |L.0836
+85.0 161.8 8.0 Noto Sans |San
+98.9 161.8 8.0 Noto Sans | 
+101.0 161.8 8.0 Noto Sans |Martín
+125.9 161.8 8.0 Noto Sans | 
+128.0 161.8 8.0 Noto Sans |350
+141.7 161.8 8.0 Noto Sans | 
+143.8 161.8 8.0 Noto Sans |–
+147.8 161.8 8.0 Noto Sans | 
+149.9 161.8 8.0 Noto Sans |(V9410BFQ)
+193.4 161.8 8.0 Noto Sans | 
+195.4 161.8 8.0 Noto Sans |Ushuaia
+226.1 161.8 8.0 Noto Sans | 
+228.1 161.8 8.0 Noto Sans |–
+232.1 161.8 8.0 Noto Sans | 
+234.2 161.8 8.0 Noto Sans |Tierra
+256.3 161.8 8.0 Noto Sans | 
+258.4 161.8 8.0 Noto Sans |del
+269.9 161.8 8.0 Noto Sans | 
+272.0 161.8 8.0 Noto Sans |Fuego
+295.4 161.8 8.0 Noto Sans | 
+297.4 161.8 8.0 Noto Sans |–
+301.4 161.8 8.0 Noto Sans | 
+303.5 161.8 8.0 Noto Sans |Argentina
+340.7 161.8 8.0 Noto Sans | 
+342.8 161.8 8.0 Noto Sans |-
+345.4 161.8 8.0 Noto Sans | 
+347.4 161.8 8.0 Noto Sans |Tel:
+360.6 161.8 8.0 Noto Sans | 
+362.7 161.8 8.0 Noto Sans |(02901)
+390.4 161.8 8.0 Noto Sans | 
+392.4 161.8 8.0 Noto Sans |42-1139/42-2275/42-2441
+488.5 161.8 8.0 Noto Sans | 
+490.6 161.8 8.0 Noto Sans |-
+493.1 161.8 8.0 Noto Sans | 
+495.2 161.8 8.0 Noto Sans |Fax:
+510.2 161.8 8.0 Noto Sans | 
+512.3 161.8 8.0 Noto Sans |(02901)
+540.0 161.8 8.0 Noto Sans | 
+542.1 161.8 8.0 Noto Sans |43-0699/43-4788
+85.0 173.9 8.0 Noto Sans |Email:
+107.7 173.9 8.0 Noto Sans | 
+109.8 173.9 8.0 Noto Sans |informes@rumbosur.com.ar
+216.5 173.9 8.0 Noto Sans | 
+218.6 173.9 8.0 Noto Sans |–
+222.6 173.9 8.0 Noto Sans | 
+224.7 173.9 8.0 Noto Sans |Web:
+243.7 173.9 8.0 Noto Sans | 
+245.8 173.9 8.0 Noto Sans |www.rumbosur.com.ar
+332.6 173.9 8.0 Noto Sans | 
+334.7 173.9 8.0 Noto Sans |–
+338.7 173.9 8.0 Noto Sans | 
+340.8 173.9 8.0 Noto Sans |Amadeus
+376.1 173.9 8.0 Noto Sans | 
+378.1 173.9 8.0 Noto Sans |USHG
+400.1 173.9 8.0 Noto Sans | 
+402.2 173.9 8.0 Noto Sans |12503
+512.4 815.2 10.0 Noto Sans +i |Página
+544.5 815.2 10.0 Noto Sans +i | 
+547.1 815.2 10.0 Noto Sans +i |1
+125.3 257.5 12.0 Noto Sans +b |Alta
+147.1 257.5 12.0 Noto Sans +b | 
+150.2 257.5 12.0 Noto Sans +b |Temporada
+90.7 272.9 9.0 Noto Sans +b |Servicio
+262.4 272.9 9.0 Noto Sans +b |Privado
+271.9 286.6 9.0 Noto Sans +b |1-3
+309.4 272.9 9.0 Noto Sans +b |Exclusivo
+319.4 286.6 9.0 Noto Sans +b |4/13
+364.2 272.9 9.0 Noto Sans +b |Exclusivo
+371.5 286.6 9.0 Noto Sans +b |13/20
+419.6 272.9 9.0 Noto Sans +b |Exclusivo
+426.9 286.6 9.0 Noto Sans +b |21/43
+471.9 272.9 9.0 Noto Sans +b |Regular
+525.4 272.9 9.0 Noto Sans +b |Guía
+518.1 286.6 9.0 Noto Sans +b |bilingüe
+227.5 321.9 9.0 Noto Sans |Precio
+253.8 321.9 9.0 Noto Sans | 
+256.2 321.9 9.0 Noto Sans |por
+231.6 335.6 9.0 Noto Sans |vehículo
+352.7 321.9 9.0 Noto Sans |Precio
+379.0 321.9 9.0 Noto Sans | 
+381.4 321.9 9.0 Noto Sans |por
+396.1 321.9 9.0 Noto Sans | 
+398.4 321.9 9.0 Noto Sans |pasajero
+522.2 321.9 9.0 Noto Sans |Precio
+548.6 321.9 9.0 Noto Sans | 
+550.9 321.9 9.0 Noto Sans |por
+527.9 335.6 9.0 Noto Sans |servicio
+90.7 349.8 9.0 Noto Sans |HeliUshuaia
+232.0 349.8 9.0 Noto Sans |Ushuaia
+229.6 363.4 9.0 Noto Sans |(7m):
+251.0 363.4 9.0 Noto Sans | 
+253.3 363.4 9.0 Noto Sans |115
+240.1 377.1 9.0 Noto Sans |USD
+233.4 390.8 9.0 Noto Sans |Laguna
+225.7 404.5 9.0 Noto Sans |Esmeralda:
+225.9 418.1 9.0 Noto Sans |(
+228.6 418.1 9.0 Noto Sans | 
+230.9 418.1 9.0 Noto Sans |15m):
+254.7 418.1 9.0 Noto Sans | 
+257.1 418.1 9.0 Noto Sans |210
+240.1 431.8 9.0 Noto Sans |USD
+228.9 445.5 9.0 Noto Sans |Aterrizaje
+231.3 459.1 9.0 Noto Sans |Cerro
+254.9 459.1 9.0 Noto Sans | 
+257.3 459.1 9.0 Noto Sans |Le
+235.0 472.8 9.0 Noto Sans |Cloche
+227.0 486.5 9.0 Noto Sans |(30m):
+253.5 486.5 9.0 Noto Sans | 
+255.9 486.5 9.0 Noto Sans |370
+240.1 500.2 9.0 Noto Sans |USD
+231.3 513.8 9.0 Noto Sans |Grandes
+226.2 527.5 9.0 Noto Sans |Lagos
+251.3 527.5 9.0 Noto Sans | 
+253.6 527.5 9.0 Noto Sans |(1h):
+231.2 541.2 9.0 Noto Sans |760
+246.7 541.2 9.0 Noto Sans | 
+249.0 541.2 9.0 Noto Sans |USD
+237.3 554.8 9.0 Noto Sans |Bahía
+230.6 568.5 9.0 Noto Sans |Torito
+255.8 568.5 9.0 Noto Sans | 
+258.1 568.5 9.0 Noto Sans |(½
+231.3 582.2 9.0 Noto Sans |día):
+249.3 582.2 9.0 Noto Sans | 
+251.6 582.2 9.0 Noto Sans |890
+240.1 595.8 9.0 Noto Sans |USD

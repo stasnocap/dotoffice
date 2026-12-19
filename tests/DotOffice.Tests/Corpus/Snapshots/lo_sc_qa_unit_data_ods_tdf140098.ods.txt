@@ -1,0 +1,22 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 63.3 10.0 Liberation Sans |Animals
+120.0 63.3 10.0 Liberation Sans |Number
+56.0 76.1 10.0 Liberation Sans |Sheep
+174.5 76.1 10.0 Liberation Sans |2
+56.0 88.9 10.0 Liberation Sans |Sheep
+174.5 88.9 10.0 Liberation Sans |2
+56.0 101.7 10.0 Liberation Sans |Dog
+174.5 101.7 10.0 Liberation Sans |1
+56.0 114.5 10.0 Liberation Sans |Sheep
+174.5 114.5 10.0 Liberation Sans |2
+56.0 127.4 10.0 Liberation Sans |Sheep
+174.5 127.4 10.0 Liberation Sans |2
+56.0 140.2 10.0 Liberation Sans |Sheep
+174.5 140.2 10.0 Liberation Sans |2
+288.6 31.8 11.0 Liberation Sans |Sheet1
+288.6 767.4 11.0 Liberation Sans |Page
+314.3 767.4 11.0 Liberation Sans | 
+317.3 767.4 11.0 Liberation Sans |1

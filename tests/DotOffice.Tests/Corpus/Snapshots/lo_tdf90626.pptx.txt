@@ -1,0 +1,15 @@
+pages 1
+
+page 1 793.8x446.5
+items Anchor=1 Pop=2 Push=2
+303.9 71.4 44.0 Liberation Sans |Tdf90626
+39.7 198.4 15.0 Liberation Sans |•
+56.7 198.4 32.0 Liberation Sans |T
+76.2 198.4 10.0 Liberation Sans |est
+39.7 236.8 15.0 Liberation Sans |•
+56.7 236.8 10.0 Liberation Sans |T
+62.8 236.8 32.0 Liberation Sans |est
+39.7 275.2 15.0 Liberation Sans |•
+56.7 275.2 32.0 Liberation Sans |Test
+39.7 297.1 15.0 Liberation Sans |•
+56.7 297.1 10.0 Liberation Sans |Test

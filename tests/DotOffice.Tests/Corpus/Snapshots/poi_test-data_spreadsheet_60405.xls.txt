@@ -1,0 +1,37 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+56.0 81.5 10.0 Liberation Sans |MyWB
+85.4 81.5 10.0 Liberation Sans | 
+88.2 81.5 10.0 Liberation Sans |meeting
+123.8 81.5 10.0 Liberation Sans |  
+129.3 81.5 10.0 Liberation Sans |28-
+143.8 81.5 10.0 Liberation Sans |MAY-13
+56.0 107.5 10.0 Liberation Sans |Col1
+112.2 107.5 10.0 Liberation Sans |Col2
+168.5 107.5 10.0 Liberation Sans |Col3
+224.8 107.5 10.0 Liberation Sans |Col4
+281.0 107.5 10.0 Liberation Sans |Col5
+337.2 107.5 10.0 Liberation Sans |Col6
+393.5 107.5 10.0 Liberation Sans |Col7
+56.0 120.5 10.0 Liberation Sans |1241574
+112.2 120.5 10.0 Liberation Sans |0020537
+168.5 120.5 10.0 Liberation Sans |In
+176.8 120.5 10.0 Liberation Sans | 
+179.6 120.5 10.0 Liberation Sans |Progress
+224.8 120.5 10.0 Liberation Sans |User1
+281.0 120.5 10.0 Liberation Sans |NullPointer
+337.2 120.5 10.0 Liberation Sans |-
+393.5 120.5 10.0 Liberation Sans |Severe
+56.0 133.5 10.0 Liberation Sans |1241570
+112.2 133.5 10.0 Liberation Sans |0020528
+168.5 133.5 10.0 Liberation Sans |In
+176.8 133.5 10.0 Liberation Sans | 
+179.6 133.5 10.0 Liberation Sans |Progress
+224.8 133.5 10.0 Liberation Sans |User1
+281.0 133.5 10.0 Liberation Sans |Add
+298.8 133.5 10.0 Liberation Sans | 
+301.6 133.5 10.0 Liberation Sans |functio
+337.2 133.5 10.0 Liberation Sans |-
+393.5 133.5 10.0 Liberation Sans |Standard

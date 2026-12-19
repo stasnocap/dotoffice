@@ -1,0 +1,291 @@
+pages 6
+
+page 1 595.2x841.8
+items 
+268.2 49.5 12.0 Noto Sans |First
+292.6 49.5 12.0 Noto Sans | 
+295.7 49.5 12.0 Noto Sans |paragraph
+113.4 79.3 10.0 Noto Sans |This
+132.5 79.3 10.0 Noto Sans | 
+135.7 79.3 10.0 Noto Sans |is
+143.0 79.3 10.0 Noto Sans | 
+146.2 79.3 10.0 Noto Sans |a
+151.8 79.3 10.0 Noto Sans | 
+154.9 79.3 10.0 Noto Sans |very
+174.9 79.3 10.0 Noto Sans | 
+178.0 79.3 10.0 Noto Sans |long
+199.0 79.3 10.0 Noto Sans | 
+202.1 79.3 10.0 Noto Sans |paragraph
+251.8 79.3 10.0 Noto Sans | 
+255.0 79.3 10.0 Noto Sans |with
+275.2 79.3 10.0 Noto Sans | 
+278.4 79.3 10.0 Noto Sans |“Corpo
+310.6 79.3 10.0 Noto Sans | 
+313.8 79.3 10.0 Noto Sans |testo”
+341.1 79.3 10.0 Noto Sans | 
+344.2 79.3 10.0 Noto Sans |style;
+368.6 79.3 10.0 Noto Sans | 
+371.8 79.3 10.0 Noto Sans |This
+390.9 79.3 10.0 Noto Sans | 
+394.0 79.3 10.0 Noto Sans |is
+401.4 79.3 10.0 Noto Sans | 
+404.5 79.3 10.0 Noto Sans |a
+410.1 79.3 10.0 Noto Sans | 
+413.3 79.3 10.0 Noto Sans |very
+433.2 79.3 10.0 Noto Sans | 
+436.4 79.3 10.0 Noto Sans |long
+457.3 79.3 10.0 Noto Sans | 
+460.5 79.3 10.0 Noto Sans |paragraph
+113.4 94.5 10.0 Noto Sans |with
+133.6 94.5 10.0 Noto Sans | 
+136.2 94.5 10.0 Noto Sans |“Corpo
+168.5 94.5 10.0 Noto Sans | 
+171.1 94.5 10.0 Noto Sans |testo”
+198.4 94.5 10.0 Noto Sans | 
+201.0 94.5 10.0 Noto Sans |style;
+225.4 94.5 10.0 Noto Sans | 
+228.1 94.5 10.0 Noto Sans |This
+247.2 94.5 10.0 Noto Sans | 
+249.8 94.5 10.0 Noto Sans |is
+257.2 94.5 10.0 Noto Sans | 
+259.8 94.5 10.0 Noto Sans |a
+265.4 94.5 10.0 Noto Sans | 
+268.0 94.5 10.0 Noto Sans |very
+287.9 94.5 10.0 Noto Sans | 
+290.5 94.5 10.0 Noto Sans |long
+311.5 94.5 10.0 Noto Sans | 
+314.1 94.5 10.0 Noto Sans |paragraph
+363.8 94.5 10.0 Noto Sans | 
+366.4 94.5 10.0 Noto Sans |with
+386.7 94.5 10.0 Noto Sans | 
+389.3 94.5 10.0 Noto Sans |“Corpo
+421.6 94.5 10.0 Noto Sans | 
+424.2 94.5 10.0 Noto Sans |testo”
+451.5 94.5 10.0 Noto Sans | 
+454.1 94.5 10.0 Noto Sans |style;
+478.5 94.5 10.0 Noto Sans | 
+481.1 94.5 10.0 Noto Sans |This
+500.2 94.5 10.0 Noto Sans | 
+502.8 94.5 10.0 Noto Sans |is
+113.4 109.6 10.0 Noto Sans |a
+119.0 109.6 10.0 Noto Sans | 
+122.8 109.6 10.0 Noto Sans |very
+142.8 109.6 10.0 Noto Sans | 
+146.6 109.6 10.0 Noto Sans |long
+167.5 109.6 10.0 Noto Sans | 
+171.4 109.6 10.0 Noto Sans |paragraph
+221.1 109.6 10.0 Noto Sans | 
+224.9 109.6 10.0 Noto Sans |with
+245.1 109.6 10.0 Noto Sans | 
+248.9 109.6 10.0 Noto Sans |“Corpo
+281.2 109.6 10.0 Noto Sans | 
+285.0 109.6 10.0 Noto Sans |testo”
+312.3 109.6 10.0 Noto Sans | 
+316.2 109.6 10.0 Noto Sans |style;
+340.5 109.6 10.0 Noto Sans | 
+344.4 109.6 10.0 Noto Sans |This
+363.5 109.6 10.0 Noto Sans | 
+367.3 109.6 10.0 Noto Sans |is
+374.7 109.6 10.0 Noto Sans | 
+378.5 109.6 10.0 Noto Sans |a
+384.1 109.6 10.0 Noto Sans | 
+387.9 109.6 10.0 Noto Sans |very
+407.8 109.6 10.0 Noto Sans | 
+411.7 109.6 10.0 Noto Sans |long
+432.6 109.6 10.0 Noto Sans | 
+436.4 109.6 10.0 Noto Sans |paragraph
+486.2 109.6 10.0 Noto Sans | 
+490.0 109.6 10.0 Noto Sans |with
+113.4 124.8 10.0 Noto Sans |“Corpo
+145.7 124.8 10.0 Noto Sans | 
+149.3 124.8 10.0 Noto Sans |testo”
+176.6 124.8 10.0 Noto Sans | 
+180.2 124.8 10.0 Noto Sans |style;
+204.6 124.8 10.0 Noto Sans | 
+208.1 124.8 10.0 Noto Sans |This
+227.2 124.8 10.0 Noto Sans | 
+230.8 124.8 10.0 Noto Sans |is
+238.2 124.8 10.0 Noto Sans | 
+241.8 124.8 10.0 Noto Sans |a
+247.4 124.8 10.0 Noto Sans | 
+251.0 124.8 10.0 Noto Sans |very
+270.9 124.8 10.0 Noto Sans | 
+274.5 124.8 10.0 Noto Sans |long
+295.5 124.8 10.0 Noto Sans | 
+299.1 124.8 10.0 Noto Sans |paragraph
+348.8 124.8 10.0 Noto Sans | 
+352.4 124.8 10.0 Noto Sans |with
+372.6 124.8 10.0 Noto Sans | 
+376.2 124.8 10.0 Noto Sans |“Corpo
+408.5 124.8 10.0 Noto Sans | 
+412.1 124.8 10.0 Noto Sans |testo”
+439.4 124.8 10.0 Noto Sans | 
+442.9 124.8 10.0 Noto Sans |style;
+467.3 124.8 10.0 Noto Sans | 
+470.9 124.8 10.0 Noto Sans |This
+490.0 124.8 10.0 Noto Sans | 
+493.6 124.8 10.0 Noto Sans |is
+501.0 124.8 10.0 Noto Sans | 
+504.6 124.8 10.0 Noto Sans |a
+113.4 140.0 10.0 Noto Sans |very
+133.4 140.0 10.0 Noto Sans | 
+137.9 140.0 10.0 Noto Sans |long
+158.8 140.0 10.0 Noto Sans | 
+163.4 140.0 10.0 Noto Sans |paragraph
+213.1 140.0 10.0 Noto Sans | 
+217.6 140.0 10.0 Noto Sans |with
+237.9 140.0 10.0 Noto Sans | 
+242.4 140.0 10.0 Noto Sans |“Corpo
+274.7 140.0 10.0 Noto Sans | 
+279.2 140.0 10.0 Noto Sans |testo”
+306.5 140.0 10.0 Noto Sans | 
+311.1 140.0 10.0 Noto Sans |style;
+335.5 140.0 10.0 Noto Sans | 
+340.0 140.0 10.0 Noto Sans |This
+359.1 140.0 10.0 Noto Sans | 
+363.7 140.0 10.0 Noto Sans |is
+371.0 140.0 10.0 Noto Sans | 
+375.6 140.0 10.0 Noto Sans |a
+381.2 140.0 10.0 Noto Sans | 
+385.7 140.0 10.0 Noto Sans |very
+405.7 140.0 10.0 Noto Sans | 
+410.2 140.0 10.0 Noto Sans |long
+431.2 140.0 10.0 Noto Sans | 
+435.7 140.0 10.0 Noto Sans |paragraph
+485.4 140.0 10.0 Noto Sans | 
+490.0 140.0 10.0 Noto Sans |with
+113.4 155.2 10.0 Noto Sans |“Corpo
+145.7 155.2 10.0 Noto Sans | 
+148.8 155.2 10.0 Noto Sans |testo”
+176.1 155.2 10.0 Noto Sans | 
+179.2 155.2 10.0 Noto Sans |style;
+203.6 155.2 10.0 Noto Sans | 
+206.7 155.2 10.0 Noto Sans |This
+225.8 155.2 10.0 Noto Sans | 
+228.9 155.2 10.0 Noto Sans |is
+236.3 155.2 10.0 Noto Sans | 
+239.4 155.2 10.0 Noto Sans |a
+245.0 155.2 10.0 Noto Sans | 
+248.1 155.2 10.0 Noto Sans |very
+268.1 155.2 10.0 Noto Sans | 
+271.2 155.2 10.0 Noto Sans |long
+292.2 155.2 10.0 Noto Sans | 
+295.3 155.2 10.0 Noto Sans |paragraph
+345.0 155.2 10.0 Noto Sans | 
+348.1 155.2 10.0 Noto Sans |with
+368.3 155.2 10.0 Noto Sans | 
+371.5 155.2 10.0 Noto Sans |“Corpo
+403.7 155.2 10.0 Noto Sans | 
+406.9 155.2 10.0 Noto Sans |del
+421.2 155.2 10.0 Noto Sans | 
+424.3 155.2 10.0 Noto Sans |testo
+448.0 155.2 10.0 Noto Sans | 
+451.2 155.2 10.0 Noto Sans |2”
+460.5 155.2 10.0 Noto Sans | 
+463.6 155.2 10.0 Noto Sans |style;
+488.0 155.2 10.0 Noto Sans | 
+491.1 155.2 10.0 Noto Sans |This
+113.4 170.4 10.0 Noto Sans |is
+120.8 170.4 10.0 Noto Sans | 
+123.7 170.4 10.0 Noto Sans |a
+129.3 170.4 10.0 Noto Sans | 
+132.2 170.4 10.0 Noto Sans |very
+152.1 170.4 10.0 Noto Sans | 
+155.0 170.4 10.0 Noto Sans |long
+175.9 170.4 10.0 Noto Sans | 
+178.8 170.4 10.0 Noto Sans |paragraph
+228.6 170.4 10.0 Noto Sans | 
+231.4 170.4 10.0 Noto Sans |with
+251.7 170.4 10.0 Noto Sans | 
+254.6 170.4 10.0 Noto Sans |“Corpo
+286.8 170.4 10.0 Noto Sans | 
+289.7 170.4 10.0 Noto Sans |del
+304.1 170.4 10.0 Noto Sans | 
+307.0 170.4 10.0 Noto Sans |testo
+330.7 170.4 10.0 Noto Sans | 
+333.6 170.4 10.0 Noto Sans |2”
+342.9 170.4 10.0 Noto Sans | 
+345.8 170.4 10.0 Noto Sans |style;
+370.2 170.4 10.0 Noto Sans | 
+373.1 170.4 10.0 Noto Sans |This
+392.2 170.4 10.0 Noto Sans | 
+395.0 170.4 10.0 Noto Sans |is
+402.4 170.4 10.0 Noto Sans | 
+405.3 170.4 10.0 Noto Sans |a
+410.9 170.4 10.0 Noto Sans | 
+413.8 170.4 10.0 Noto Sans |very
+433.7 170.4 10.0 Noto Sans | 
+436.6 170.4 10.0 Noto Sans |long
+457.6 170.4 10.0 Noto Sans | 
+460.5 170.4 10.0 Noto Sans |paragraph
+113.4 185.6 10.0 Noto Sans |with
+133.6 185.6 10.0 Noto Sans | 
+136.7 185.6 10.0 Noto Sans |“Corpo
+169.0 185.6 10.0 Noto Sans | 
+172.2 185.6 10.0 Noto Sans |del
+186.5 185.6 10.0 Noto Sans | 
+189.6 185.6 10.0 Noto Sans |testo
+213.3 185.6 10.0 Noto Sans | 
+216.5 185.6 10.0 Noto Sans |2”
+225.8 185.6 10.0 Noto Sans | 
+228.9 185.6 10.0 Noto Sans |style;
+253.3 185.6 10.0 Noto Sans | 
+256.4 185.6 10.0 Noto Sans |This
+275.5 185.6 10.0 Noto Sans | 
+278.6 185.6 10.0 Noto Sans |is
+286.0 185.6 10.0 Noto Sans | 
+289.1 185.6 10.0 Noto Sans |a
+294.7 185.6 10.0 Noto Sans | 
+297.8 185.6 10.0 Noto Sans |very
+317.8 185.6 10.0 Noto Sans | 
+320.9 185.6 10.0 Noto Sans |long
+341.9 185.6 10.0 Noto Sans | 
+345.0 185.6 10.0 Noto Sans |paragraph
+394.7 185.6 10.0 Noto Sans | 
+397.8 185.6 10.0 Noto Sans |with
+418.1 185.6 10.0 Noto Sans | 
+421.2 185.6 10.0 Noto Sans |“Corpo
+453.5 185.6 10.0 Noto Sans | 
+456.6 185.6 10.0 Noto Sans |del
+471.0 185.6 10.0 Noto Sans | 
+474.1 185.6 10.0 Noto Sans |testo
+497.8 185.6 10.0 Noto Sans | 
+500.9 185.6 10.0 Noto Sans |2”
+113.4 200.8 10.0 Noto Sans |style;
+
+page 2 595.2x841.8
+items 
+256.8 46.9 12.0 Liberation Sans +b +i |Paragraph
+312.8 46.9 12.0 Liberation Sans +b +i | 
+316.1 46.9 12.0 Liberation Sans +b +i |with
+337.5 46.9 12.0 Liberation Sans +b +i | 
+340.8 46.9 12.0 Liberation Sans +b +i |table
+118.8 77.1 12.0 Noto Sans |Table
+149.4 77.1 12.0 Noto Sans | 
+152.6 77.1 12.0 Noto Sans |cell
+195.8 77.1 12.0 Noto Sans |Another
+241.7 77.1 12.0 Noto Sans | 
+244.8 77.1 12.0 Noto Sans |table
+195.8 95.3 12.0 Noto Sans |cell
+
+page 3 595.2x841.8
+items 
+213.3 52.3 18.0 Liberation Sans +b |Crashing
+285.3 52.3 18.0 Liberation Sans +b | 
+290.3 52.3 18.0 Liberation Sans +b |Document
+372.3 52.3 18.0 Liberation Sans +b | 
+377.3 52.3 18.0 Liberation Sans +b |Part
+
+page 4 595.2x841.8
+items 
+244.3 52.3 18.0 Liberation Sans +b |After
+282.3 52.3 18.0 Liberation Sans +b | 
+287.3 52.3 18.0 Liberation Sans +b |Crashing
+359.3 52.3 18.0 Liberation Sans +b | 
+364.3 52.3 18.0 Liberation Sans +b |Part
+
+page 5 595.2x841.8
+items 
+
+page 6 595.2x841.8
+items 

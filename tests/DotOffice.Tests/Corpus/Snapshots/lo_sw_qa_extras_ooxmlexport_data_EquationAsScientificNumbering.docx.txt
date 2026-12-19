@@ -1,0 +1,7 @@
+pages 1
+
+page 1 612.0x792.0
+items 
+72.0 80.1 9.0 Liberation Sans +b |scientific
+106.5 80.1 9.0 Liberation Sans +b | 
+109.0 80.1 9.0 Liberation Sans +b |I

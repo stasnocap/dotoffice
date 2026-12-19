@@ -1,0 +1,5 @@
+pages 1
+
+page 1 1224.0x792.0
+items Pop=3 Push=3 Rect=3
+18.0 74.8 10.0 Noto Sans |P

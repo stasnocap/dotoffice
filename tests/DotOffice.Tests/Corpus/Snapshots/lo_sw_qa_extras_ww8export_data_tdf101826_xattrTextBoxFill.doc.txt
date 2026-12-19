@@ -1,0 +1,38 @@
+pages 1
+
+page 1 595.4x419.6
+items Line=24 Pop=6 Push=6 Rect=6
+80.2 95.6 11.0 Liberation Sans |Basic
+107.1 95.6 11.0 Liberation Sans | 
+110.2 95.6 11.0 Liberation Sans |Color
+136.5 95.6 11.0 Liberation Sans | 
+139.5 95.6 11.0 Liberation Sans |Fill
+102.6 151.3 11.0 Liberation Sans |Basic
+129.5 151.3 11.0 Liberation Sans | 
+132.6 151.3 11.0 Liberation Sans |Pattern
+168.0 151.3 11.0 Liberation Sans | 
+171.1 151.3 11.0 Liberation Sans |Fill
+79.2 159.6 11.0 Liberation Sans |Basic
+106.1 159.6 11.0 Liberation Sans | 
+109.2 159.6 11.0 Liberation Sans |1
+115.3 159.6 11.0 Liberation Sans | 
+118.3 159.6 11.0 Liberation Sans |Color
+144.6 159.6 11.0 Liberation Sans | 
+147.7 159.6 11.0 Liberation Sans |Fill
+352.2 215.5 11.0 Liberation Sans |Basic
+379.1 215.5 11.0 Liberation Sans | 
+382.2 215.5 11.0 Liberation Sans |picture
+415.2 215.5 11.0 Liberation Sans | 
+418.2 215.5 11.0 Liberation Sans |Fill
+79.0 214.7 11.0 Liberation Sans |Basic
+105.9 214.7 11.0 Liberation Sans | 
+109.0 214.7 11.0 Liberation Sans |2
+115.1 214.7 11.0 Liberation Sans | 
+118.2 214.7 11.0 Liberation Sans |Color
+144.5 214.7 11.0 Liberation Sans | 
+147.5 214.7 11.0 Liberation Sans |Fill
+79.4 265.5 11.0 Liberation Sans |Basic
+106.2 265.5 11.0 Liberation Sans | 
+109.3 265.5 11.0 Liberation Sans |Texture
+146.6 265.5 11.0 Liberation Sans | 
+149.7 265.5 11.0 Liberation Sans |Fill

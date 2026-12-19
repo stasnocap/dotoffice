@@ -1,0 +1,83 @@
+pages 1
+
+page 1 960.0x540.0
+items Anchor=1 Image=1 Line=379 Polygon=15 Pop=35 Push=35 Rect=1
+516.2 39.8 15.0 Liberation Sans |Risks
+552.8 39.8 15.0 Liberation Sans | 
+557.0 39.8 15.0 Liberation Sans |of
+506.2 56.0 15.0 Liberation Sans |transfusion
+332.4 137.2 15.0 Liberation Sans +b |Acute
+185.0 218.3 15.0 Liberation Sans +b |Severe
+232.5 218.3 15.0 Liberation Sans +b | 
+236.7 218.3 15.0 Liberation Sans +b |/
+240.9 218.3 15.0 Liberation Sans +b | 
+245.0 218.3 15.0 Liberation Sans +b |life
+187.1 234.5 15.0 Liberation Sans +b |threatening
+167.6 283.5 15.0 Liberation Sans |Acute
+206.0 283.5 15.0 Liberation Sans | 
+210.1 283.5 15.0 Liberation Sans |haemolytic
+198.1 299.7 15.0 Liberation Sans |reaction
+147.6 322.2 15.0 Liberation Sans |Transfusion
+226.0 322.2 15.0 Liberation Sans | 
+230.1 322.2 15.0 Liberation Sans |associated
+170.1 338.4 15.0 Liberation Sans |acute
+206.8 338.4 15.0 Liberation Sans | 
+211.0 338.4 15.0 Liberation Sans |lung
+239.3 338.4 15.0 Liberation Sans | 
+243.5 338.4 15.0 Liberation Sans |injury
+198.5 354.6 15.0 Liberation Sans |(TRALI)
+147.6 377.1 15.0 Liberation Sans |Transfusion
+226.0 377.1 15.0 Liberation Sans | 
+230.1 377.1 15.0 Liberation Sans |associated
+159.7 393.3 15.0 Liberation Sans |circulatory
+228.1 393.3 15.0 Liberation Sans | 
+232.2 393.3 15.0 Liberation Sans |overload
+198.9 409.5 15.0 Liberation Sans |(TACO)
+146.8 432.0 15.0 Liberation Sans |Bacterial
+205.1 432.0 15.0 Liberation Sans | 
+209.3 432.0 15.0 Liberation Sans |contamination
+173.0 454.5 15.0 Liberation Sans |Severe
+220.6 454.5 15.0 Liberation Sans | 
+224.7 454.5 15.0 Liberation Sans |allergic/
+185.1 470.7 15.0 Liberation Sans |anaphylaxis
+148.4 493.2 15.0 Liberation Sans |Allergy
+194.3 493.2 15.0 Liberation Sans | 
+198.5 493.2 15.0 Liberation Sans |associated
+270.2 493.2 15.0 Liberation Sans | 
+274.3 493.2 15.0 Liberation Sans |with
+212.6 509.4 15.0 Liberation Sans |IgG
+150.9 531.9 15.0 Liberation Sans |Hypotensive
+233.5 531.9 15.0 Liberation Sans | 
+237.7 531.9 15.0 Liberation Sans |reactions
+439.6 226.4 15.0 Liberation Sans +b |Less
+471.2 226.4 15.0 Liberation Sans +b | 
+475.4 226.4 15.0 Liberation Sans +b |severe
+404.3 318.1 15.0 Liberation Sans |Febrile
+450.1 318.1 15.0 Liberation Sans | 
+454.3 318.1 15.0 Liberation Sans |non-
+484.3 318.1 15.0 Liberation Sans |haemolytic
+449.7 334.3 15.0 Liberation Sans |reactions
+408.0 356.8 15.0 Liberation Sans |Mild
+435.5 356.8 15.0 Liberation Sans | 
+439.7 356.8 15.0 Liberation Sans |allergic
+487.2 356.8 15.0 Liberation Sans | 
+491.4 356.8 15.0 Liberation Sans |reactions
+705.9 137.2 15.0 Liberation Sans +b |Delayed
+669.7 226.7 15.0 Liberation Sans |Delayed
+724.7 226.7 15.0 Liberation Sans | 
+728.9 226.7 15.0 Liberation Sans |haemolytic
+708.4 242.9 15.0 Liberation Sans |reaction
+654.7 265.4 15.0 Liberation Sans |Transfusion
+733.0 265.4 15.0 Liberation Sans | 
+737.2 265.4 15.0 Liberation Sans |graft
+767.2 265.4 15.0 Liberation Sans | 
+771.4 265.4 15.0 Liberation Sans |versus
+693.0 281.6 15.0 Liberation Sans |host
+721.3 281.6 15.0 Liberation Sans | 
+725.5 281.6 15.0 Liberation Sans |disease
+653.4 304.1 15.0 Liberation Sans |Post
+683.4 304.1 15.0 Liberation Sans | 
+687.6 304.1 15.0 Liberation Sans |transfusion
+761.0 304.1 15.0 Liberation Sans | 
+765.1 304.1 15.0 Liberation Sans |purpura
+677.6 326.6 15.0 Liberation Sans |Hyperhaemolysis

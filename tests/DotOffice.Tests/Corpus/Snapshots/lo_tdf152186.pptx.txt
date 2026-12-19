@@ -1,0 +1,4 @@
+pages 1
+
+page 1 960.0x540.0
+items Anchor=1 Gradient=2 Line=12 Polygon=1 Pop=3 Push=3 Rect=1

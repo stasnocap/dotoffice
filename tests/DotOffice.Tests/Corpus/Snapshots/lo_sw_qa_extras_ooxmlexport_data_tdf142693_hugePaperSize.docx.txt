@@ -1,0 +1,11 @@
+pages 1
+
+page 1 4518.4x5218.6
+items 
+56.7 70.2 12.0 Noto Sans |Huge
+87.2 70.2 12.0 Noto Sans | 
+90.3 70.2 12.0 Noto Sans |paper
+123.5 70.2 12.0 Noto Sans | 
+126.6 70.2 12.0 Noto Sans |size
+147.9 70.2 12.0 Noto Sans | 
+151.0 70.2 12.0 Noto Sans |here

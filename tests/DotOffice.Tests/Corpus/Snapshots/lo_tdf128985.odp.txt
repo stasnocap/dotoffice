@@ -1,0 +1,8 @@
+pages 1
+
+page 1 793.7x595.3
+items Pop=1 Push=1
+48.2 169.6 32.0 Liberation Sans |•
+73.7 169.6 32.0 Liberation Sans |hello
+141.3 169.6 32.0 Liberation Sans | 
+150.2 169.6 32.0 Liberation Sans |world

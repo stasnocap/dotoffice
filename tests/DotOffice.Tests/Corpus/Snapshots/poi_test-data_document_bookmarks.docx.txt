@@ -1,0 +1,26 @@
+pages 1
+
+page 1 612.0x792.0
+items Anchor=2 Line=1
+237.1 85.5 12.0 Noto Sans +b |Sample
+278.9 85.5 12.0 Noto Sans +b | 
+282.0 85.5 12.0 Noto Sans +b |Word
+312.8 85.5 12.0 Noto Sans +b | 
+315.9 85.5 12.0 Noto Sans +b |Document
+90.0 140.2 12.0 Noto Sans |This
+112.9 140.2 12.0 Noto Sans | 
+116.1 140.2 12.0 Noto Sans |is
+124.9 140.2 12.0 Noto Sans | 
+128.0 140.2 12.0 Noto Sans |a
+134.7 140.2 12.0 Noto Sans | 
+137.9 140.2 12.0 Noto Sans |sample
+178.8 140.2 12.0 Noto Sans | 
+181.9 140.2 12.0 Noto Sans |Microsoft
+235.4 140.2 12.0 Noto Sans | 
+238.5 140.2 12.0 Noto Sans |Word
+269.2 140.2 12.0 Noto Sans | 
+272.4 140.2 12.0 Noto Sans |Document
+331.3 140.2 12.0 Noto Sans | 
+334.4 140.2 12.0 Noto Sans |having
+372.5 140.2 12.0 Noto Sans | 
+375.7 140.2 12.0 Noto Sans |bookmarks.

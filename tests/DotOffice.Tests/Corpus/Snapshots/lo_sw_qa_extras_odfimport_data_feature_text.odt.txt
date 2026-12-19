@@ -1,0 +1,7 @@
+pages 1
+
+page 1 595.3x841.9
+items 
+56.7 67.6 12.0 Liberation Sans |Hello
+84.0 67.6 12.0 Liberation Sans | 
+87.4 67.6 12.0 Liberation Sans |World!

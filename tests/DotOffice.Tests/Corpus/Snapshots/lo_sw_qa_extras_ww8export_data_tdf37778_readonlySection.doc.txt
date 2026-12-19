@@ -1,0 +1,24 @@
+pages 1
+
+page 1 595.2x841.8
+items 
+72.0 67.6 12.0 Liberation Sans |This
+94.7 67.6 12.0 Liberation Sans | 
+98.0 67.6 12.0 Liberation Sans |is
+106.7 67.6 12.0 Liberation Sans | 
+110.0 67.6 12.0 Liberation Sans |a
+116.7 67.6 12.0 Liberation Sans | 
+120.0 67.6 12.0 Liberation Sans |test
+139.4 67.6 12.0 Liberation Sans | 
+142.7 67.6 12.0 Liberation Sans |document
+72.0 95.2 12.0 Liberation Sans |Try
+89.3 95.2 12.0 Liberation Sans | 
+92.7 95.2 12.0 Liberation Sans |typing
+124.7 95.2 12.0 Liberation Sans | 
+128.0 95.2 12.0 Liberation Sans |hello
+153.4 95.2 12.0 Liberation Sans | 
+156.7 95.2 12.0 Liberation Sans |above
+189.4 95.2 12.0 Liberation Sans | 
+192.7 95.2 12.0 Liberation Sans |this
+211.4 95.2 12.0 Liberation Sans | 
+214.7 95.2 12.0 Liberation Sans |line
