@@ -99,6 +99,7 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
             finally { CfParser.NameResolver = null; CfParser.HomeTableResolver = null; }
             ReadDrawing(sheet, rel.Target);
             ReadHeaderFooterPictures(sheet, rel.Target);
+            ReadOleObjects(sheet, rel.Target);
             ReadComments(sheet, rel.Target);
             WarnAboutDeferredFeatures(sheet, rel.Target);
             ApplyDefinedNames(sheet, index, names);
@@ -298,6 +299,8 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
     private readonly HashSet<string> _sheetWarnings = [];
     private string? _drawingRelationship;
     private string? _headerFooterDrawingRelationship;
+    private string? _legacyDrawingRelationship;
+    private readonly List<System.Xml.Linq.XElement> _oleObjects = [];
     private readonly Dictionary<string, ImageData> _images = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Loads an image part once per package.</summary>
@@ -375,6 +378,78 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
         {
             WarnOnce(sheet, "xlsx.header-footer-picture", "has header or footer pictures whose drawing could not be read, so they are not printed.");
         }
+    }
+
+    /// <summary>
+    /// Embedded and linked objects (<c>oleObject</c>) are printed as the picture Excel saved for them: the <c>objectPr</c> picture at its anchor
+    /// (Excel 2010 and later), or else the <c>imagedata</c> of the legacy VML shape the object names, at the shape's <c>x:Anchor</c>.
+    /// </summary>
+    private void ReadOleObjects(Worksheet sheet, string sheetPart)
+    {
+        var objects = _oleObjects.ToList();
+        var legacyId = _legacyDrawingRelationship;
+        _oleObjects.Clear();
+        _legacyDrawingRelationship = null;
+        if (objects.Count == 0) return;
+        var sheetRels = Package.GetRelationships(sheetPart);
+        System.Xml.Linq.XDocument? vml = null;
+        IReadOnlyDictionary<string, Relationship>? vmlRels = null;
+        if (legacyId is not null && sheetRels.TryGetValue(legacyId, out var vmlRel) && !vmlRel.IsExternal && Package.Exists(vmlRel.Target))
+        {
+            try
+            {
+                using var reader = Package.OpenXml(vmlRel.Target);
+                vml = System.Xml.Linq.XDocument.Load(reader);
+                vmlRels = Package.GetRelationships(vmlRel.Target);
+            }
+            catch (XmlException) { vml = null; }
+        }
+
+        static string? Attr(System.Xml.Linq.XElement? e, string name) => e?.Attributes().FirstOrDefault(a => a.Name.LocalName == name)?.Value;
+        static System.Xml.Linq.XElement? Child(System.Xml.Linq.XElement? e, string name) => e?.Elements().FirstOrDefault(c => c.Name.LocalName == name);
+        static int Int(string? text) => int.TryParse(text?.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : 0;
+        static AnchorPoint Point(int column, int row, double columnOffset, double rowOffset) => new(
+            Math.Clamp(column, 0, CellReference.MaxColumns - 1), Math.Clamp(row, 0, CellReference.MaxRows - 1), Math.Max(0, columnOffset), Math.Max(0, rowOffset));
+
+        var done = new HashSet<string>();
+        int missing = 0;
+        foreach (var ole in objects)
+        {
+            var shapeId = Attr(ole, "shapeId") ?? "";
+            if (done.Contains(shapeId)) continue;
+            ImageData? image = null;
+            AnchorPoint from = default, to = default;
+            var properties = Child(ole, "objectPr");
+            var anchor = Child(properties, "anchor");
+            if (Attr(properties, "id") is { } imageId && anchor is not null && sheetRels.TryGetValue(imageId, out var imageRel)
+                && !imageRel.IsExternal && Package.Exists(imageRel.Target))
+            {
+                AnchorPoint Read(System.Xml.Linq.XElement? e) => Point(Int(Child(e, "col")?.Value), Int(Child(e, "row")?.Value),
+                    Int(Child(e, "colOff")?.Value) / 12700.0, Int(Child(e, "rowOff")?.Value) / 12700.0);
+                try { image = GetImage(imageRel.Target); } catch (InvalidDataException) { }
+                from = Read(Child(anchor, "from"));
+                to = Read(Child(anchor, "to"));
+            }
+            else if (vml is not null && vmlRels is not null)
+            {
+                var shape = vml.Descendants().FirstOrDefault(e => e.Name.LocalName == "shape"
+                    && (Attr(e, "spid") == "_x0000_s" + shapeId || Attr(e, "id") == "_x0000_s" + shapeId));
+                var relId = Attr(Child(shape, "imagedata"), "relid");
+                var cells = Child(Child(shape, "ClientData"), "Anchor")?.Value.Split(',');
+                if (relId is not null && cells is { Length: 8 } && vmlRels.TryGetValue(relId, out var imageRel2) && !imageRel2.IsExternal && Package.Exists(imageRel2.Target))
+                {
+                    try { image = GetImage(imageRel2.Target); } catch (InvalidDataException) { }
+                    // Columns, rows and offsets in pixels: left column, its offset, top row, its offset, then the same for the bottom-right corner.
+                    from = Point(Int(cells[0]), Int(cells[2]), Int(cells[1]) * 0.75, Int(cells[3]) * 0.75);
+                    to = Point(Int(cells[4]), Int(cells[6]), Int(cells[5]) * 0.75, Int(cells[7]) * 0.75);
+                }
+            }
+            if (image is null) continue;
+            done.Add(shapeId);
+            sheet.Images.Add(new SheetImage { Image = image, Anchor = ImageAnchorKind.TwoCell, From = from, To = to, ZOrder = 1_000_000 + done.Count });
+        }
+        missing = objects.Select(o => Attr(o, "shapeId") ?? "").Distinct().Count(id => !done.Contains(id));
+        if (missing > 0) WarnOnce(sheet, "xlsx.ole-object", $"has {missing} embedded object{(missing == 1 ? "" : "s")} without a saved picture, which {(missing == 1 ? "is" : "are")} not printed.");
     }
 
     /// <summary>A CSS length from a VML style (<c>pt</c>, <c>px</c>, <c>in</c>, <c>cm</c>, <c>mm</c>) in points; 0 when missing or malformed.</summary>
@@ -527,6 +602,14 @@ internal sealed class XlsxContext(OpcPackage package, XlsxReaderOptions options,
                 case "legacyDrawingHF":
                     _headerFooterDrawingRelationship = r.RelationshipId();
                     r.Read();
+                    break;
+                case "legacyDrawing":
+                    _legacyDrawingRelationship = r.RelationshipId();
+                    r.Read();
+                    break;
+                case "oleObject" when IsMainNamespace(r.NamespaceURI):
+                    // Excel 2010 writes each object twice, in mc:Choice (with objectPr) and mc:Fallback; both are kept, the first with a picture wins.
+                    _oleObjects.Add((System.Xml.Linq.XElement)System.Xml.Linq.XNode.ReadFrom(r));
                     break;
                 case "conditionalFormatting" when IsMainNamespace(r.NamespaceURI):
                     // The x14 conditionalFormatting elements inside extLst are not rules of the main namespace; they are read with the extension list.

@@ -5,6 +5,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Added
+- XLSX: embedded and linked objects (OLE) are printed as the picture Excel saved for them.
 - Charts: 3-D pie, bar, line and area charts are drawn flat, as their 2-D kind, with a warning (they were left out).
 - DOCX: Word 2010 text effects `w14:textFill` (solid, gradient as one color, none) and `w14:textOutline` are drawn; outlined text with a light fill no longer disappears.
 
