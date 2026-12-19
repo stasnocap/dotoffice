@@ -10,30 +10,91 @@ using DotOffice.Xlsx;
 
 namespace DotOffice;
 
-public enum DocumentFormat { Docx, Xlsx, Pptx, Pdf, Ods, Odt, Odp, Xls, Doc }
-
-public sealed class ConvertOptions
+/// <summary>A document format, for <see cref="DocumentConverter"/>.</summary>
+public enum DocumentFormat
 {
-    /// <summary>Fonts consulted before system fonts (for example bundled fonts).</summary>
-    public FontCollection? Fonts { get; init; }
-
-    /// <summary>Also look up fonts installed on the machine. Disable for fully reproducible output.</summary>
-    public bool UseSystemFonts { get; init; } = true;
-
-    /// <summary>Receives warnings about unsupported content and font substitutions.</summary>
-    public IConversionWarningSink? Warnings { get; init; }
-
-    /// <summary>Embed (subsetted) fonts in the PDF. Without embedding, viewers must have the fonts installed.</summary>
-    public bool EmbedFonts { get; init; } = true;
-
-    /// <summary>Upper bound on bytes decompressed from the input package (zip bomb guard).</summary>
-    public long MaxUncompressedSize { get; init; } = 512L * 1024 * 1024;
+    /// <summary>Word document (.docx, .docm, .dotx, .dotm).</summary>
+    Docx,
+    /// <summary>Excel workbook (.xlsx, .xlsm, .xltx, .xltm).</summary>
+    Xlsx,
+    /// <summary>PowerPoint presentation (.pptx, .pptm, .potx, .potm, .ppsx, .ppsm).</summary>
+    Pptx,
+    /// <summary>PDF; the only output format.</summary>
+    Pdf,
+    /// <summary>OpenDocument spreadsheet (.ods, .ots, .fods).</summary>
+    Ods,
+    /// <summary>OpenDocument text (.odt, .ott, .fodt).</summary>
+    Odt,
+    /// <summary>OpenDocument presentation (.odp, .otp, .fodp).</summary>
+    Odp,
+    /// <summary>Excel 97-2003 workbook (.xls, .xlt).</summary>
+    Xls,
+    /// <summary>Word 97-2003 document (.doc, .dot).</summary>
+    Doc,
 }
 
+/// <summary>Options for <see cref="DocumentConverter"/>. The defaults suit most uses; the limits guard against hostile input.</summary>
+public sealed class ConvertOptions
+{
+    /// <summary>Fonts consulted before installed fonts, for example fonts shipped with the application. Null means none.</summary>
+    public FontCollection? Fonts { get; init; }
+
+    /// <summary>
+    /// Also use the fonts installed on the machine (default true). Set to false, with <see cref="Fonts"/>, for output that is
+    /// the same on every machine.
+    /// </summary>
+    public bool UseSystemFonts { get; init; } = true;
+
+    /// <summary>Receives warnings about content that is not supported or approximated, and about substituted fonts.</summary>
+    public IConversionWarningSink? Warnings { get; init; }
+
+    /// <summary>Embed the fonts used (subsetted) in the PDF (default true). Without them, viewers must have the fonts installed.</summary>
+    public bool EmbedFonts { get; init; } = true;
+
+    /// <summary>
+    /// Most bytes the input may hold once decompressed, in total (default 512 MiB): a guard against zip bombs. Larger input
+    /// throws <see cref="InvalidDataException"/>.
+    /// </summary>
+    public long MaxUncompressedSize { get; init; } = 512L * 1024 * 1024;
+
+    /// <summary>Most pages the output may have (default 10,000). A document that lays out to more throws <see cref="InvalidDataException"/>.</summary>
+    public int MaxPages { get; init; } = 10_000;
+
+    internal void Validate()
+    {
+        if (MaxUncompressedSize <= 0) throw new ArgumentOutOfRangeException(nameof(MaxUncompressedSize), MaxUncompressedSize, "Must be positive.");
+        if (MaxPages <= 0) throw new ArgumentOutOfRangeException(nameof(MaxPages), MaxPages, "Must be positive.");
+        if (!UseSystemFonts && Fonts is null) throw new ArgumentException("UseSystemFonts is false but no Fonts were given.", nameof(Fonts));
+    }
+}
+
+/// <summary>
+/// Converts office documents to PDF. Methods are thread-safe: conversions may run in parallel, each with its own streams.
+/// </summary>
+/// <remarks>
+/// Conversion is CPU-bound and runs on the calling thread; the methods are asynchronous only where they read and write
+/// streams. To bound the time spent on one document, pass a token from <c>new CancellationTokenSource(timeout)</c>.
+/// </remarks>
 public static class DocumentConverter
 {
+    /// <summary>Converts the file at <paramref name="inputPath"/> to <paramref name="outputPath"/>; the extensions give the formats.</summary>
+    /// <param name="inputPath">The document to convert; its extension gives the format (see <see cref="DocumentFormat"/>).</param>
+    /// <param name="outputPath">Where to write the PDF. It is written only when the conversion succeeds.</param>
+    /// <param name="options">Options, or null for the defaults.</param>
+    /// <param name="ct">Cancels the conversion.</param>
+    /// <exception cref="ArgumentNullException">A path is null.</exception>
+    /// <exception cref="ArgumentException">An option is out of range.</exception>
+    /// <exception cref="NotSupportedException">
+    /// An extension is unknown, the output is not PDF, or the input is password-protected or a format version that is not
+    /// supported (Word 6/95, Excel 5/95, PowerPoint 97-2003).
+    /// </exception>
+    /// <exception cref="InvalidDataException">The input is damaged, is not in the format its extension says, or exceeds a limit of <paramref name="options"/>.</exception>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled.</exception>
+    /// <exception cref="IOException">Reading the input or writing the output failed.</exception>
     public static async Task ConvertAsync(string inputPath, string outputPath, ConvertOptions? options = null, CancellationToken ct = default)
     {
+        ArgumentNullException.ThrowIfNull(inputPath);
+        ArgumentNullException.ThrowIfNull(outputPath);
         var from = FormatFromPath(inputPath);
         var to = FormatFromPath(outputPath);
         EnsureSupported(from, to);
@@ -46,17 +107,45 @@ public static class DocumentConverter
         await buffer.CopyToAsync(output, ct).ConfigureAwait(false);
     }
 
+    /// <summary>Converts the document read from <paramref name="input"/> and writes the result to <paramref name="output"/>.</summary>
+    /// <param name="input">The document, read from its current position. Streams that cannot seek are first copied to memory.</param>
+    /// <param name="output">Receives the PDF, written only when the conversion succeeds. Neither stream is closed.</param>
+    /// <param name="from">The input format.</param>
+    /// <param name="to">The output format; only <see cref="DocumentFormat.Pdf"/>.</param>
+    /// <param name="options">Options, or null for the defaults.</param>
+    /// <param name="ct">Cancels the conversion.</param>
+    /// <exception cref="ArgumentNullException">A stream is null.</exception>
+    /// <exception cref="ArgumentException"><paramref name="input"/> cannot be read, <paramref name="output"/> cannot be written, or an option is out of range.</exception>
+    /// <exception cref="NotSupportedException">
+    /// <paramref name="to"/> is not PDF, <paramref name="from"/> is PDF, or the input is password-protected or a format
+    /// version that is not supported (Word 6/95, Excel 5/95, PowerPoint 97-2003).
+    /// </exception>
+    /// <exception cref="InvalidDataException">The input is damaged, is not in the format <paramref name="from"/>, or exceeds a limit of <paramref name="options"/>.</exception>
+    /// <exception cref="OperationCanceledException"><paramref name="ct"/> was cancelled.</exception>
+    /// <exception cref="IOException">Reading or writing a stream failed.</exception>
     public static async Task ConvertAsync(Stream input, Stream output, DocumentFormat from, DocumentFormat to,
         ConvertOptions? options = null, CancellationToken ct = default)
     {
+        ArgumentNullException.ThrowIfNull(input);
+        ArgumentNullException.ThrowIfNull(output);
+        if (!input.CanRead) throw new ArgumentException("The input stream cannot be read.", nameof(input));
+        if (!output.CanWrite) throw new ArgumentException("The output stream cannot be written.", nameof(output));
         EnsureSupported(from, to);
         options ??= new ConvertOptions();
+        options.Validate();
 
         Stream source = input;
         if (!input.CanSeek)
         {
             var copy = new MemoryStream();
-            await input.CopyToAsync(copy, ct).ConfigureAwait(false);
+            var chunk = new byte[81920];
+            int n;
+            while ((n = await input.ReadAsync(chunk, ct).ConfigureAwait(false)) > 0)
+            {
+                if (copy.Length + n > options.MaxUncompressedSize)
+                    throw new InvalidDataException($"The input is larger than {options.MaxUncompressedSize} bytes (ConvertOptions.MaxUncompressedSize).");
+                copy.Write(chunk, 0, n);
+            }
             copy.Position = 0;
             source = copy;
         }
@@ -74,6 +163,7 @@ public static class DocumentConverter
     internal static LayoutDocument Layout(Stream source, DocumentFormat from, ConvertOptions options, CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
+        from = Sniff(source, from, options);
         LayoutDocument layout;
         if (from is DocumentFormat.Xlsx or DocumentFormat.Ods or DocumentFormat.Xls)
         {
@@ -87,7 +177,7 @@ public static class DocumentConverter
                     MaxTotalUncompressedSize = options.MaxUncompressedSize,
                 });
             ct.ThrowIfCancellationRequested();
-            layout = new SheetLayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings }).Layout(workbook, ct);
+            layout = new SheetLayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings, MaxPages = options.MaxPages }).Layout(workbook, ct);
         }
         else if (from is DocumentFormat.Pptx or DocumentFormat.Odp)
         {
@@ -99,7 +189,7 @@ public static class DocumentConverter
                     MaxTotalUncompressedSize = options.MaxUncompressedSize,
                 });
             ct.ThrowIfCancellationRequested();
-            layout = new SheetLayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings }).Layout(presentation, ct);
+            layout = new SheetLayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings, MaxPages = options.MaxPages }).Layout(presentation, ct);
         }
         else
         {
@@ -113,10 +203,33 @@ public static class DocumentConverter
                     MaxTotalUncompressedSize = options.MaxUncompressedSize,
                 });
             ct.ThrowIfCancellationRequested();
-            layout = new LayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings }).Layout(document, ct);
+            layout = new LayoutEngine(new LayoutOptions { Fonts = CreateResolver(options), Warnings = options.Warnings, MaxPages = options.MaxPages }).Layout(document, ct);
         }
 
         return layout;
+    }
+
+    /// <summary>
+    /// An Office Open XML name on a compound (OLE) file is either a password-protected file, which Office stores as an
+    /// encrypted package inside a compound file, or a 97-2003 file with the wrong extension, which is read as what it is.
+    /// </summary>
+    private static DocumentFormat Sniff(Stream source, DocumentFormat from, ConvertOptions options)
+    {
+        if (from is not (DocumentFormat.Docx or DocumentFormat.Xlsx or DocumentFormat.Pptx)) return from;
+        Span<byte> header = stackalloc byte[8];
+        long start = source.Position;
+        int read = source.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
+        source.Position = start;
+        if (!CompoundFile.HasSignature(header[..read])) return from;
+
+        var file = new CompoundFile(source, new BinaryReaderOptions { MaxFileSize = options.MaxUncompressedSize });
+        source.Position = start;
+        if (file.Contains("EncryptedPackage"))
+            throw new NotSupportedException("The document is password-protected (encrypted); remove the password and convert it again.");
+        if (file.Contains("WordDocument")) return DocumentFormat.Doc;
+        if (file.Contains("Workbook") || file.Contains("Book")) return DocumentFormat.Xls;
+        if (file.Contains("PowerPoint Document")) throw new NotSupportedException("PowerPoint 97-2003 (.ppt) presentations are not supported.");
+        throw new InvalidDataException($"The input is a compound (OLE) file, not a {from} package.");
     }
 
     private static FontResolver CreateResolver(ConvertOptions options) => (options.Fonts, options.UseSystemFonts) switch

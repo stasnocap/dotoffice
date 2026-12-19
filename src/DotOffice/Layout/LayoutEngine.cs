@@ -167,7 +167,7 @@ internal sealed class LayoutEngine
         var settings = document.Settings;
         var fields = new FieldValues(pages.Count, Bookmarks(pages),
             pages.GroupBy(p => p.Section).ToDictionary(g => g.Key, g => g.Count()));
-        var result = new LayoutDocument { Title = document.Title, Author = document.Author };
+        var result = new LayoutDocument(_options.MaxPages) { Title = document.Title, Author = document.Author };
         var lineNumbers = NumberLines(pages);
         foreach (var page in pages)
         {
@@ -182,6 +182,7 @@ internal sealed class LayoutEngine
     private List<Page> Paginate(Document document, Dictionary<string, PageLabel>? bookmarks, out bool usesPageRefs,
         CancellationToken cancellationToken)
     {
+        _pagesCreated = 0;
         var pages = new List<Page>();
         var settings = document.Settings;
         bool pageRefs = false;
@@ -452,8 +453,11 @@ internal sealed class LayoutEngine
             : b with { Top = b.Left, Right = b.Top, Bottom = b.Right, Left = b.Bottom };
     }
 
+    private int _pagesCreated;
+
     private Page NewPage(Section section, int number, bool sectionStart, DocumentSettings settings)
     {
+        LayoutLimits.CheckPageCount(++_pagesCreated, _options.MaxPages);
         bool first = sectionStart && section.DifferentFirstPage;
         bool even = settings.EvenAndOddHeaders && number % 2 == 0;
         var header = first ? section.FirstHeader : even ? section.EvenHeader : section.DefaultHeader;

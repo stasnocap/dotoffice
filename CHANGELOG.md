@@ -4,11 +4,21 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Breaking
+- Password-protected files, and Word 6/95 and Excel 5/95 files, throw `NotSupportedException` (was `InvalidDataException`); a password-protected DOCX, XLSX or PPTX is now recognized as such (was "not a valid zip package").
+- `ConversionWarningList.Warnings` returns a snapshot (was the live list).
+
 ### Added
+- `ConvertOptions.MaxPages` (default 10,000): a document that lays out to more pages throws `InvalidDataException`.
+- XML documentation of the public API, with the exceptions each method throws; the README has an "Errors and limits" section.
+- A Word or Excel 97-2003 file with a `.docx` or `.xlsx` name is read as what it is.
 - Tests: layout snapshots of 111 real-world documents in all eight input formats, and a CI job that publishes with Native AOT.
 - Tests: every corpus file is damaged in seeded ways and must convert or be rejected with `InvalidDataException`/`NotSupportedException` (20 mutations per file on each push, 2000 weekly).
 
 ### Fixed
+- An input stream that cannot seek is copied only up to `MaxUncompressedSize` (was unbounded).
+- Options are validated: `MaxPages` and `MaxUncompressedSize` must be positive (`ArgumentOutOfRangeException`); null arguments and streams that cannot be read or written throw `ArgumentException`s.
+- `FontCollection.Add` and `AddFile` add every face of a `.ttc` collection (was only the first), and a damaged font throws `InvalidDataException`.
 - A missing package part now throws `InvalidDataException` (was `FileNotFoundException`), and an XLSX pivot table whose part is missing is skipped with an `xlsx.pivot` warning, as Excel repairs it.
 - `FontCollection.AddDirectory` and the system font index read font files in a fixed (ordinal) order, so the fallback font, and the output, no longer depend on the file system.
 

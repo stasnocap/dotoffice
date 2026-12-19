@@ -96,7 +96,7 @@ public class XlsReaderTests
 
     [Fact]
     public void RejectsEncryptedWorkbooks() =>
-        Assert.Throws<InvalidDataException>(() => XlsReader.Read(new MemoryStream(Cfb("Workbook", Workbook(encrypted: true)))));
+        Assert.Throws<NotSupportedException>(() => XlsReader.Read(new MemoryStream(Cfb("Workbook", Workbook(encrypted: true)))));
 
     [Fact]
     public void RejectsALoopingSectorChain() =>

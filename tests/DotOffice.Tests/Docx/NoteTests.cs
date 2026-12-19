@@ -100,7 +100,7 @@ public class NoteTests
     }
 
     private static int PageOf(LayoutDocument layout, string text) =>
-        layout.Pages.FindIndex(p => Texts(p).Any(t => t.Text == text));
+        layout.Pages.ToList().FindIndex(p => Texts(p).Any(t => t.Text == text));
 
     [Fact]
     public void Footnotes_go_to_the_bottom_of_the_referencing_page_below_a_separator()

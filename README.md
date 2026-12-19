@@ -43,6 +43,18 @@ your own through `ConvertOptions.Fonts` for output that matches Word.
 
 The API (see [Package](#package)) may still change in a 0.x release; breaking changes are listed in the [changelog](https://github.com/stasnocap/dotoffice/blob/main/CHANGELOG.md).
 
+## Errors and limits
+
+| Exception | When |
+|---|---|
+| `NotSupportedException` | Unknown extension, output other than PDF, a password-protected file, or Word 6/95, Excel 5/95 and PowerPoint 97-2003 files |
+| `InvalidDataException` | The input is damaged or not in the stated format, or it exceeds a limit |
+| `ArgumentException` | A null or unusable stream or path, or an option out of range |
+| `OperationCanceledException` | The `CancellationToken` was cancelled |
+| `IOException` | Reading or writing failed |
+
+`ConvertOptions.MaxUncompressedSize` (default 512 MiB) and `ConvertOptions.MaxPages` (default 10,000) bound the work one document can cause. Conversion runs on the calling thread; to bound its time, pass a token from `new CancellationTokenSource(timeout)`. Conversions can run in parallel.
+
 ## Goals
 
 - DOCX/XLSX/PPTX → PDF with high fidelity

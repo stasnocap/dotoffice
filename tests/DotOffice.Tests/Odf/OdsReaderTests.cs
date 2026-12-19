@@ -93,7 +93,7 @@ public class OdsReaderTests
     public void RejectsEncryptedWrongTypeAndGarbage()
     {
         const string content = Header + "<office:body><office:spreadsheet><table:table table:name=\"S\"/></office:spreadsheet></office:body></office:document-content>";
-        Assert.Throws<InvalidDataException>(() => OdsReader.Read(Package(content, manifest: "<m><file-entry><encryption-data/></file-entry></m>")));
+        Assert.Throws<NotSupportedException>(() => OdsReader.Read(Package(content, manifest: "<m><file-entry><encryption-data/></file-entry></m>")));
         Assert.Throws<InvalidDataException>(() => OdsReader.Read(Package(content, "application/vnd.oasis.opendocument.text")));
         Assert.Throws<InvalidDataException>(() => OdsReader.Read(new MemoryStream(Encoding.ASCII.GetBytes("not a zip"))));
         Assert.Throws<InvalidDataException>(() => OdsReader.Read(Package("<office:document-content xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\">")));

@@ -67,7 +67,7 @@ internal static class OdfPackage
             {
                 using var r = package.OpenXml("META-INF/manifest.xml");
                 if (XElement.Load(r).Descendants().Any(e => e.Name.LocalName == "encryption-data"))
-                    throw new InvalidDataException("The document is encrypted.");
+                    throw new NotSupportedException("The document is password-protected (encrypted); remove the password and convert it again.");
             }
             if (package.Exists("mimetype"))
             {

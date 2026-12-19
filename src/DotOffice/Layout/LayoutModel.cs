@@ -10,9 +10,21 @@ namespace DotOffice.Layout;
 /// </summary>
 internal sealed class LayoutDocument
 {
-    public List<LayoutPage> Pages { get; } = [];
+    public LayoutDocument(int maxPages = int.MaxValue) => Pages = new PageList(maxPages);
+
+    public PageList Pages { get; }
     public string? Title { get; init; }
     public string? Author { get; init; }
+}
+
+/// <summary>The pages of a document; adding one past the limit throws <see cref="InvalidDataException"/>.</summary>
+internal sealed class PageList(int maxPages) : System.Collections.ObjectModel.Collection<LayoutPage>
+{
+    protected override void InsertItem(int index, LayoutPage item)
+    {
+        LayoutLimits.CheckPageCount(Count + 1, maxPages);
+        base.InsertItem(index, item);
+    }
 }
 
 internal sealed class LayoutPage(double width, double height)
@@ -174,4 +186,17 @@ internal sealed class LayoutOptions
 {
     public required FontResolver Fonts { get; init; }
     public IConversionWarningSink? Warnings { get; init; }
+
+    /// <summary>Most pages a document may have; laying out more throws <see cref="InvalidDataException"/>.</summary>
+    public int MaxPages { get; init; } = int.MaxValue;
+}
+
+internal static class LayoutLimits
+{
+    /// <summary>Throws when page number <paramref name="count"/> would exceed <paramref name="maxPages"/>.</summary>
+    public static void CheckPageCount(int count, int maxPages)
+    {
+        if (count > maxPages)
+            throw new InvalidDataException($"The document has more than {maxPages} pages (ConvertOptions.MaxPages).");
+    }
 }

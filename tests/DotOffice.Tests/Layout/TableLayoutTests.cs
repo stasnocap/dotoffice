@@ -140,9 +140,9 @@ public class TableLayoutTests
 
         var kept = Row(new TableRow { CantSplit = true }, Cell(string.Join(' ', Enumerable.Repeat("filler", 300))));
         var keptLayout = Render(Doc(Para(Words(400)), Table([468], null, kept)));
-        var firstFillerPage = keptLayout.Pages.FindIndex(p => Texts(p).Any(t => t.Text == "filler"));
+        var firstFillerPage = keptLayout.Pages.ToList().FindIndex(p => Texts(p).Any(t => t.Text == "filler"));
         // The whole row moved to a page of its own instead of splitting.
-        Assert.Equal(firstFillerPage, keptLayout.Pages.FindLastIndex(p => Texts(p).Any(t => t.Text == "filler")));
+        Assert.Equal(firstFillerPage, keptLayout.Pages.ToList().FindLastIndex(p => Texts(p).Any(t => t.Text == "filler")));
         Assert.Equal(300, Texts(keptLayout.Pages[firstFillerPage]).Count(t => t.Text == "filler"));
     }
 

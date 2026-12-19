@@ -30,6 +30,7 @@ internal sealed partial class SheetLayoutEngine
     private readonly FontSelector _fonts;
     private readonly Itemizer _itemizer;
     private readonly IConversionWarningSink? _warnings;
+    private readonly int _maxPages;
 
     /// <summary>Creates an engine that measures text with the fonts of <paramref name="options"/>.</summary>
     public SheetLayoutEngine(LayoutOptions options)
@@ -37,12 +38,13 @@ internal sealed partial class SheetLayoutEngine
         _fonts = new FontSelector(options.Fonts, options.Warnings);
         _itemizer = new Itemizer(_fonts);
         _warnings = options.Warnings;
+        _maxPages = options.MaxPages;
     }
 
     /// <summary>Lays out every visible sheet of the workbook; an empty workbook yields one blank page.</summary>
     public LayoutDocument Layout(Workbook workbook, CancellationToken cancellationToken = default)
     {
-        var document = new LayoutDocument { Title = workbook.Title, Author = workbook.Author };
+        var document = new LayoutDocument(_maxPages) { Title = workbook.Title, Author = workbook.Author };
         var records = new List<PageRecord>();
         foreach (var sheet in workbook.Sheets)
         {

@@ -8,17 +8,17 @@ namespace DotOffice.Binary;
 /// <summary>Reads Word 97-2003 documents (.doc) into the <see cref="Document"/> model: text, paragraph and character formatting, styles, tables, page breaks and section page setup.</summary>
 internal static class DocReader
 {
-    /// <summary>Reads a DOC file. Corrupt, encrypted, unsupported or oversized input throws <see cref="InvalidDataException"/>.</summary>
+    /// <summary>Reads a DOC file. Corrupt or oversized input throws <see cref="InvalidDataException"/>; encrypted files and older versions throw <see cref="NotSupportedException"/>.</summary>
     public static Document Read(Stream stream, BinaryReaderOptions? options = null)
     {
         options ??= new BinaryReaderOptions();
         var file = new CompoundFile(stream, options);
-        if (file.Contains("EncryptedPackage")) throw new InvalidDataException("The document is encrypted.");
+        if (file.Contains("EncryptedPackage")) throw new NotSupportedException("The document is password-protected (encrypted); remove the password and convert it again.");
         var main = file.ReadStream("WordDocument") ?? throw new InvalidDataException("The file has no WordDocument stream; it is not a Word document.");
         if (main.Length < 0x01A8 || BinaryPrimitives.ReadUInt16LittleEndian(main) != 0xA5EC) throw new InvalidDataException("The WordDocument stream has no valid file information block.");
         int flags = BinaryPrimitives.ReadUInt16LittleEndian(main.AsSpan(0x0A));
-        if ((flags & 0x0100) != 0) throw new InvalidDataException("The document is encrypted.");
-        if (BinaryPrimitives.ReadUInt16LittleEndian(main.AsSpan(2)) < 0x00C1) throw new InvalidDataException("Word 6.0/95 documents are not supported.");
+        if ((flags & 0x0100) != 0) throw new NotSupportedException("The document is password-protected (encrypted); remove the password and convert it again.");
+        if (BinaryPrimitives.ReadUInt16LittleEndian(main.AsSpan(2)) < 0x00C1) throw new NotSupportedException("Word 6.0/95 documents are not supported.");
         var table = file.ReadStream((flags & 0x0200) != 0 ? "1Table" : "0Table") ?? throw new InvalidDataException("The document's table stream is missing.");
         try
         {

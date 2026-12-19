@@ -9,16 +9,16 @@ namespace DotOffice.Binary;
 /// <summary>Reads Excel 97-2003 workbooks (.xls, BIFF8) into the <see cref="Workbook"/> model, using the cached cell values.</summary>
 internal static class XlsReader
 {
-    /// <summary>Reads an XLS file. Corrupt, encrypted, unsupported or oversized input throws <see cref="InvalidDataException"/>.</summary>
+    /// <summary>Reads an XLS file. Corrupt or oversized input throws <see cref="InvalidDataException"/>; encrypted files and older versions throw <see cref="NotSupportedException"/>.</summary>
     public static Workbook Read(Stream stream, BinaryReaderOptions? options = null)
     {
         options ??= new BinaryReaderOptions();
         var file = new CompoundFile(stream, options);
-        if (file.Contains("EncryptedPackage")) throw new InvalidDataException("The workbook is encrypted.");
+        if (file.Contains("EncryptedPackage")) throw new NotSupportedException("The workbook is password-protected (encrypted); remove the password and convert it again.");
         var data = file.ReadStream("Workbook");
         if (data is null)
         {
-            if (file.Contains("Book")) throw new InvalidDataException("Excel 5.0/95 (BIFF5) workbooks are not supported.");
+            if (file.Contains("Book")) throw new NotSupportedException("Excel 5.0/95 (BIFF5) workbooks are not supported.");
             throw new InvalidDataException("The file has no workbook stream; it is not an Excel workbook.");
         }
         try
@@ -85,7 +85,7 @@ internal sealed partial class XlsContext(byte[] data, BinaryReaderOptions option
             if (r.Id == 0x000A) { if (--depth <= 0) break; continue; }
             switch (r.Id)
             {
-                case 0x002F: throw new InvalidDataException("The workbook is encrypted.");
+                case 0x002F: throw new NotSupportedException("The workbook is password-protected (encrypted); remove the password and convert it again.");
                 case 0x0022: _date1904 = d.Length >= 2 && BinaryPrimitives.ReadUInt16LittleEndian(d) == 1; break;
                 case 0x0031: ReadFont(d); break;
                 case 0x0041: ReadFormat(d); break;
