@@ -138,6 +138,38 @@ public class ConverterContractTests
     }
 
     [Theory]
+    [InlineData(DocumentFormat.Docx, 0)]
+    [InlineData(DocumentFormat.Docx, 4)]
+    [InlineData(DocumentFormat.Pptx, 21)]
+    [InlineData(DocumentFormat.Odt, 4)]
+    [InlineData(DocumentFormat.Doc, 4)]
+    [InlineData(DocumentFormat.Xls, 4)]
+    public async Task A_tiny_file_throws_InvalidDataException_from_a_file_stream_too(DocumentFormat format, int length)
+    {
+        // FileStream (and ASP.NET Core's upload streams) fail differently from MemoryStream when a zip reader seeks before the start.
+        var path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllBytes(path, Enumerable.Repeat((byte)'x', length).ToArray());
+            await using var input = File.OpenRead(path);
+            await Assert.ThrowsAsync<InvalidDataException>(() => DocumentConverter.ConvertAsync(input, new MemoryStream(), format, DocumentFormat.Pdf, Options));
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Theory]
+    [InlineData("report.DOCX", true, DocumentFormat.Docx)]
+    [InlineData("/data/book.xlsm", true, DocumentFormat.Xlsx)]
+    [InlineData("old.xls", true, DocumentFormat.Xls)]
+    [InlineData("notes.txt", false, default(DocumentFormat))]
+    [InlineData("no-extension", false, default(DocumentFormat))]
+    public void TryGetFormat_reads_the_extension(string name, bool known, DocumentFormat format)
+    {
+        Assert.Equal(known, DocumentConverter.TryGetFormat(name, out var found));
+        Assert.Equal(format, found);
+    }
+
+    [Theory]
     [InlineData("lo_sw_qa_extras_ooxmlexport_data_tdf95033.docx", DocumentFormat.Docx)]
     [InlineData("lo_sc_qa_unit_data_xlsx_tdf139934.xlsx", DocumentFormat.Xlsx)]
     [InlineData("lo_duplicate-undo.odp", DocumentFormat.Odp)]

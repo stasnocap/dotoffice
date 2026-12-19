@@ -263,8 +263,27 @@ public static class DocumentConverter
             throw new NotSupportedException($"Conversion {from} -> {to} is not implemented yet.");
     }
 
+    /// <summary>
+    /// The format a file name's extension stands for, as <see cref="ConvertAsync(string, string, ConvertOptions?, CancellationToken)"/>
+    /// reads it: for example the name of an uploaded file, to pass to the stream overload. The content is not looked at.
+    /// </summary>
+    /// <param name="fileName">A file name or path, such as <c>report.docx</c>.</param>
+    /// <param name="format">The format, when the method returns true.</param>
+    /// <returns>Whether the extension is one DotOffice knows.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="fileName"/> is null.</exception>
+    public static bool TryGetFormat(string fileName, out DocumentFormat format)
+    {
+        ArgumentNullException.ThrowIfNull(fileName);
+        var known = FormatOf(Path.GetExtension(fileName).ToLowerInvariant());
+        format = known ?? default;
+        return known is not null;
+    }
+
     internal static DocumentFormat FormatFromPath(string path) =>
-        Path.GetExtension(path).ToLowerInvariant() switch
+        FormatOf(Path.GetExtension(path).ToLowerInvariant()) ?? throw new NotSupportedException($"Unknown format '{Path.GetExtension(path)}'.");
+
+    private static DocumentFormat? FormatOf(string extension) =>
+        extension switch
         {
             // Macro-enabled files and templates are the same packages; the macros are not run.
             ".docx" or ".docm" or ".dotx" or ".dotm" => DocumentFormat.Docx,
@@ -276,6 +295,6 @@ public static class DocumentConverter
             ".doc" or ".dot" => DocumentFormat.Doc,
             ".xls" or ".xlt" => DocumentFormat.Xls,
             ".pdf" => DocumentFormat.Pdf,
-            var ext => throw new NotSupportedException($"Unknown format '{ext}'."),
+            _ => null,
         };
 }

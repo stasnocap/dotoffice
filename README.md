@@ -39,6 +39,11 @@ Formats marked *preview* below are not covered by the 1.0 compatibility promise:
 | DOC | *Preview*. First version (Word 97-2003): paragraph and character styles, lists, tables, headers and footers with page numbers, footnotes and endnotes, section page numbering, frames, floating text boxes, shapes and pictures, inline pictures. Not yet: Word 6/95 files, picture cropping, WordArt |
 | PPT | Not supported |
 
+For an upload, `DocumentConverter.TryGetFormat(fileName, out var format)` gives the format to pass to the stream overload.
+[samples/DotOffice.Samples.Web](https://github.com/stasnocap/dotoffice/tree/main/samples/DotOffice.Samples.Web) is an ASP.NET Core
+endpoint with a Dockerfile that bundles fonts; [samples/DotOffice.Samples](https://github.com/stasnocap/dotoffice/tree/main/samples/DotOffice.Samples)
+converts single files or whole folders (`batch`).
+
 Fonts the document names but that are not available are substituted (metric-compatible Liberation, Carlito and Caladea fonts are
 preferred when installed) and reported through `ConvertOptions.Warnings`. On Linux and in containers, install those fonts or pass
 your own through `ConvertOptions.Fonts` for output that matches Word.

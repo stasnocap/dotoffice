@@ -29,13 +29,17 @@ internal sealed class OpcPackage : IDisposable
     public OpcPackage(Stream stream, OpcLimits options)
     {
         _options = options;
+        // Shorter than a zip's end-of-central-directory record: ZipArchive would seek before the start, which some streams
+        // (FileStream, ASP.NET Core's upload streams) report as IOException or ArgumentOutOfRangeException rather than damage.
+        if (stream.CanSeek && stream.Length - stream.Position < 22)
+            throw new InvalidDataException("The input is not a valid Office Open XML (zip) package.");
         try
         {
             _zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
             // The central directory is read on first use; a damaged one fails here.
             _ = _zip.Entries;
         }
-        catch (InvalidDataException e)
+        catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException)
         {
             throw new InvalidDataException("The input is not a valid Office Open XML (zip) package.", e);
         }

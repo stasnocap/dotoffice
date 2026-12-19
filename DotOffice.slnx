@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/samples/">
     <Project Path="samples/DotOffice.Samples/DotOffice.Samples.csproj" />
+    <Project Path="samples/DotOffice.Samples.Web/DotOffice.Samples.Web.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/DotOffice/DotOffice.csproj" />

@@ -5,11 +5,14 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 ## [Unreleased]
 
 ### Added
+- `DocumentConverter.TryGetFormat(fileName, out format)`: the format a file name's extension stands for, for the stream overload.
+- Samples: an ASP.NET Core endpoint with a Dockerfile that bundles fonts, and a `batch` command that converts a folder in parallel.
 - XLSX: embedded and linked objects (OLE) are printed as the picture Excel saved for them.
 - Charts: 3-D pie, bar, line and area charts are drawn flat, as their 2-D kind, with a warning (they were left out).
 - DOCX: Word 2010 text effects `w14:textFill` (solid, gradient as one color, none) and `w14:textOutline` are drawn; outlined text with a light fill no longer disappears.
 
 ### Fixed
+- A DOCX, XLSX, PPTX or ODF input shorter than 22 bytes, read from a `FileStream` or an ASP.NET Core upload stream, throws `InvalidDataException` (was `IOException` or `ArgumentOutOfRangeException`).
 - Sheets: a sheet with drawings but no cells is printed from A1, as Excel prints it.
 - DOCX: a body that ends with several `w:sectPr` makes one section, as in Word (it printed an empty page).
 - XLSX: a shape or picture turned by 45° to 135° (or 225° to 315°) is placed as Excel places it (its cell anchor holds the frame turned a quarter), and the printed range covers turned objects whole.

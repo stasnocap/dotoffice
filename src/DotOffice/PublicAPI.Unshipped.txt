@@ -1,1 +1,2 @@
 #nullable enable
+static DotOffice.DocumentConverter.TryGetFormat(string! fileName, out DotOffice.DocumentFormat format) -> bool
