@@ -7,7 +7,7 @@ using DotOffice.Xlsx;
 namespace DotOffice.Binary;
 
 /// <summary>Reads Excel 97-2003 workbooks (.xls, BIFF8) into the <see cref="Workbook"/> model, using the cached cell values.</summary>
-public static class XlsReader
+internal static class XlsReader
 {
     /// <summary>Reads an XLS file. Corrupt, encrypted, unsupported or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Workbook Read(Stream stream, BinaryReaderOptions? options = null)

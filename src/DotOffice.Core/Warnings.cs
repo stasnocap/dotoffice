@@ -27,7 +27,7 @@ public sealed class ConversionWarningList : IConversionWarningSink
     }
 }
 
-public static class ConversionWarningExtensions
+internal static class ConversionWarningExtensions
 {
     public static void Warn(this IConversionWarningSink? sink, string code, string message) =>
         sink?.Warn(new ConversionWarning(code, message));

@@ -13,7 +13,7 @@ namespace DotOffice.Pdf;
 /// a decomposition), so each distinct (glyph, text) pair gets its own CID; a CIDToGIDMap stream maps the
 /// extra CIDs back to their glyphs and ToUnicode stays unambiguous.
 /// </remarks>
-public sealed class PdfFont
+internal sealed class PdfFont
 {
     private readonly Dictionary<(ushort Glyph, string Text), ushort> _cids = [];
     private readonly SortedDictionary<ushort, (ushort Glyph, string Text)> _usedCids = new();

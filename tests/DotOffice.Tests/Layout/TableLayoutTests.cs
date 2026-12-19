@@ -390,8 +390,9 @@ public class TableLayoutTests
     [Theory]
     [InlineData(TableAlignment.Center, 72 + 84.0)]
     [InlineData(TableAlignment.Right, 72 + 168.0)]
-    public void Centered_and_right_aligned_tables_are_not_shifted_by_their_border(TableAlignment alignment, double left)
+    public void Centered_and_right_aligned_tables_are_not_shifted_by_their_border(object alignmentArg, double left)
     {
+        var alignment = (TableAlignment)alignmentArg;
         var box = Sides(3, 3);
         var page = Render(Doc(Table([150, 150], new TableProperties { Alignment = alignment },
             Row(Cell("a", box, new Thickness(0, 5, 0, 5)), Cell("b", box, new Thickness(0, 5, 0, 5)))))).Pages.Single();

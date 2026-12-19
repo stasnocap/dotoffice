@@ -9,7 +9,7 @@ using DotOffice.Xlsx;
 namespace DotOffice.Odf;
 
 /// <summary>Reads OpenDocument spreadsheets (.ods, .ots) into the <see cref="Workbook"/> model, using the cached cell values.</summary>
-public static class OdsReader
+internal static class OdsReader
 {
     /// <summary>Reads an ODS package. Malformed, encrypted or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Workbook Read(Stream stream, OdfReaderOptions? options = null)

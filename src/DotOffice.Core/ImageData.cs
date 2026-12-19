@@ -1,9 +1,9 @@
 namespace DotOffice.Core;
 
-public enum ImageFormat { Unknown, Png, Jpeg, Gif, Bmp, Tiff, Emf, Wmf }
+internal enum ImageFormat { Unknown, Png, Jpeg, Gif, Bmp, Tiff, Emf, Wmf }
 
 /// <summary>Encoded image bytes shared by every run that references them.</summary>
-public sealed class ImageData(byte[] data, string? name = null)
+internal sealed class ImageData(byte[] data, string? name = null)
 {
     public byte[] Data { get; } = data;
     public string? Name { get; } = name;

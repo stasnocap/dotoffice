@@ -32,8 +32,10 @@ public class FieldTests
     [InlineData("NUMPAGES \\* alphabetic", FieldKind.NumPages, PageNumberFormat.LowerLetter)]
     [InlineData("SECTIONPAGES \\* Arabic", FieldKind.SectionPages, PageNumberFormat.Decimal)]
     [InlineData("PAGE \\* MERGEFORMAT", FieldKind.Page, null)]
-    public void Parses_page_fields_and_number_format_switches(string instruction, FieldKind kind, PageNumberFormat? format)
+    public void Parses_page_fields_and_number_format_switches(string instruction, object kindArg, object? formatArg)
     {
+        var kind = (FieldKind)kindArg;
+        var format = (PageNumberFormat?)formatArg;
         var p = Paragraphs(Read(new DocxBuilder { Body = P(Field(instruction, "7")) }))[0];
         var field = Assert.IsType<FieldRun>(Assert.Single(p.Inlines));
         Assert.Equal((kind, format, "7"), (field.Kind, field.NumberFormat, field.CachedResult));

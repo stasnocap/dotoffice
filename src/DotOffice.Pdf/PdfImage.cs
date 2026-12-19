@@ -4,7 +4,7 @@ namespace DotOffice.Pdf;
 /// An image XObject. JPEG data is embedded as-is (DCTDecode) without decoding; PNG data is decoded
 /// and re-embedded as FlateDecode samples with an optional soft mask for alpha.
 /// </summary>
-public sealed class PdfImage
+internal sealed class PdfImage
 {
     private readonly byte[] _data;
     private readonly string _colorSpace;

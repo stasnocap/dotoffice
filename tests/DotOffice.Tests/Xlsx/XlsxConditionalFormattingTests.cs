@@ -362,8 +362,10 @@ public class XlsxConditionalFormattingTests
     [InlineData("5Rating", 5, IconShape.Bars, IconShape.Bars)]
     [InlineData("5Quarters", 5, IconShape.Quarters, IconShape.Quarters)]
     [InlineData("5Boxes", 5, IconShape.Boxes, IconShape.Boxes)]
-    public void All_icon_sets_are_read(string name, int count, IconShape lowest, IconShape highest)
+    public void All_icon_sets_are_read(string name, int count, object lowestArg, object highestArg)
     {
+        var lowest = (IconShape)lowestArg;
+        var highest = (IconShape)highestArg;
         var thresholds = Thresholds(Enumerable.Range(0, count).Select(i => i * 100 / count).ToArray());
         var warnings = new ConversionWarningList();
         var sheet = Read(Column("A", 0, 100), ConditionalFormatting("A1:A2", IconSet(1, name, thresholds)), warnings: warnings);

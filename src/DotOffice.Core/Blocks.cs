@@ -1,8 +1,8 @@
 namespace DotOffice.Core;
 
-public abstract class Block;
+internal abstract class Block;
 
-public sealed class Paragraph : Block
+internal sealed class Paragraph : Block
 {
     public ParagraphProperties Properties { get; init; } = ParagraphProperties.Default;
 
@@ -15,25 +15,25 @@ public sealed class Paragraph : Block
     public List<Inline> Inlines { get; } = [];
 }
 
-public enum ListLabelSuffix { Tab, Space, Nothing }
+internal enum ListLabelSuffix { Tab, Space, Nothing }
 
 /// <summary>A list item's already-formatted label text (e.g. "2.1." or "•").</summary>
-public sealed record ListLabel(string Text, RunProperties Properties, ListLabelSuffix Suffix = ListLabelSuffix.Tab,
+internal sealed record ListLabel(string Text, RunProperties Properties, ListLabelSuffix Suffix = ListLabelSuffix.Tab,
     ParagraphAlignment Alignment = ParagraphAlignment.Left);
 
-public enum TableWidthUnit { Auto, Points, Percent }
+internal enum TableWidthUnit { Auto, Points, Percent }
 
 /// <summary>A preferred width; <see cref="TableWidthUnit.Percent"/> values range 0–100.</summary>
-public readonly record struct TableWidth(double Value, TableWidthUnit Unit)
+internal readonly record struct TableWidth(double Value, TableWidthUnit Unit)
 {
     public static TableWidth Auto { get; } = new(0, TableWidthUnit.Auto);
 }
 
-public enum TableAlignment { Left, Center, Right }
+internal enum TableAlignment { Left, Center, Right }
 
-public enum TableLayoutMode { Auto, Fixed }
+internal enum TableLayoutMode { Auto, Fixed }
 
-public sealed record TableProperties
+internal sealed record TableProperties
 {
     public TableWidth Width { get; init; } = TableWidth.Auto;
     public TableAlignment Alignment { get; init; }
@@ -57,14 +57,14 @@ public sealed record TableProperties
 /// Where a floating table sits (<c>w:tblpPr</c>) and how close text may come; the positions use the same references as
 /// floating pictures (a text anchor is the column horizontally and the following paragraph vertically).
 /// </summary>
-public sealed record TablePosition
+internal sealed record TablePosition
 {
     public FloatPosition Horizontal { get; init; } = new(FloatReference.Column, FloatAlignment.Offset, 0);
     public FloatPosition Vertical { get; init; } = new(FloatReference.Paragraph, FloatAlignment.Offset, 0);
     public Thickness Distance { get; init; }
 }
 
-public sealed class Table : Block
+internal sealed class Table : Block
 {
     public TableProperties Properties { get; init; } = new();
 
@@ -74,9 +74,9 @@ public sealed class Table : Block
     public List<TableRow> Rows { get; } = [];
 }
 
-public enum RowHeightRule { Auto, AtLeast, Exact }
+internal enum RowHeightRule { Auto, AtLeast, Exact }
 
-public sealed class TableRow
+internal sealed class TableRow
 {
     public double Height { get; init; }
     public RowHeightRule HeightRule { get; init; }
@@ -92,12 +92,12 @@ public sealed class TableRow
     public List<TableCell> Cells { get; } = [];
 }
 
-public enum VerticalMerge { None, Restart, Continue }
+internal enum VerticalMerge { None, Restart, Continue }
 
-public enum CellVerticalAlignment { Top, Center, Bottom }
+internal enum CellVerticalAlignment { Top, Center, Bottom }
 
 /// <summary>Direction in which the text of a table cell runs (<c>w:textDirection</c>).</summary>
-public enum CellTextDirection
+internal enum CellTextDirection
 {
     /// <summary>Horizontal lines from left to right, stacked downwards.</summary>
     LeftToRight,
@@ -109,7 +109,7 @@ public enum CellTextDirection
     TopToBottom,
 }
 
-public sealed class TableCell
+internal sealed class TableCell
 {
     public TableWidth Width { get; init; } = TableWidth.Auto;
     public int GridSpan { get; init; } = 1;

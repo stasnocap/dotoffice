@@ -3,13 +3,13 @@ using DotOffice.Fonts;
 
 namespace DotOffice.Pdf;
 
-public readonly record struct PageSize(double Width, double Height)
+internal readonly record struct PageSize(double Width, double Height)
 {
     public static PageSize A4 { get; } = new(595.276, 841.89);
     public static PageSize Letter { get; } = new(612, 792);
 }
 
-public sealed class PdfPage
+internal sealed class PdfPage
 {
     internal PdfPage(PageSize size) => Size = size;
 
@@ -29,7 +29,7 @@ public sealed class PdfPage
 
 internal sealed record PdfLink(double X, double Y, double Width, double Height, string? Uri, PdfPage? Target, double TargetY);
 
-public sealed class PdfDocument
+internal sealed class PdfDocument
 {
     private readonly List<PdfPage> _pages = [];
     private readonly List<PdfFont> _fonts = [];

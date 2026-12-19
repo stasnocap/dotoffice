@@ -1,13 +1,13 @@
 namespace DotOffice.Core;
 
-public enum UnderlineStyle { None, Single, Double, Thick, Dotted, Dashed, Wavy, Words }
+internal enum UnderlineStyle { None, Single, Double, Thick, Dotted, Dashed, Wavy, Words }
 
-public enum EmphasisMark { None, Dot, Comma, Circle, UnderDot }
+internal enum EmphasisMark { None, Dot, Comma, Circle, UnderDot }
 
-public enum VerticalPosition { Baseline, Superscript, Subscript }
+internal enum VerticalPosition { Baseline, Superscript, Subscript }
 
 /// <summary>Fully resolved character formatting. All lengths in points.</summary>
-public sealed record RunProperties
+internal sealed record RunProperties
 {
     public static RunProperties Default { get; } = new();
 
@@ -79,9 +79,9 @@ public sealed record RunProperties
     public double? KerningMinSize { get; init; }
 }
 
-public enum ParagraphAlignment { Left, Center, Right, Justify, Distribute }
+internal enum ParagraphAlignment { Left, Center, Right, Justify, Distribute }
 
-public enum LineSpacingRule
+internal enum LineSpacingRule
 {
     /// <summary><see cref="LineSpacing.Value"/> is a multiple of the font's natural line height.</summary>
     Auto,
@@ -91,22 +91,22 @@ public enum LineSpacingRule
     AtLeast,
 }
 
-public readonly record struct LineSpacing(double Value, LineSpacingRule Rule)
+internal readonly record struct LineSpacing(double Value, LineSpacingRule Rule)
 {
     public static LineSpacing Single { get; } = new(1, LineSpacingRule.Auto);
 }
 
-public enum TabAlignment { Left, Center, Right, Decimal, Bar }
+internal enum TabAlignment { Left, Center, Right, Decimal, Bar }
 
-public enum TabLeader { None, Dot, Hyphen, Underscore, MiddleDot }
+internal enum TabLeader { None, Dot, Hyphen, Underscore, MiddleDot }
 
 /// <summary>A tab stop; <see cref="Position"/> is measured from the start of the text area (left margin).</summary>
-public readonly record struct TabStop(double Position, TabAlignment Alignment, TabLeader Leader = TabLeader.None);
+internal readonly record struct TabStop(double Position, TabAlignment Alignment, TabLeader Leader = TabLeader.None);
 
-public enum BorderStyle { None, Single, Double, Dotted, Dashed, Thick }
+internal enum BorderStyle { None, Single, Double, Dotted, Dashed, Thick }
 
 /// <summary>One border line. <see cref="Space"/> is the gap between border and content.</summary>
-public readonly record struct Border(BorderStyle Style, double Width, Color? Color, double Space = 0)
+internal readonly record struct Border(BorderStyle Style, double Width, Color? Color, double Space = 0)
 {
     public static Border None { get; } = new(BorderStyle.None, 0, null);
     public bool IsVisible => Style != BorderStyle.None && Width > 0;
@@ -114,7 +114,7 @@ public readonly record struct Border(BorderStyle Style, double Width, Color? Col
 
 /// <summary>Borders for a paragraph, table or cell. <see cref="InsideHorizontal"/> doubles as the
 /// "between" border for paragraph groups.</summary>
-public sealed record BorderSet
+internal sealed record BorderSet
 {
     public static BorderSet Empty { get; } = new();
 
@@ -130,7 +130,7 @@ public sealed record BorderSet
 }
 
 /// <summary>A paragraph frame (<c>w:framePr</c>): the paragraph floats; consecutive paragraphs with equal frames share one.</summary>
-public sealed record FrameProperties
+internal sealed record FrameProperties
 {
     /// <summary>Frame width in points; null means as wide as the text, up to the column.</summary>
     public double? Width { get; init; }
@@ -151,7 +151,7 @@ public sealed record FrameProperties
 }
 
 /// <summary>Fully resolved paragraph formatting. All lengths in points.</summary>
-public sealed record ParagraphProperties
+internal sealed record ParagraphProperties
 {
     public static ParagraphProperties Default { get; } = new();
 

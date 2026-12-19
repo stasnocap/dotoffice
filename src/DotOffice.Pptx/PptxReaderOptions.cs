@@ -3,7 +3,7 @@ using DotOffice.Core;
 namespace DotOffice.Pptx;
 
 /// <summary>Options and resource limits for <see cref="PptxReader"/>.</summary>
-public sealed class PptxReaderOptions
+internal sealed class PptxReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
     public IConversionWarningSink? Warnings { get; init; }

@@ -51,14 +51,19 @@ writer) are usable but may change in any 0.x release.
 
 ## Packages
 
-| Package | Purpose |
+Install `DotOffice.Converter`; it brings in the others. Its public API is `DocumentConverter`, `ConvertOptions` and `DocumentFormat`, plus `FontCollection` (DotOffice.Fonts) and `ConversionWarning`, `IConversionWarningSink` and `ConversionWarningList` (DotOffice.Core). Everything else is internal; the other packages only split the implementation.
+
+| Package | Contents (internal) |
 |---|---|
-| `DotOffice.Core` | Format-neutral document model |
-| `DotOffice.Fonts` | OpenType parsing, subsetting, font resolution |
-| `DotOffice.Pdf` | Low-level PDF writer |
-| `DotOffice.Layout` | Line breaking, pagination, tables |
+| `DotOffice.Core` | Format-neutral document model, shared OPC/DrawingML/number-format helpers |
+| `DotOffice.Fonts` | OpenType parsing, shaping, subsetting, font resolution |
+| `DotOffice.Pdf` | PDF writer |
+| `DotOffice.Layout` | Line breaking, pagination, tables, sheets and slides |
 | `DotOffice.Docx` / `Xlsx` / `Pptx` | OOXML readers |
+| `DotOffice.Odf` / `Binary` | OpenDocument and Office 97-2003 readers |
 | `DotOffice.Converter` | Public facade |
+
+The public surface is recorded in each project's `PublicAPI.Shipped.txt`/`PublicAPI.Unshipped.txt`; the build fails when it changes without them.
 
 ## Roadmap
 

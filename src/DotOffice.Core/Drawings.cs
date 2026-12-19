@@ -1,7 +1,7 @@
 namespace DotOffice.Core;
 
 /// <summary>A fraction of the frame of the anchor an object belongs to; grouped objects are placed this way inside their group.</summary>
-public readonly record struct FrameFraction(double X, double Y, double Width, double Height)
+internal readonly record struct FrameFraction(double X, double Y, double Width, double Height)
 {
     public static FrameFraction Whole { get; } = new(0, 0, 1, 1);
 
@@ -10,10 +10,10 @@ public readonly record struct FrameFraction(double X, double Y, double Width, do
 }
 
 /// <summary>A group an object belongs to that is turned: the group's frame (a fraction of the anchor's) and its rotation in degrees counter-clockwise.</summary>
-public sealed record GroupTurn(FrameFraction Frame, double Rotation);
+internal sealed record GroupTurn(FrameFraction Frame, double Rotation);
 
 /// <summary>An object placed on a worksheet by a drawing anchor (a picture or a shape). Lengths in points.</summary>
-public abstract record SheetObject
+internal abstract record SheetObject
 {
     public ImageAnchorKind Anchor { get; init; }
 
@@ -53,7 +53,7 @@ public abstract record SheetObject
 }
 
 /// <summary>A picture placed on a worksheet by a drawing anchor.</summary>
-public sealed record SheetImage : SheetObject
+internal sealed record SheetImage : SheetObject
 {
     public required ImageData Image { get; init; }
 
@@ -64,7 +64,7 @@ public sealed record SheetImage : SheetObject
     public double CropBottom { get; init; }
 }
 
-public enum ShapeGeometry
+internal enum ShapeGeometry
 {
     Rectangle, RoundRectangle, Ellipse, Triangle, RightTriangle, Diamond, Parallelogram, Trapezoid, Hexagon,
     RightArrow, LeftArrow, UpArrow, DownArrow,
@@ -76,18 +76,18 @@ public enum ShapeGeometry
     Custom,
 }
 
-public enum StrokeStyle { Solid, Dotted, Dashed }
+internal enum StrokeStyle { Solid, Dotted, Dashed }
 
-public enum LineEndKind { None, Triangle, Stealth, Arrow, Oval, Diamond }
+internal enum LineEndKind { None, Triangle, Stealth, Arrow, Oval, Diamond }
 
 /// <summary>The end of a line: the kind of arrowhead and its width and length as multiples of the line's width.</summary>
-public readonly record struct LineEnd(LineEndKind Kind, double Width = 3, double Length = 3);
+internal readonly record struct LineEnd(LineEndKind Kind, double Width = 3, double Length = 3);
 
 /// <summary>
 /// One path of a shape drawn as lines through its <paramref name="Points"/>, which are fractions of the shape's frame (curves are already
 /// sampled). Closed paths are filled; <paramref name="Fill"/> and <paramref name="Stroke"/> switch the fill and the outline off.
 /// </summary>
-public sealed record ShapePath(IReadOnlyList<(double X, double Y)> Points, bool Closed, bool Fill = true, bool Stroke = true)
+internal sealed record ShapePath(IReadOnlyList<(double X, double Y)> Points, bool Closed, bool Fill = true, bool Stroke = true)
 {
     /// <summary>
     /// Further closed rings of the same path (its other subpaths), in the same fractions. They are filled together with <see cref="Points"/> by
@@ -96,7 +96,7 @@ public sealed record ShapePath(IReadOnlyList<(double X, double Y)> Points, bool 
     public IReadOnlyList<IReadOnlyList<(double X, double Y)>>? Rings { get; init; }
 }
 
-public enum ShapeTextAnchor { Top, Middle, Bottom }
+internal enum ShapeTextAnchor { Top, Middle, Bottom }
 
 /// <summary>A paragraph of the text inside a shape.</summary>
 /// <param name="Alignment">How the lines are aligned.</param>
@@ -108,41 +108,41 @@ public enum ShapeTextAnchor { Top, Middle, Bottom }
 /// <param name="LinePitch">An exact line pitch in points (<c>lnSpc/spcPts</c>), used instead of <paramref name="LineSpacing"/>.</param>
 /// <param name="SpaceBefore">Space above the paragraph in points (<c>spcBef</c>).</param>
 /// <param name="SpaceAfter">Space below the paragraph in points (<c>spcAft</c>).</param>
-public sealed record ShapeParagraph(HorizontalAlignment Alignment, IReadOnlyList<CellTextRun> Runs, double FontSize, double Indent = 0, double? Margin = null,
+internal sealed record ShapeParagraph(HorizontalAlignment Alignment, IReadOnlyList<CellTextRun> Runs, double FontSize, double Indent = 0, double? Margin = null,
     double LineSpacing = 1, double? LinePitch = null, double SpaceBefore = 0, double SpaceAfter = 0);
 
-public enum HatchKind { Horizontal, Vertical, UpDiagonal, DownDiagonal, Cross, DiagonalCross, Tint }
+internal enum HatchKind { Horizontal, Vertical, UpDiagonal, DownDiagonal, Cross, DiagonalCross, Tint }
 
 /// <summary>
 /// A pattern fill: a <paramref name="Background"/> hatched with lines of the <paramref name="Foreground"/> color every
 /// <paramref name="Spacing"/> points, <paramref name="Weight"/> points thick. <see cref="HatchKind.Tint"/> patterns (dots and the like)
 /// are drawn as the foreground blended into the background by <paramref name="Coverage"/>.
 /// </summary>
-public sealed record ShapePattern(HatchKind Kind, Color Foreground, Color Background, double Spacing = 6, double Weight = 1, double Coverage = 0.5);
+internal sealed record ShapePattern(HatchKind Kind, Color Foreground, Color Background, double Spacing = 6, double Weight = 1, double Coverage = 0.5);
 
 /// <summary>
 /// A shadow drawn as a copy of the shape moved by (<paramref name="Dx"/>, <paramref name="Dy"/>) points, painted with <paramref name="Opacity"/>;
 /// with a <paramref name="Blur"/> radius (points) it is several translucent copies spread around that place.
 /// </summary>
-public sealed record ShapeShadow(Color Color, double Opacity, double Dx, double Dy, double Blur = 0);
+internal sealed record ShapeShadow(Color Color, double Opacity, double Dx, double Dy, double Blur = 0);
 
 /// <summary>
 /// A picture fill repeated over the shape: tiles of <paramref name="Width"/> x <paramref name="Height"/> points, shifted by the offsets, starting
 /// from the corner or edge <paramref name="Alignment"/> names (tl, t, tr, l, ctr, r, bl, b, br).
 /// </summary>
-public sealed record ShapeTile(double Width, double Height, double OffsetX, double OffsetY, string Alignment = "tl", string Flip = "none");
+internal sealed record ShapeTile(double Width, double Height, double OffsetX, double OffsetY, string Alignment = "tl", string Flip = "none");
 
 /// <summary>A glow: the shape's outline spread by <paramref name="Radius"/> points in a translucent color.</summary>
-public sealed record ShapeGlow(Color Color, double Opacity, double Radius);
+internal sealed record ShapeGlow(Color Color, double Opacity, double Radius);
 
 /// <summary>
 /// A reflection: the shape mirrored below its bottom edge (<paramref name="Distance"/> points further down), fading from
 /// <paramref name="StartOpacity"/> at the edge to <paramref name="EndOpacity"/> at <paramref name="EndPosition"/> (a fraction of the shape's height).
 /// </summary>
-public sealed record ShapeReflection(double StartOpacity, double EndOpacity, double EndPosition, double Distance);
+internal sealed record ShapeReflection(double StartOpacity, double EndOpacity, double EndPosition, double Distance);
 
 /// <summary>A shape, text box or line of a drawing.</summary>
-public sealed record SheetShape : SheetObject
+internal sealed record SheetShape : SheetObject
 {
     public ShapeGeometry Geometry { get; init; }
 
@@ -238,4 +238,4 @@ public sealed record SheetShape : SheetObject
 /// (a horizontal border has no rows and sits at the top of <paramref name="First"/>). <paramref name="RowHeights"/> are the heights of all the
 /// table's rows in any one unit, and <paramref name="Table"/> tells the tables of a slide apart.
 /// </summary>
-public sealed record TableRowSpan(int Table, int First, int Count, IReadOnlyList<double> RowHeights);
+internal sealed record TableRowSpan(int Table, int First, int Count, IReadOnlyList<double> RowHeights);

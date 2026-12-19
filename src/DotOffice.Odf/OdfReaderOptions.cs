@@ -2,7 +2,7 @@ using DotOffice.Core;
 
 namespace DotOffice.Odf;
 
-public sealed class OdfReaderOptions
+internal sealed class OdfReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
     public IConversionWarningSink? Warnings { get; init; }

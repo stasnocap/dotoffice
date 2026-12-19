@@ -1,7 +1,7 @@
 namespace DotOffice.Fonts;
 
 /// <summary>A source of fonts looked up by family name and style.</summary>
-public interface IFontProvider
+internal interface IFontProvider
 {
     /// <summary>
     /// Returns the face of <paramref name="family"/> closest to the requested style (it may not match
@@ -40,14 +40,16 @@ internal static class FaceMatcher
 }
 
 /// <summary>Fonts registered explicitly by the application; consulted before system fonts.</summary>
+/// <summary>A set of fonts supplied by the caller, consulted before installed fonts.</summary>
 public sealed class FontCollection : IFontProvider
 {
     private readonly Dictionary<string, List<TrueTypeFont>> _families = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<string> _order = [];
 
+    /// <summary>The number of font faces in the collection.</summary>
     public int Count => _families.Values.Sum(f => f.Count);
 
-    public FontCollection Add(TrueTypeFont font)
+    internal FontCollection Add(TrueTypeFont font)
     {
         lock (_families)
         {
@@ -58,8 +60,10 @@ public sealed class FontCollection : IFontProvider
         return this;
     }
 
+    /// <summary>Adds a TrueType or OpenType font (or every face of a collection) from its bytes.</summary>
     public FontCollection Add(byte[] fontData) => Add(TrueTypeFont.Load(fontData));
 
+    /// <summary>Adds the font file at <paramref name="path"/>.</summary>
     public FontCollection AddFile(string path) => Add(TrueTypeFont.Load(path));
 
     /// <summary>Registers every supported .ttf font in a directory tree, skipping unreadable files.</summary>
@@ -74,7 +78,11 @@ public sealed class FontCollection : IFontProvider
         return this;
     }
 
-    public TrueTypeFont? FindFont(string family, bool bold, bool italic)
+    TrueTypeFont? IFontProvider.FindFont(string family, bool bold, bool italic) => FindFont(family, bold, italic);
+
+    IEnumerable<string> IFontProvider.GetFallbackFamilies() => GetFallbackFamilies();
+
+    internal TrueTypeFont? FindFont(string family, bool bold, bool italic)
     {
         lock (_families)
             return _families.TryGetValue(family, out var faces)
@@ -82,7 +90,7 @@ public sealed class FontCollection : IFontProvider
                 : null;
     }
 
-    public IEnumerable<string> GetFallbackFamilies()
+    internal IEnumerable<string> GetFallbackFamilies()
     {
         lock (_families) return _order.ToArray();
     }
@@ -102,7 +110,7 @@ public sealed class FontCollection : IFontProvider
 /// Fonts installed on the machine, indexed lazily from the platform's standard font directories.
 /// Only headers are read while indexing; a face is fully parsed the first time it is requested.
 /// </summary>
-public sealed class SystemFontProvider : IFontProvider
+internal sealed class SystemFontProvider : IFontProvider
 {
     private static readonly Lazy<SystemFontProvider> SharedInstance = new(() => new SystemFontProvider(FontDirectories.Default()));
 
@@ -162,7 +170,7 @@ public sealed class SystemFontProvider : IFontProvider
     }
 }
 
-public static class FontDirectories
+internal static class FontDirectories
 {
     /// <summary>Standard font directories for the current OS (only existing ones are returned).</summary>
     public static IReadOnlyList<string> Default()

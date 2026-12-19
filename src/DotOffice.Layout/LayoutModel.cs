@@ -8,14 +8,14 @@ namespace DotOffice.Layout;
 /// Result of layout: pages of positioned primitives. Coordinates are points with the origin at the
 /// <b>top-left</b> corner of the page and y growing downwards; renderers convert once.
 /// </summary>
-public sealed class LayoutDocument
+internal sealed class LayoutDocument
 {
     public List<LayoutPage> Pages { get; } = [];
     public string? Title { get; init; }
     public string? Author { get; init; }
 }
 
-public sealed class LayoutPage(double width, double height)
+internal sealed class LayoutPage(double width, double height)
 {
     public double Width { get; } = width;
     public double Height { get; } = height;
@@ -24,14 +24,14 @@ public sealed class LayoutPage(double width, double height)
     public List<LayoutItem> Items { get; } = [];
 }
 
-public abstract record LayoutItem
+internal abstract record LayoutItem
 {
     /// <summary>Returns a copy moved by (dx, dy).</summary>
     public abstract LayoutItem Offset(double dx, double dy);
 }
 
 /// <summary>A run of glyphs from one font on one baseline, starting at <see cref="X"/>.</summary>
-public sealed record TextItem(double X, double Baseline, TrueTypeFont Font, double FontSize, string Text, Color Color,
+internal sealed record TextItem(double X, double Baseline, TrueTypeFont Font, double FontSize, string Text, Color Color,
     bool SyntheticBold = false, bool SyntheticItalic = false, double CharacterSpacing = 0) : LayoutItem
 {
     /// <summary>Set for dynamic fields whose text is substituted after pagination.</summary>
@@ -54,33 +54,33 @@ public sealed record TextItem(double X, double Baseline, TrueTypeFont Font, doub
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Baseline = Baseline + dy };
 }
 
-public enum LineStyle { Solid, Dotted, Dashed }
+internal enum LineStyle { Solid, Dotted, Dashed }
 
-public sealed record LineItem(double X1, double Y1, double X2, double Y2, double Width, Color Color, LineStyle Style = LineStyle.Solid, bool Round = false)
+internal sealed record LineItem(double X1, double Y1, double X2, double Y2, double Width, Color Color, LineStyle Style = LineStyle.Solid, bool Round = false)
     : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X1 = X1 + dx, X2 = X2 + dx, Y1 = Y1 + dy, Y2 = Y2 + dy };
 }
 
-public sealed record RectItem(double X, double Y, double Width, double Height, Color Fill) : LayoutItem
+internal sealed record RectItem(double X, double Y, double Width, double Height, Color Fill) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Y = Y + dy };
 }
 
 /// <summary>A filled closed polygon (used for icons).</summary>
-public sealed record PolygonItem(IReadOnlyList<(double X, double Y)> Points, Color Fill) : LayoutItem
+internal sealed record PolygonItem(IReadOnlyList<(double X, double Y)> Points, Color Fill) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { Points = Points.Select(p => (p.X + dx, p.Y + dy)).ToList() };
 }
 
 /// <summary>A filled ellipse inscribed in the given box.</summary>
-public sealed record EllipseItem(double X, double Y, double Width, double Height, Color Fill) : LayoutItem
+internal sealed record EllipseItem(double X, double Y, double Width, double Height, Color Fill) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Y = Y + dy };
 }
 
 /// <summary>A rectangle filled with a linear gradient; <see cref="Degree"/> runs clockwise from left-to-right (90 = top to bottom).</summary>
-public sealed record GradientItem(double X, double Y, double Width, double Height, double Degree, IReadOnlyList<GradientStop> Stops) : LayoutItem
+internal sealed record GradientItem(double X, double Y, double Width, double Height, double Degree, IReadOnlyList<GradientStop> Stops) : LayoutItem
 {
     /// <summary>When set, the gradient is painted only inside this polygon (which lies within the box) instead of the whole box.</summary>
     public IReadOnlyList<(double X, double Y)>? Clip { get; init; }
@@ -100,30 +100,30 @@ public sealed record GradientItem(double X, double Y, double Width, double Heigh
 }
 
 /// <summary>Triangles whose colors blend smoothly between their corners (Gouraud shading), clipped by the enclosing groups; the corners come in threes, one triangle each.</summary>
-public sealed record ShadedTriangleItem(IReadOnlyList<(double X, double Y, Color Color)> Corners) : LayoutItem
+internal sealed record ShadedTriangleItem(IReadOnlyList<(double X, double Y, Color Color)> Corners) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { Corners = Corners.Select(c => (c.X + dx, c.Y + dy, c.Color)).ToList() };
 }
 
-public enum PathPointKind { Move, Line, Curve, Close }
+internal enum PathPointKind { Move, Line, Curve, Close }
 
 /// <summary>A point of a <see cref="PathItem"/>: three <see cref="PathPointKind.Curve"/> points in a row make a cubic Bézier segment; a close point has no position.</summary>
-public readonly record struct PathPoint(double X, double Y, PathPointKind Kind);
+internal readonly record struct PathPoint(double X, double Y, PathPointKind Kind);
 
 /// <summary>An outline of straight and Bézier segments, filled and/or stroked (used for drawings in metafiles).</summary>
-public sealed record PathItem(IReadOnlyList<PathPoint> Points, Color? Fill, Color? Stroke, double LineWidth = 1, LineStyle Style = LineStyle.Solid,
+internal sealed record PathItem(IReadOnlyList<PathPoint> Points, Color? Fill, Color? Stroke, double LineWidth = 1, LineStyle Style = LineStyle.Solid,
     bool EvenOdd = false) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { Points = Points.Select(p => p with { X = p.X + dx, Y = p.Y + dy }).ToList() };
 }
 
 /// <summary>A chart in a document, drawn into its box when the layout is finished (see <see cref="ChartItems"/>); a null chart draws nothing.</summary>
-public sealed record ChartItem(double X, double Y, double Width, double Height, SheetChart? Chart) : LayoutItem
+internal sealed record ChartItem(double X, double Y, double Width, double Height, SheetChart? Chart) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Y = Y + dy };
 }
 
-public sealed record ImageItem(double X, double Y, double Width, double Height, ImageData Image) : LayoutItem
+internal sealed record ImageItem(double X, double Y, double Width, double Height, ImageData Image) : LayoutItem
 {
     /// <summary>When set, the picture is painted only inside this polygon (a picture fill of a shape).</summary>
     public IReadOnlyList<(double X, double Y)>? Clip { get; init; }
@@ -138,7 +138,7 @@ public sealed record ImageItem(double X, double Y, double Width, double Height, 
 /// <see cref="FlipH"/> / <see cref="FlipV"/> are set (the mirroring is applied first). Everything in the group is painted with <see cref="Opacity"/>
 /// (1 is opaque). Groups nest.
 /// </summary>
-public sealed record PushItem((double X, double Y, double Width, double Height)? Clip, double Rotation = 0, double CenterX = 0, double CenterY = 0, bool FlipH = false, bool FlipV = false, double Opacity = 1)
+internal sealed record PushItem((double X, double Y, double Width, double Height)? Clip, double Rotation = 0, double CenterX = 0, double CenterY = 0, bool FlipH = false, bool FlipV = false, double Opacity = 1)
     : LayoutItem
 {
     /// <summary>
@@ -153,24 +153,24 @@ public sealed record PushItem((double X, double Y, double Width, double Height)?
 }
 
 /// <summary>Ends the innermost <see cref="PushItem"/> group.</summary>
-public sealed record PopItem : LayoutItem
+internal sealed record PopItem : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this;
 }
 
 /// <summary>A clickable area linking to a URI or to a bookmark (<see cref="AnchorItem"/>).</summary>
-public sealed record LinkItem(double X, double Y, double Width, double Height, Hyperlink Link) : LayoutItem
+internal sealed record LinkItem(double X, double Y, double Width, double Height, Hyperlink Link) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Y = Y + dy };
 }
 
 /// <summary>The position of a bookmark (top of its line); paints nothing.</summary>
-public sealed record AnchorItem(string Name, double X, double Y) : LayoutItem
+internal sealed record AnchorItem(string Name, double X, double Y) : LayoutItem
 {
     public override LayoutItem Offset(double dx, double dy) => this with { X = X + dx, Y = Y + dy };
 }
 
-public sealed class LayoutOptions
+internal sealed class LayoutOptions
 {
     public required FontResolver Fonts { get; init; }
     public IConversionWarningSink? Warnings { get; init; }

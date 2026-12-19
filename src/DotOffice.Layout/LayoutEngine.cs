@@ -9,7 +9,7 @@ namespace DotOffice.Layout;
 /// widow/orphan control, row splitting and repeated header rows. Headers and footers are laid out
 /// per page once the total page count is known.
 /// </summary>
-public sealed class LayoutEngine
+internal sealed class LayoutEngine
 {
     private const double Epsilon = 0.01;
 

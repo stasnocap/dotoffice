@@ -8,7 +8,7 @@ using DotOffice.Opc;
 namespace DotOffice.Docx;
 
 /// <summary>Reads WordprocessingML (.docx) packages into the format-neutral <see cref="Document"/> model.</summary>
-public static class DocxReader
+internal static class DocxReader
 {
     /// <summary>Reads a DOCX package. Malformed or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Document Read(Stream stream, DocxReaderOptions? options = null)

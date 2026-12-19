@@ -3,7 +3,7 @@ using System.Globalization;
 namespace DotOffice.Core;
 
 /// <summary>An opaque sRGB color.</summary>
-public readonly record struct Color(byte R, byte G, byte B)
+internal readonly record struct Color(byte R, byte G, byte B)
 {
     public static Color Black { get; } = new(0, 0, 0);
     public static Color White { get; } = new(255, 255, 255);

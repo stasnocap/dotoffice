@@ -5,7 +5,7 @@ namespace DotOffice.Core;
 /// own model. All cell text is already formatted (number and date formats are applied by the reader). Rows and columns are
 /// zero-based throughout.
 /// </summary>
-public sealed class Workbook
+internal sealed class Workbook
 {
     public List<Worksheet> Sheets { get; } = [];
 
@@ -14,10 +14,10 @@ public sealed class Workbook
     public string? Author { get; set; }
 }
 
-public enum SheetVisibility { Visible, Hidden, VeryHidden }
+internal enum SheetVisibility { Visible, Hidden, VeryHidden }
 
 /// <summary>A rectangular cell range, inclusive on both ends, zero-based.</summary>
-public readonly record struct CellRange(int FirstRow, int FirstColumn, int LastRow, int LastColumn)
+internal readonly record struct CellRange(int FirstRow, int FirstColumn, int LastRow, int LastColumn)
 {
     public int RowCount => LastRow - FirstRow + 1;
 
@@ -28,9 +28,9 @@ public readonly record struct CellRange(int FirstRow, int FirstColumn, int LastR
 }
 
 /// <summary>A position inside a cell: the cell (zero-based) and the offset from its top-left corner in points.</summary>
-public readonly record struct AnchorPoint(int Column, int Row, double ColumnOffset, double RowOffset);
+internal readonly record struct AnchorPoint(int Column, int Row, double ColumnOffset, double RowOffset);
 
-public enum ImageAnchorKind
+internal enum ImageAnchorKind
 {
     /// <summary>Corners at <see cref="SheetObject.From"/> and <see cref="SheetObject.To"/>; the size follows the cells.</summary>
     TwoCell,
@@ -41,12 +41,12 @@ public enum ImageAnchorKind
 }
 
 /// <summary>A comment attached to a cell: <paramref name="Reference"/> is its A1 address, <paramref name="Text"/> the plain text.</summary>
-public sealed record SheetComment(int Row, int Column, string Reference, string? Author, string Text);
+internal sealed record SheetComment(int Row, int Column, string Reference, string? Author, string Text);
 
 /// <summary>Where cell comments are printed (the "Comments" option of the page setup).</summary>
-public enum CommentPrinting { None, AtEnd, AsDisplayed }
+internal enum CommentPrinting { None, AtEnd, AsDisplayed }
 
-public sealed class Worksheet(string name)
+internal sealed class Worksheet(string name)
 {
     public string Name { get; } = name;
 
@@ -95,10 +95,10 @@ public sealed class Worksheet(string name)
         HiddenRows.Contains(row) ? 0 : RowHeights.GetValueOrDefault(row, DefaultRowHeight);
 }
 
-public enum CellValueKind { Text, Number, Bool, Error }
+internal enum CellValueKind { Text, Number, Bool, Error }
 
 /// <summary>One formatted run of a rich-text cell; its <see cref="Font"/> is fully resolved (cell font plus the run's overrides).</summary>
-public sealed record CellTextRun(string Text, RunProperties Font, Hyperlink? Link = null);
+internal sealed record CellTextRun(string Text, RunProperties Font, Hyperlink? Link = null);
 
 /// <summary>
 /// A conditional-format data bar: the bar spans <see cref="Start"/> to <see cref="End"/> (fractions of the cell width, left to right).
@@ -106,10 +106,10 @@ public sealed record CellTextRun(string Text, RunProperties Font, Hyperlink? Lin
 /// <see cref="Axis"/> is where the axis lies (a fraction of the cell width) when the bar grows from one, and is drawn in <see cref="AxisColor"/>;
 /// <see cref="Mirrored"/> bars grow from right to left (their <see cref="Start"/> and <see cref="End"/> are already mirrored).
 /// </summary>
-public sealed record CellDataBar(double Start, double End, Color Color, bool Gradient, bool Negative = false, Color? BorderColor = null,
+internal sealed record CellDataBar(double Start, double End, Color Color, bool Gradient, bool Negative = false, Color? BorderColor = null,
     double? Axis = null, Color? AxisColor = null, bool Mirrored = false);
 
-public enum IconShape
+internal enum IconShape
 {
     ArrowUp, ArrowSideways, ArrowDown, ArrowUpRight, ArrowDownRight,
     Circle, RimmedCircle, Check, Exclamation, Cross,
@@ -126,9 +126,9 @@ public enum IconShape
 }
 
 /// <summary>A conditional-format icon drawn at the left of the cell.</summary>
-public sealed record CellIcon(IconShape Shape, Color Color, int Level = 0);
+internal sealed record CellIcon(IconShape Shape, Color Color, int Level = 0);
 
-public sealed record Cell
+internal sealed record Cell
 {
     /// <summary>The display text, with number/date formatting already applied.</summary>
     public string Text { get; init; } = "";
@@ -159,12 +159,12 @@ public sealed record Cell
 }
 
 /// <summary>A color stop of a gradient: <see cref="Position"/> runs from 0 to 1.</summary>
-public readonly record struct GradientStop(double Position, Color Color);
+internal readonly record struct GradientStop(double Position, Color Color);
 
-public enum GradientKind { Linear, Path }
+internal enum GradientKind { Linear, Path }
 
 /// <summary>A cell background that blends between colors.</summary>
-public sealed record GradientFill
+internal sealed record GradientFill
 {
     public GradientKind Kind { get; init; }
 
@@ -199,10 +199,10 @@ public sealed record GradientFill
     }
 }
 
-public enum HorizontalAlignment { General, Left, Center, Right, Fill, Justify }
+internal enum HorizontalAlignment { General, Left, Center, Right, Fill, Justify }
 
 /// <summary>Fully resolved cell formatting.</summary>
-public sealed record CellStyle
+internal sealed record CellStyle
 {
     public static CellStyle Default { get; } = new();
 
@@ -234,16 +234,16 @@ public sealed record CellStyle
 }
 
 /// <summary>Left, center and right strings of one header or footer, still containing Excel's <c>&amp;</c> codes.</summary>
-public readonly record struct HeaderFooterParts(string Left, string Center, string Right)
+internal readonly record struct HeaderFooterParts(string Left, string Center, string Right)
 {
     public bool IsEmpty => string.IsNullOrEmpty(Left) && string.IsNullOrEmpty(Center) && string.IsNullOrEmpty(Right);
 }
 
 /// <summary>A picture placed in a header or footer section with <c>&amp;G</c>; the size is in points.</summary>
-public sealed record HeaderFooterPicture(ImageData Image, double Width, double Height);
+internal sealed record HeaderFooterPicture(ImageData Image, double Width, double Height);
 
 /// <summary>A header or footer with its optional first-page and even-page variants.</summary>
-public sealed record HeaderFooterText
+internal sealed record HeaderFooterText
 {
     public static HeaderFooterText Empty { get; } = new();
 
@@ -257,7 +257,7 @@ public sealed record HeaderFooterText
 }
 
 /// <summary>Print settings of a worksheet. Lengths in points; rows and columns zero-based.</summary>
-public sealed class SheetPageSetup
+internal sealed class SheetPageSetup
 {
     public Orientation Orientation { get; set; }
 

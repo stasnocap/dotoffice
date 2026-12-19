@@ -1,9 +1,9 @@
 namespace DotOffice.Fonts;
 
 /// <summary>A font chosen for a request, with flags telling the renderer to fake missing styles.</summary>
-public sealed record ResolvedFont(TrueTypeFont Font, bool SyntheticBold, bool SyntheticItalic, bool IsSubstitute);
+internal sealed record ResolvedFont(TrueTypeFont Font, bool SyntheticBold, bool SyntheticItalic, bool IsSubstitute);
 
-public sealed class FontNotFoundException(string message) : Exception(message);
+internal sealed class FontNotFoundException(string message) : Exception(message);
 
 /// <summary>
 /// Resolves family + style requests to concrete fonts. Lookup order: every provider (user fonts first,
@@ -11,7 +11,7 @@ public sealed class FontNotFoundException(string message) : Exception(message);
 /// Arial → Liberation Sans…), then a generic serif/sans/mono family. Missing bold/italic faces are
 /// synthesized. <see cref="ResolveFallback"/> provides per-character fallback.
 /// </summary>
-public sealed class FontResolver
+internal sealed class FontResolver
 {
     private static readonly Dictionary<string, string[]> Substitutes = new(StringComparer.OrdinalIgnoreCase)
     {

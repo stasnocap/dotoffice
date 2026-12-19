@@ -5,7 +5,7 @@ namespace DotOffice.Layout;
 // Word 2016's chart layout (SheetChart.WordLayout). The numbers were measured on charts with Arial 10 pt text in Word 2016's PDF output; where a
 // rule is stretched to other text sizes or to a case that was not measured, the comment says INFERRED. Everything else about a chart (title
 // position, series, axis lines) is drawn by the shared code.
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     /// <summary>The plot rectangle of a Word chart being drawn (absolute), which the axis and scatter layouts use instead of their own estimate; null for every other chart.</summary>
     private (double X, double Y, double Width, double Height)? _wordPlot;

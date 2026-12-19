@@ -3,7 +3,7 @@ using DotOffice.Core;
 namespace DotOffice.Docx;
 
 /// <summary>Reader options. Defaults are safe for untrusted input.</summary>
-public sealed class DocxReaderOptions
+internal sealed class DocxReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
     public IConversionWarningSink? Warnings { get; init; }

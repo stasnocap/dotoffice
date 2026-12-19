@@ -2,7 +2,7 @@ using DotOffice.Core;
 
 namespace DotOffice.Layout;
 
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     private static readonly Color ChartText = new(0, 0, 0);
     private static readonly Color ChartRadarSpoke = new(0xD9, 0xD9, 0xD9);

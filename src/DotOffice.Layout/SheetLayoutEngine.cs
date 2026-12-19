@@ -6,7 +6,7 @@ namespace DotOffice.Layout;
 /// Lays out the worksheets of a <see cref="Workbook"/> into pages: each sheet's print range is split into bands of
 /// columns and rows that fit a page, and every cell is drawn into its band with its fill, borders and text.
 /// </summary>
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     private const double Epsilon = 0.01;
 

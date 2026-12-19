@@ -2,7 +2,7 @@ using DotOffice.Core;
 
 namespace DotOffice.Layout;
 
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     // ------------------------------------------------------------------ scatter and bubble
 

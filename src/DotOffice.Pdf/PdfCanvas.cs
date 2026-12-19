@@ -6,22 +6,22 @@ namespace DotOffice.Pdf;
 /// Text rendering tweaks: synthetic bold (fill + stroke), synthetic italic (skew) and Tc spacing. With <c>AsPaths</c> the glyphs are filled as outlines rather than written as text, so that they cannot be selected or
 /// found (a shadow of text that is written once already); a font without TrueType outlines then draws nothing.
 /// </summary>
-public readonly record struct TextStyle(bool FakeBold = false, bool FakeItalic = false, double CharacterSpacing = 0, bool AsPaths = false);
+internal readonly record struct TextStyle(bool FakeBold = false, bool FakeItalic = false, double CharacterSpacing = 0, bool AsPaths = false);
 
 /// <summary>A piece of text whose first glyph starts at the absolute x position <see cref="X"/>.</summary>
-public readonly record struct TextSegment(double X, string Text);
+internal readonly record struct TextSegment(double X, string Text);
 
 /// <summary>
 /// A glyph drawn at absolute position (<see cref="X"/>, baseline + <see cref="Rise"/>); <see cref="Text"/> is
 /// what it stands for in the extracted text (may be empty).
 /// </summary>
-public readonly record struct PositionedGlyph(ushort GlyphId, string Text, double X, double Rise);
+internal readonly record struct PositionedGlyph(ushort GlyphId, string Text, double X, double Rise);
 
 /// <summary>
 /// Builds a page content stream. Coordinates are in points with the origin at the
 /// bottom-left corner of the page (native PDF space).
 /// </summary>
-public sealed class PdfCanvas
+internal sealed class PdfCanvas
 {
     private readonly StringBuilder _content = new();
     private readonly Stack<double> _savedCharSpacing = new();

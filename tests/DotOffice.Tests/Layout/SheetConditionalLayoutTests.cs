@@ -71,8 +71,9 @@ public class SheetConditionalLayoutTests
     [InlineData(IconShape.ArrowUp, 7)]
     [InlineData(IconShape.ArrowDown, 7)]
     [InlineData(IconShape.ArrowSideways, 7)]
-    public void Arrow_icons_are_polygons_in_the_icon_color(IconShape shape, int points)
+    public void Arrow_icons_are_polygons_in_the_icon_color(object shapeArg, int points)
     {
+        var shape = (IconShape)shapeArg;
         var color = new Color(0, 0xB0, 0x50);
         var polygon = Page(Numbered("5", icon: new CellIcon(shape, color))).Items.OfType<PolygonItem>().Single();
         Assert.Equal(color, polygon.Fill);

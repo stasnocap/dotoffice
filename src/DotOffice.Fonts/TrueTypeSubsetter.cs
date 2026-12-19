@@ -8,7 +8,7 @@ namespace DotOffice.Fonts;
 /// identity CID-to-GID map) but drops outlines of unused glyphs. No cmap is emitted, which is
 /// valid for fonts embedded as CIDFontType2.
 /// </summary>
-public static class TrueTypeSubsetter
+internal static class TrueTypeSubsetter
 {
     private static readonly string[] CopiedTables = ["cvt ", "fpgm", "hhea", "hmtx", "maxp", "prep"];
 

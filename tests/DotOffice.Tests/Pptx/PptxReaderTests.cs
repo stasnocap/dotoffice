@@ -576,8 +576,9 @@ public class PptxReaderTests
     [InlineData("picture", ChartMarkerSymbol.Auto)]
     [InlineData("hexagon", ChartMarkerSymbol.Auto)]
     [InlineData("", ChartMarkerSymbol.Auto)]
-    public void A_marker_symbol_is_read_and_an_unknown_one_is_automatic(string symbol, ChartMarkerSymbol expected)
+    public void A_marker_symbol_is_read_and_an_unknown_one_is_automatic(string symbol, object expectedArg)
     {
+        var expected = (ChartMarkerSymbol)expectedArg;
         var series = LineSeries($"<c:marker><c:symbol val=\"{symbol}\"/></c:marker>");
         Assert.Equal(expected, series.MarkerSymbol);
         Assert.True(series.Marker);

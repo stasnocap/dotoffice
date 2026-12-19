@@ -13,8 +13,8 @@ public enum DocumentFormat { Docx, Xlsx, Pptx, Pdf, Ods, Odt, Odp, Xls, Doc }
 
 public sealed class ConvertOptions
 {
-    /// <summary>Fonts consulted before system fonts (e.g. a <see cref="FontCollection"/> of bundled fonts).</summary>
-    public IFontProvider? Fonts { get; init; }
+    /// <summary>Fonts consulted before system fonts (for example bundled fonts).</summary>
+    public FontCollection? Fonts { get; init; }
 
     /// <summary>Also look up fonts installed on the machine. Disable for fully reproducible output.</summary>
     public bool UseSystemFonts { get; init; } = true;

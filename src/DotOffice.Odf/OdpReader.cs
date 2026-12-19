@@ -8,7 +8,7 @@ using DotOffice.Opc;
 namespace DotOffice.Odf;
 
 /// <summary>Reads OpenDocument presentations (.odp, .otp) into the <see cref="Presentation"/> model.</summary>
-public static class OdpReader
+internal static class OdpReader
 {
     /// <summary>Reads an ODP package. Malformed, encrypted or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Presentation Read(Stream stream, OdfReaderOptions? options = null)

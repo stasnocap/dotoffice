@@ -7,7 +7,7 @@ using DotOffice.Opc;
 namespace DotOffice.Xlsx;
 
 /// <summary>Reads SpreadsheetML (.xlsx) packages into the <see cref="Workbook"/> model.</summary>
-public static class XlsxReader
+internal static class XlsxReader
 {
     /// <summary>Reads an XLSX package. Malformed or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Workbook Read(Stream stream, XlsxReaderOptions? options = null)

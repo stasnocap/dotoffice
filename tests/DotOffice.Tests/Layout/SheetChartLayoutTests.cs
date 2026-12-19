@@ -857,8 +857,9 @@ public class SheetChartLayoutTests
     [InlineData(TrendlineKind.Power, 1, 4, 9, 16)]
     [InlineData(TrendlineKind.Logarithmic, 1, 2, 2.585, 3)]
     [InlineData(TrendlineKind.Polynomial, 1, 4, 9, 16)]
-    public void Fits_reproduce_data_that_follows_their_form(TrendlineKind kind, double y1, double y2, double y3, double y4)
+    public void Fits_reproduce_data_that_follows_their_form(object kindArg, double y1, double y2, double y3, double y4)
     {
+        var kind = (TrendlineKind)kindArg;
         var data = new List<(double X, double Y)> { (1, y1), (2, y2), (3, y3), (4, y4) };
         var curve = ChartTrendlines.Fit(new ChartTrendline(kind, Red, Order: 2), data, 1, 4);
         Assert.NotEmpty(curve);
@@ -977,8 +978,9 @@ public class SheetChartLayoutTests
     [InlineData(TrendlineKind.Exponential, "y = 2e^0.69315x")]
     [InlineData(TrendlineKind.Power, "y = 3x^2")]
     [InlineData(TrendlineKind.Logarithmic, "y = 2ln(x) + 1")]
-    public void Equations_are_fitted_and_written_like_excel(TrendlineKind kind, string expected)
+    public void Equations_are_fitted_and_written_like_excel(object kindArg, string expected)
     {
+        var kind = (TrendlineKind)kindArg;
         Func<double, double> f = kind switch
         {
             TrendlineKind.Linear => x => 2 * x + 1,
@@ -1302,8 +1304,9 @@ public class SheetChartLayoutTests
 
     [Theory]
     [InlineData(ChartKind.Column)] [InlineData(ChartKind.Bar)]
-    public void Data_labels_on_column_and_bar_fills_are_black_inside_or_out_unless_the_chart_states_a_color(ChartKind kind)
+    public void Data_labels_on_column_and_bar_fills_are_black_inside_or_out_unless_the_chart_states_a_color(object kindArg)
     {
+        var kind = (ChartKind)kindArg;
         var series = Series(Red, 5, 10, 20) with { Labels = ["L5", "L10", "L20"] };
         var stacked = Series(Blue, 5, 10, 20) with { Labels = ["M5", "M10", "M20"] };
         var page = Page(Chart(kind, series, stacked) with { Grouping = ChartGrouping.Stacked });

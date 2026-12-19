@@ -2,7 +2,7 @@ using DotOffice.Core;
 
 namespace DotOffice.Layout;
 
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     /// <summary>Lays out each slide of the presentation as one page of its size; an empty presentation yields one blank page.</summary>
     public LayoutDocument Layout(Presentation presentation, CancellationToken cancellationToken = default)

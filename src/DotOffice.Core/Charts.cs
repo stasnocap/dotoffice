@@ -1,6 +1,6 @@
 namespace DotOffice.Core;
 
-public enum ChartKind
+internal enum ChartKind
 {
     /// <summary>Vertical bars.</summary>
     Column,
@@ -18,12 +18,12 @@ public enum ChartKind
     Radar,
 }
 
-public enum ChartGrouping { Clustered, Stacked, PercentStacked }
+internal enum ChartGrouping { Clustered, Stacked, PercentStacked }
 
-public enum LegendPosition { None, Right, Left, Top, Bottom }
+internal enum LegendPosition { None, Right, Left, Top, Bottom }
 
 /// <summary>The shape of a series' markers (<c>c:marker/c:symbol</c>, ISO 29500 ST_MarkerStyle). <c>none</c> is <see cref="ChartSeries.Marker"/> = false; <c>picture</c> and unknown values read as <see cref="Auto"/>.</summary>
-public enum ChartMarkerSymbol { Auto, Circle, Dash, Diamond, Dot, Plus, Square, Star, Triangle, X }
+internal enum ChartMarkerSymbol { Auto, Circle, Dash, Diamond, Dot, Plus, Square, Star, Triangle, X }
 
 /// <summary>
 /// One data series with everything needed to draw it. <paramref name="Labels"/> are the data-label texts per point (null when the
@@ -34,7 +34,7 @@ public enum ChartMarkerSymbol { Auto, Circle, Dash, Diamond, Dot, Plus, Square, 
 /// sizes, and <paramref name="Line"/> whether the points of a line, scatter or radar series are joined. <paramref name="LineColor"/> is the
 /// color of a line-like series' line when it states none (the automatic marker outline), <paramref name="LineWidth"/> the stated or default width of a line-like series' line (null: 2.25). <paramref name="MarkerNone"/> is true when the series states <c>symbol none</c>.
 /// </remarks>
-public sealed record ChartSeries(string Name, IReadOnlyList<double?> Values, Color Color, bool Marker = false,
+internal sealed record ChartSeries(string Name, IReadOnlyList<double?> Values, Color Color, bool Marker = false,
     IReadOnlyList<Color>? PointColors = null, IReadOnlyList<string>? Labels = null,
     IReadOnlyList<double?>? XValues = null, IReadOnlyList<double?>? Sizes = null, bool Line = true, bool Smooth = false,
     double Alpha = 1, ChartTrendline? Trendline = null, IReadOnlyList<ChartErrorBars>? ErrorBars = null,
@@ -69,14 +69,14 @@ public sealed record ChartSeries(string Name, IReadOnlyList<double?> Values, Col
 /// the automatic fill; <paramref name="Outline"/> and <paramref name="OutlineWidth"/> the automatic outline (and the strokes of plus, x and
 /// star); <paramref name="Size"/> the automatic size in points, inferred from the series line's width.
 /// </summary>
-public sealed record ChartAutoMarker(int Index, Color Color, Color Outline, double OutlineWidth, double Size);
+internal sealed record ChartAutoMarker(int Index, Color Color, Color Outline, double OutlineWidth, double Size);
 
 /// <summary>
 /// What <c>c:marker/c:spPr</c> says about a marker. <paramref name="Fill"/> null with <paramref name="NoFill"/> false means the fill is not
 /// stated (the series color); likewise for the outline, whose absence draws none. <paramref name="FillAlpha"/> and <paramref name="LineAlpha"/>
 /// are the opacities (0-1) of the colors' <c>alpha</c> modifiers.
 /// </summary>
-public sealed record ChartMarkerStyle(Color? Fill = null, bool NoFill = false, double FillAlpha = 1,
+internal sealed record ChartMarkerStyle(Color? Fill = null, bool NoFill = false, double FillAlpha = 1,
     Color? Line = null, bool NoLine = false, double? LineWidth = null, double LineAlpha = 1);
 
 /// <summary>
@@ -84,7 +84,7 @@ public sealed record ChartMarkerStyle(Color? Fill = null, bool NoFill = false, d
 /// null when the point does not state it and then comes from the series: <paramref name="Visible"/> is false for <c>symbol="none"</c>
 /// and true for any other symbol; <paramref name="Style"/> replaces the series' as a whole (a fill-only point has an automatic outline).
 /// </summary>
-public sealed record ChartPointMarker(bool? Visible = null, ChartMarkerSymbol? Symbol = null, double? Size = null, ChartMarkerStyle? Style = null);
+internal sealed record ChartPointMarker(bool? Visible = null, ChartMarkerSymbol? Symbol = null, double? Size = null, ChartMarkerStyle? Style = null);
 
 /// <summary>
 /// Where a data label sits relative to its point or bar (<c>dLblPos</c>). <see cref="InsideEnd"/>, <see cref="InsideBase"/> and
@@ -92,16 +92,16 @@ public sealed record ChartPointMarker(bool? Visible = null, ChartMarkerSymbol? S
 /// <see cref="Right"/> to points of lines and scatter charts; <see cref="Center"/> to both. Pie slices take <see cref="Center"/>, <see cref="InsideEnd"/>,
 /// <see cref="OutsideEnd"/> and <see cref="BestFit"/> (inside when the text fits the slice, else outside).
 /// </summary>
-public enum ChartLabelPlacement { Center, InsideEnd, InsideBase, OutsideEnd, Above, Below, Left, Right, BestFit }
+internal enum ChartLabelPlacement { Center, InsideEnd, InsideBase, OutsideEnd, Above, Below, Left, Right, BestFit }
 
-public enum TrendlineKind { Linear, Exponential, Logarithmic, Power, Polynomial, MovingAverage }
+internal enum TrendlineKind { Linear, Exponential, Logarithmic, Power, Polynomial, MovingAverage }
 
 /// <summary>
 /// A trendline fitted to a series (over its x values, or 1, 2, 3… for category charts) and drawn <paramref name="Forward"/> units beyond
 /// its last x and <paramref name="Backward"/> before its first. <paramref name="Order"/> is the degree of a polynomial and
 /// <paramref name="Period"/> the window of a moving average.
 /// </summary>
-public sealed record ChartTrendline(TrendlineKind Kind, Color Color, double Width = 2.25, bool Dashed = true, int Order = 2, int Period = 2,
+internal sealed record ChartTrendline(TrendlineKind Kind, Color Color, double Width = 2.25, bool Dashed = true, int Order = 2, int Period = 2,
     double Forward = 0, double Backward = 0, bool ShowEquation = false, bool ShowRSquared = false, ChartTextStyle? LabelStyle = null,
     Func<double, string>? NumberFormatter = null, ChartLabelOffset? LabelPosition = null);
 
@@ -109,14 +109,14 @@ public sealed record ChartTrendline(TrendlineKind Kind, Color Color, double Widt
 /// Where a trendline's label sits when the chart places it by hand: either at a position measured from the chart's top-left corner
 /// (<paramref name="FromEdge"/>) or moved by that fraction of the chart's size from where it would be.
 /// </summary>
-public readonly record struct ChartLabelOffset(double X, double Y, bool FromEdge);
+internal readonly record struct ChartLabelOffset(double X, double Y, bool FromEdge);
 
 /// <summary>Text formatting that differs from the chart's base: any part that is null keeps the default.</summary>
-public sealed record ChartTextStyle(double? Size = null, Color? Color = null, bool? Bold = null, bool? Italic = null, string? Family = null,
+internal sealed record ChartTextStyle(double? Size = null, Color? Color = null, bool? Bold = null, bool? Italic = null, string? Family = null,
     double? Rotation = null);
 
 /// <summary>The text styles of the parts of a chart (title, axis labels, axis titles, legend, data labels); null parts use the defaults.</summary>
-public sealed record ChartTextStyles
+internal sealed record ChartTextStyles
 {
     public ChartTextStyle? Title { get; init; }
     public ChartTextStyle? ValueAxis { get; init; }
@@ -134,18 +134,18 @@ public sealed record ChartTextStyles
 /// Error bars of a series: per point the distance drawn above (<paramref name="Plus"/>) and below (<paramref name="Minus"/>) the value,
 /// or to the right and left of an x value when <paramref name="Horizontal"/>.
 /// </summary>
-public sealed record ChartErrorBars(bool Horizontal, IReadOnlyList<double> Plus, IReadOnlyList<double> Minus, bool EndCap = true, Color? Color = null, double Width = 1);
+internal sealed record ChartErrorBars(bool Horizontal, IReadOnlyList<double> Plus, IReadOnlyList<double> Minus, bool EndCap = true, Color? Color = null, double Width = 1);
 
 /// <summary>A manually placed box in fractions of the chart's width and height; <paramref name="Inner"/> excludes the axis labels.</summary>
-public readonly record struct ChartBox(double X, double Y, double Width, double Height, bool Inner);
+internal readonly record struct ChartBox(double X, double Y, double Width, double Height, bool Inner);
 
 /// <summary>
 /// A further chart type drawn on the same category axis as the first (a combination chart), on the primary or the secondary value axis.
 /// </summary>
-public sealed record ChartGroup(ChartKind Kind, ChartGrouping Grouping, IReadOnlyList<ChartSeries> Series, bool Secondary, double GapWidth = 150, double Overlap = 0);
+internal sealed record ChartGroup(ChartKind Kind, ChartGrouping Grouping, IReadOnlyList<ChartSeries> Series, bool Secondary, double GapWidth = 150, double Overlap = 0);
 
 /// <summary>Where the values of an axis fall: linear or logarithmic, and from the start or (reversed) from the end.</summary>
-public readonly record struct AxisScale(double Min, double Max, double LogBase = 0, bool Reversed = false)
+internal readonly record struct AxisScale(double Min, double Max, double LogBase = 0, bool Reversed = false)
 {
     /// <summary>How far along the axis (0 at its start, 1 at its end) a value lies; values outside the scale are clamped.</summary>
     public double Fraction(double value)
@@ -161,13 +161,13 @@ public readonly record struct AxisScale(double Min, double Max, double LogBase =
 }
 
 /// <summary>A tick of the value axis with its formatted label.</summary>
-public readonly record struct ChartTick(double Value, string Label);
+internal readonly record struct ChartTick(double Value, string Label);
 
 /// <summary>
 /// A chart with its data already resolved: categories, series, and the value-axis scale with formatted tick labels. The layout only
 /// has to place and draw it. Lengths in points.
 /// </summary>
-public sealed record SheetChart : SheetObject
+internal sealed record SheetChart : SheetObject
 {
     public ChartKind Kind { get; init; }
 
@@ -392,4 +392,4 @@ public sealed record SheetChart : SheetObject
 }
 
 /// <summary>Where an axis' tick marks are drawn relative to the axis line (<c>majorTickMark</c> / <c>minorTickMark</c>).</summary>
-public enum ChartTickMark { None, Out, In, Cross }
+internal enum ChartTickMark { None, Out, In, Cross }

@@ -7,7 +7,7 @@ internal enum LineBreakClass : byte
     AI, AL, CJ, EB, EM, H2, H3, HL, ID, JL, JV, JT, RI, SA, AK, AP, AS, VF, VI,
 }
 
-public enum LineBreakOpportunity : byte { None, Allowed, Mandatory }
+internal enum LineBreakOpportunity : byte { None, Allowed, Mandatory }
 
 /// <summary>
 /// Line break opportunities per UAX #14 (Unicode Line Breaking Algorithm), implementing rules
@@ -15,7 +15,7 @@ public enum LineBreakOpportunity : byte { None, Allowed, Mandatory }
 /// LB15a–d, LB21a, LB25 (full regex form) and LB28a (Brahmic aksara) use their simple pair forms;
 /// LB30 ignores East Asian Width. Line_Break data is generated from the Unicode Character Database.
 /// </summary>
-public static class LineBreaker
+internal static class LineBreaker
 {
     /// <summary>
     /// Fills <paramref name="breaks"/> (same length as <paramref name="text"/>): entry i describes the

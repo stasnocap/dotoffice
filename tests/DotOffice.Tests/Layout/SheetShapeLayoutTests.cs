@@ -73,8 +73,9 @@ public class SheetShapeLayoutTests
     [InlineData(ShapeGeometry.Diamond, 4)]
     [InlineData(ShapeGeometry.RightArrow, 7)]
     [InlineData(ShapeGeometry.Hexagon, 6)]
-    public void Polygon_geometries_have_their_corners(ShapeGeometry geometry, int corners)
+    public void Polygon_geometries_have_their_corners(object geometryArg, int corners)
     {
+        var geometry = (ShapeGeometry)geometryArg;
         Assert.Equal(corners, Page(Shape(geometry, Red)).Items.OfType<PolygonItem>().Single().Points.Count);
     }
 

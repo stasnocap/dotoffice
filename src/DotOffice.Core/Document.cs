@@ -1,7 +1,7 @@
 namespace DotOffice.Core;
 
 /// <summary>A format-neutral flow document: a sequence of sections holding blocks.</summary>
-public sealed class Document
+internal sealed class Document
 {
     public List<Section> Sections { get; } = [];
 
@@ -27,9 +27,9 @@ public sealed class Document
 }
 
 /// <summary>A font table entry: the alternative name to use when the font is missing, and whether it is of the roman (serif) family.</summary>
-public sealed record FontDeclaration(string? AltName, bool Roman);
+internal sealed record FontDeclaration(string? AltName, bool Roman);
 
-public sealed class DocumentSettings
+internal sealed class DocumentSettings
 {
     /// <summary>Distance between implicit tab stops.</summary>
     public double DefaultTabStop { get; init; } = 36;
@@ -75,13 +75,13 @@ public sealed class DocumentSettings
     public bool JustifyLinesEndingWithBreak { get; init; } = true;
 }
 
-public enum Orientation { Portrait, Landscape }
+internal enum Orientation { Portrait, Landscape }
 
-public enum SectionStart { NextPage, Continuous, EvenPage, OddPage }
+internal enum SectionStart { NextPage, Continuous, EvenPage, OddPage }
 
-public enum PageNumberFormat { Decimal, UpperRoman, LowerRoman, UpperLetter, LowerLetter }
+internal enum PageNumberFormat { Decimal, UpperRoman, LowerRoman, UpperLetter, LowerLetter }
 
-public sealed class Section
+internal sealed class Section
 {
     public double PageWidth { get; init; } = 612;
     public double PageHeight { get; init; } = 792;
@@ -122,10 +122,10 @@ public sealed class Section
     public double ContentWidth => PageWidth - Margins.Left - Margins.Right;
 }
 
-public enum LineNumberRestart { NewPage, NewSection, Continuous }
+internal enum LineNumberRestart { NewPage, NewSection, Continuous }
 
 /// <summary>Line numbering of a section (w:lnNumType): every <see cref="CountBy"/>th line gets its number, <see cref="Distance"/> points left of the text.</summary>
-public sealed record LineNumbering
+internal sealed record LineNumbering
 {
     public int CountBy { get; init; } = 1;
     public int Start { get; init; } = 1;
@@ -135,11 +135,11 @@ public sealed record LineNumbering
     public LineNumberRestart Restart { get; init; } = LineNumberRestart.Continuous;
 }
 
-public enum PageBorderDisplay { AllPages, FirstPage, NotFirstPage }
+internal enum PageBorderDisplay { AllPages, FirstPage, NotFirstPage }
 
 /// <summary>Borders around the page (w:pgBorders). <see cref="Border.Space"/> is the distance from the page edge
 /// or, when <see cref="OffsetFromText"/>, from the text area to the line.</summary>
-public sealed record PageBorders
+internal sealed record PageBorders
 {
     public Border Top { get; init; } = Border.None;
     public Border Bottom { get; init; } = Border.None;
@@ -153,10 +153,10 @@ public sealed record PageBorders
 }
 
 /// <summary>One text column of explicit width, followed by <see cref="SpaceAfter"/> before the next column.</summary>
-public readonly record struct ColumnDefinition(double Width, double SpaceAfter);
+internal readonly record struct ColumnDefinition(double Width, double SpaceAfter);
 
 /// <summary>Text columns of a section.</summary>
-public sealed record SectionColumns
+internal sealed record SectionColumns
 {
     public static SectionColumns Single { get; } = new();
 
@@ -196,7 +196,7 @@ public sealed record SectionColumns
 }
 
 /// <summary>Header or footer content (a small block story).</summary>
-public sealed class HeaderFooter
+internal sealed class HeaderFooter
 {
     public List<Block> Blocks { get; } = [];
 }

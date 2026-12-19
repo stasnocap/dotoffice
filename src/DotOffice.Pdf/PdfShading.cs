@@ -1,13 +1,13 @@
 namespace DotOffice.Pdf;
 
 /// <summary>A color stop of a <see cref="PdfShading"/>: <see cref="Position"/> runs from 0 to 1.</summary>
-public readonly record struct ShadingStop(double Position, double R, double G, double B);
+internal readonly record struct ShadingStop(double Position, double R, double G, double B);
 
 /// <summary>
 /// A smooth color transition painted with <see cref="PdfCanvas.PaintShading"/> over the current clip: an axial (linear) shading
 /// between two points or a radial one between two circles. Coordinates are in the user space in effect when it is painted.
 /// </summary>
-public sealed class PdfShading
+internal sealed class PdfShading
 {
     private readonly double[] _coords;
     private readonly IReadOnlyList<ShadingStop> _stops;

@@ -15,10 +15,26 @@
   <PropertyGroup Condition="$(MSBuildProjectDirectory.Contains('/src/')) Or $(MSBuildProjectDirectory.Contains('\src\'))">
     <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- RS0026: the ConvertAsync overloads differ in required parameters, so their optional ones cannot clash. -->
+    <NoWarn>$(NoWarn);CS1591;RS0026</NoWarn>
   </PropertyGroup>
   <ItemGroup Condition="$(MSBuildProjectDirectory.Contains('/src/')) Or $(MSBuildProjectDirectory.Contains('\src\'))">
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="DotOffice.Core" />
+    <InternalsVisibleTo Include="DotOffice.Fonts" />
+    <InternalsVisibleTo Include="DotOffice.Pdf" />
+    <InternalsVisibleTo Include="DotOffice.Layout" />
+    <InternalsVisibleTo Include="DotOffice.Docx" />
+    <InternalsVisibleTo Include="DotOffice.Xlsx" />
+    <InternalsVisibleTo Include="DotOffice.Pptx" />
+    <InternalsVisibleTo Include="DotOffice.Odf" />
+    <InternalsVisibleTo Include="DotOffice.Binary" />
+    <InternalsVisibleTo Include="DotOffice.Converter" />
+    <InternalsVisibleTo Include="DotOffice.Tests" />
     <PackageReference Include="MinVer" Version="6.0.0" PrivateAssets="all" />
+    <!-- Every public member must be listed in PublicAPI.*.txt, so the shipped surface changes only on purpose. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="3.3.4" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
   </ItemGroup>
 </Project>

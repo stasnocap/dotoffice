@@ -37,8 +37,9 @@ public class ParagraphLayoutTests
     [InlineData(ParagraphAlignment.Left, 0)]
     [InlineData(ParagraphAlignment.Center, 0.5)]
     [InlineData(ParagraphAlignment.Right, 1)]
-    public void Aligns_lines(ParagraphAlignment alignment, double factor)
+    public void Aligns_lines(object alignmentArg, double factor)
     {
+        var alignment = (ParagraphAlignment)alignmentArg;
         var page = Render(Doc(Para("Hello", ParagraphProperties.Default with { Alignment = alignment }))).Pages.Single();
         var t = Texts(page).Single();
         double w = Noto.MeasureText("Hello", 10);
@@ -97,8 +98,9 @@ public class ParagraphLayoutTests
     [InlineData(LineSpacingRule.AtLeast, 30, 30)]
     [InlineData(LineSpacingRule.AtLeast, 2, -1)]
     [InlineData(LineSpacingRule.Auto, 2, -2)]
-    public void Line_spacing_rules(LineSpacingRule rule, double value, double expected)
+    public void Line_spacing_rules(object ruleArg, double value, double expected)
     {
+        var rule = (LineSpacingRule)ruleArg;
         double natural = FontMetricsHeight();
         if (expected == -1) expected = natural;
         if (expected == -2) expected = natural * 2;

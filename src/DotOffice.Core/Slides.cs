@@ -1,7 +1,7 @@
 namespace DotOffice.Core;
 
 /// <summary>A presentation: its slides in show order, hidden slides left out.</summary>
-public sealed class Presentation
+internal sealed class Presentation
 {
     public List<Slide> Slides { get; } = [];
 
@@ -14,7 +14,7 @@ public sealed class Presentation
 /// A slide of a presentation, one page in points. Its objects use <see cref="ImageAnchorKind.Absolute"/> placement measured from the slide's
 /// top-left corner.
 /// </summary>
-public sealed class Slide(double width, double height)
+internal sealed class Slide(double width, double height)
 {
     public double Width { get; } = width;
 

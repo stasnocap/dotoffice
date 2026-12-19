@@ -7,7 +7,7 @@ namespace DotOffice.Fonts;
 /// A parsed TrueType (glyf-based) font. Holds the raw font bytes and exposes the metrics
 /// and tables needed for text measurement, PDF embedding and subsetting.
 /// </summary>
-public sealed class TrueTypeFont
+internal sealed class TrueTypeFont
 {
     private readonly byte[] _data;
     private readonly Dictionary<string, (int Offset, int Length)> _tables;

@@ -266,8 +266,9 @@ public class XlsxShapeTests
     [InlineData("wdDnDiag", HatchKind.DownDiagonal, 3)]
     [InlineData("cross", HatchKind.Cross, 1)]
     [InlineData("diagCross", HatchKind.DiagonalCross, 0.75)]
-    public void Pattern_fills_become_hatches_of_the_foreground_over_the_background(string preset, HatchKind kind, double weight)
+    public void Pattern_fills_become_hatches_of_the_foreground_over_the_background(string preset, object kindArg, double weight)
     {
+        var kind = (HatchKind)kindArg;
         var fill = $"<a:pattFill prst=\"{preset}\"><a:fgClr><a:srgbClr val=\"0000FF\"/></a:fgClr><a:bgClr><a:srgbClr val=\"FFFF00\"/></a:bgClr></a:pattFill>";
         var shape = ReadOne(Sp("<a:prstGeom prst=\"rect\"/>" + fill));
         var pattern = Assert.IsType<ShapePattern>(shape.FillPattern);
@@ -384,8 +385,9 @@ public class XlsxShapeTests
     [InlineData("flowChartInputOutput", ShapeGeometry.Parallelogram)]
     [InlineData("flowChartAlternateProcess", ShapeGeometry.RoundRectangle)]
     [InlineData("flowChartTerminator", ShapeGeometry.RoundRectangle)]
-    public void More_presets_have_their_own_geometry(string preset, ShapeGeometry expected)
+    public void More_presets_have_their_own_geometry(string preset, object expectedArg)
     {
+        var expected = (ShapeGeometry)expectedArg;
         var (sheet, warnings) = Read(OneCellAnchor(1, 1, 100, 50, Sp($"<a:prstGeom prst=\"{preset}\"/>" + SolidRed)));
         Assert.Equal(expected, Assert.Single(sheet.Shapes).Geometry);
         Assert.DoesNotContain(warnings.Warnings, w => w.Code == "xlsx.drawing");

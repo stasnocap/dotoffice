@@ -16,7 +16,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="DotOffice.Tests" />
   </ItemGroup>
 
 </Project>

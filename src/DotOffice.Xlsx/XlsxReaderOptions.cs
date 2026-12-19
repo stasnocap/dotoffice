@@ -3,7 +3,7 @@ using DotOffice.Core;
 namespace DotOffice.Xlsx;
 
 /// <summary>Options and resource limits for <see cref="XlsxReader"/>.</summary>
-public sealed class XlsxReaderOptions
+internal sealed class XlsxReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
     public IConversionWarningSink? Warnings { get; init; }

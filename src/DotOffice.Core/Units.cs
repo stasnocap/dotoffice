@@ -5,7 +5,7 @@ namespace DotOffice.Core;
 /// stored as <see cref="double"/>. Readers convert their native units (twips, EMU, half-points…)
 /// once at load time; layout and rendering never see anything else.
 /// </summary>
-public static class Units
+internal static class Units
 {
     public const double PointsPerInch = 72;
 
@@ -25,7 +25,7 @@ public static class Units
 }
 
 /// <summary>Four edge lengths in points, e.g. page margins or cell padding.</summary>
-public readonly record struct Thickness(double Top, double Right, double Bottom, double Left)
+internal readonly record struct Thickness(double Top, double Right, double Bottom, double Left)
 {
     public static Thickness Zero { get; } = new(0, 0, 0, 0);
 }

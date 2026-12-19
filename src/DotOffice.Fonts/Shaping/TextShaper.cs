@@ -7,7 +7,7 @@ namespace DotOffice.Fonts.Shaping;
 /// glyph represents and <see cref="Text"/> the characters themselves (several for a ligature, empty for the
 /// extra glyphs of a decomposition); advance and offsets are in font units.
 /// </summary>
-public readonly record struct ShapedGlyph(ushort GlyphId, int Cluster, string Text, int Advance, int XOffset, int YOffset);
+internal readonly record struct ShapedGlyph(ushort GlyphId, int Cluster, string Text, int Advance, int XOffset, int YOffset);
 
 internal enum JoiningType : byte { NotListed, U, R, L, D, C, T }
 
@@ -17,7 +17,7 @@ internal enum JoiningType : byte { NotListed, U, R, L, D, C, T }
 /// Text is split into script runs (<see cref="ScriptRuns"/>) and each is shaped with its script's features.
 /// Indic scripts go to the <see cref="IndicShaper"/>, Sinhala and Tibetan to the <see cref="UseShaper"/>, Khmer to the <see cref="KhmerShaper"/> and Myanmar to the <see cref="MyanmarShaper"/>.
 /// </summary>
-public static class TextShaper
+internal static class TextShaper
 {
     private const uint Isol = 1, Fina = 2, Medi = 4, Init = 8, Common = 16, Kern = 32, Marks = 64;
 

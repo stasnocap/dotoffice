@@ -1,0 +1,7 @@
+#nullable enable
+DotOffice.Fonts.FontCollection
+DotOffice.Fonts.FontCollection.Add(byte[]! fontData) -> DotOffice.Fonts.FontCollection!
+DotOffice.Fonts.FontCollection.AddDirectory(string! path) -> DotOffice.Fonts.FontCollection!
+DotOffice.Fonts.FontCollection.AddFile(string! path) -> DotOffice.Fonts.FontCollection!
+DotOffice.Fonts.FontCollection.Count.get -> int
+DotOffice.Fonts.FontCollection.FontCollection() -> void

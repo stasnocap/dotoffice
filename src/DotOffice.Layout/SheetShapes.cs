@@ -2,7 +2,7 @@ using DotOffice.Core;
 
 namespace DotOffice.Layout;
 
-public sealed partial class SheetLayoutEngine
+internal sealed partial class SheetLayoutEngine
 {
     /// <summary>
     /// Draws a shape into its frame: the filled outline, the stroke, then the text. Rotation applies to everything, mirroring only to the

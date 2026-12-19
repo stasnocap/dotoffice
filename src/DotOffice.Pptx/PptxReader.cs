@@ -5,7 +5,7 @@ using DotOffice.Opc;
 namespace DotOffice.Pptx;
 
 /// <summary>Reads PresentationML (.pptx) packages into the <see cref="Presentation"/> model.</summary>
-public static class PptxReader
+internal static class PptxReader
 {
     /// <summary>Reads a PPTX package. Malformed or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Presentation Read(Stream stream, PptxReaderOptions? options = null)

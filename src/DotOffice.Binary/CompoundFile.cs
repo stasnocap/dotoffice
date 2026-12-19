@@ -4,7 +4,7 @@ using System.Text;
 namespace DotOffice.Binary;
 
 /// <summary>Limits applied while reading binary Office files.</summary>
-public sealed class BinaryReaderOptions
+internal sealed class BinaryReaderOptions
 {
     /// <summary>Receives warnings about unsupported or malformed content.</summary>
     public DotOffice.Core.IConversionWarningSink? Warnings { get; init; }
@@ -24,7 +24,7 @@ public sealed class BinaryReaderOptions
 /// <see cref="BinaryReaderOptions.MaxFileSize"/>); sector chains are followed with a step limit, so a looping or oversized chain throws
 /// <see cref="InvalidDataException"/> instead of hanging or reading without bound.
 /// </summary>
-public sealed class CompoundFile
+internal sealed class CompoundFile
 {
     private const uint EndOfChain = 0xFFFFFFFE, FreeSector = 0xFFFFFFFF, MaxRegular = 0xFFFFFFFA;
     private static readonly byte[] Signature = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];

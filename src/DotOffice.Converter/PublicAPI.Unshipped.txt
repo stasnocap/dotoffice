@@ -1,0 +1,26 @@
+#nullable enable
+DotOffice.Converter.ConvertOptions
+DotOffice.Converter.ConvertOptions.ConvertOptions() -> void
+DotOffice.Converter.ConvertOptions.EmbedFonts.get -> bool
+DotOffice.Converter.ConvertOptions.EmbedFonts.init -> void
+DotOffice.Converter.ConvertOptions.Fonts.get -> DotOffice.Fonts.FontCollection?
+DotOffice.Converter.ConvertOptions.Fonts.init -> void
+DotOffice.Converter.ConvertOptions.MaxUncompressedSize.get -> long
+DotOffice.Converter.ConvertOptions.MaxUncompressedSize.init -> void
+DotOffice.Converter.ConvertOptions.UseSystemFonts.get -> bool
+DotOffice.Converter.ConvertOptions.UseSystemFonts.init -> void
+DotOffice.Converter.ConvertOptions.Warnings.get -> DotOffice.Core.IConversionWarningSink?
+DotOffice.Converter.ConvertOptions.Warnings.init -> void
+DotOffice.Converter.DocumentConverter
+DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Doc = 8 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Docx = 0 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Odp = 6 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Ods = 4 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Odt = 5 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Pdf = 3 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Pptx = 2 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Xls = 7 -> DotOffice.Converter.DocumentFormat
+DotOffice.Converter.DocumentFormat.Xlsx = 1 -> DotOffice.Converter.DocumentFormat
+static DotOffice.Converter.DocumentConverter.ConvertAsync(string! inputPath, string! outputPath, DotOffice.Converter.ConvertOptions? options = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static DotOffice.Converter.DocumentConverter.ConvertAsync(System.IO.Stream! input, System.IO.Stream! output, DotOffice.Converter.DocumentFormat from, DotOffice.Converter.DocumentFormat to, DotOffice.Converter.ConvertOptions? options = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!

@@ -1,6 +1,6 @@
 namespace DotOffice.Core;
 
-public abstract class Inline(RunProperties properties)
+internal abstract class Inline(RunProperties properties)
 {
     public RunProperties Properties { get; } = properties;
 
@@ -9,21 +9,21 @@ public abstract class Inline(RunProperties properties)
 }
 
 /// <summary>A link to an external <see cref="Uri"/> or to a <see cref="Bookmark"/> in the document.</summary>
-public sealed record Hyperlink(string? Uri, string? Bookmark = null);
+internal sealed record Hyperlink(string? Uri, string? Bookmark = null);
 
 /// <summary>A named position in the text (link destination, PAGEREF/REF target). Takes no space.</summary>
-public sealed class BookmarkStart(string name, RunProperties properties) : Inline(properties)
+internal sealed class BookmarkStart(string name, RunProperties properties) : Inline(properties)
 {
     public string Name { get; } = name;
 }
 
-public sealed class TextRun(string text, RunProperties properties) : Inline(properties)
+internal sealed class TextRun(string text, RunProperties properties) : Inline(properties)
 {
     public string Text { get; } = text;
 }
 
 /// <summary>An image placed inline with text; size in points.</summary>
-public sealed class ImageRun(ImageData image, double width, double height, RunProperties properties) : Inline(properties)
+internal sealed class ImageRun(ImageData image, double width, double height, RunProperties properties) : Inline(properties)
 {
     public ImageData Image { get; } = image;
     public double Width { get; } = width;
@@ -34,22 +34,22 @@ public sealed class ImageRun(ImageData image, double width, double height, RunPr
 }
 
 /// <summary>A chart of a document, read from its chart part; <see cref="Chart"/> is null when nothing can be drawn (the box stays empty).</summary>
-public sealed record ChartContent(SheetChart? Chart);
+internal sealed record ChartContent(SheetChart? Chart);
 
 /// <summary>What a floating object's position is measured from.</summary>
-public enum FloatReference
+internal enum FloatReference
 {
     Page, Margin, Column, Character, LeftMargin, RightMargin, InsideMargin, OutsideMargin,
     Paragraph, Line, TopMargin, BottomMargin,
 }
 
 /// <summary>Alignment within the reference area; <see cref="Offset"/> uses <see cref="FloatPosition.Offset"/>.</summary>
-public enum FloatAlignment { Offset, Start, Center, End, Inside, Outside }
+internal enum FloatAlignment { Offset, Start, Center, End, Inside, Outside }
 
 /// <summary>One axis of a floating object's position; <see cref="Offset"/> is in points from the reference's start.</summary>
-public readonly record struct FloatPosition(FloatReference RelativeTo, FloatAlignment Alignment, double Offset);
+internal readonly record struct FloatPosition(FloatReference RelativeTo, FloatAlignment Alignment, double Offset);
 
-public enum TextWrap
+internal enum TextWrap
 {
     /// <summary>Text ignores the object (it is drawn in front of or behind the text).</summary>
     None,
@@ -60,7 +60,7 @@ public enum TextWrap
 }
 
 /// <summary>An object anchored to its paragraph and positioned independently of the text flow; size in points.</summary>
-public abstract class FloatingObject(double width, double height, RunProperties properties) : Inline(properties)
+internal abstract class FloatingObject(double width, double height, RunProperties properties) : Inline(properties)
 {
     public double Width { get; } = width;
     public double Height { get; } = height;
@@ -76,7 +76,7 @@ public abstract class FloatingObject(double width, double height, RunProperties 
 }
 
 /// <summary>A picture anchored to its paragraph.</summary>
-public sealed class FloatingImage(ImageData image, double width, double height, RunProperties properties) : FloatingObject(width, height, properties)
+internal sealed class FloatingImage(ImageData image, double width, double height, RunProperties properties) : FloatingObject(width, height, properties)
 {
     public ImageData Image { get; } = image;
 
@@ -84,16 +84,16 @@ public sealed class FloatingImage(ImageData image, double width, double height, 
     public ChartContent? Chart { get; init; }
 }
 
-public enum TextBoxAnchor { Top, Center, Bottom }
+internal enum TextBoxAnchor { Top, Center, Bottom }
 
 /// <summary>Direction of the text of a text box (<c>bodyPr vert</c>): turned a quarter clockwise (<c>vert</c>, <c>eaVert</c>) or counter-clockwise (<c>vert270</c>).</summary>
-public enum TextBoxDirection { Horizontal, Clockwise, CounterClockwise }
+internal enum TextBoxDirection { Horizontal, Clockwise, CounterClockwise }
 
 /// <summary>
 /// A text box (a DrawingML <c>wps</c> shape with <c>w:txbxContent</c>): a rectangle with optional fill and outline around block content
 /// laid out in the box minus <see cref="Insets"/>. Content that does not fit is clipped, as in Word.
 /// </summary>
-public sealed class FloatingTextBox(double width, double height, RunProperties properties) : FloatingObject(width, height, properties)
+internal sealed class FloatingTextBox(double width, double height, RunProperties properties) : FloatingObject(width, height, properties)
 {
     public List<Block> Blocks { get; } = [];
     public Color? Fill { get; init; }
@@ -123,25 +123,25 @@ public sealed class FloatingTextBox(double width, double height, RunProperties p
 }
 
 /// <summary>A shape laid out in the line of text like a picture (<c>wp:inline</c>); its position fields are not used.</summary>
-public sealed class InlineShape(FloatingTextBox box) : Inline(box.Properties)
+internal sealed class InlineShape(FloatingTextBox box) : Inline(box.Properties)
 {
     public FloatingTextBox Box { get; } = box;
     public double Width => Box.Width;
     public double Height => Box.Height;
 }
 
-public enum LineStyleKind { Solid, Dotted, Dashed }
+internal enum LineStyleKind { Solid, Dotted, Dashed }
 
-public enum BreakKind { Line, Page, Column }
+internal enum BreakKind { Line, Page, Column }
 
-public sealed class Break(BreakKind kind, RunProperties properties) : Inline(properties)
+internal sealed class Break(BreakKind kind, RunProperties properties) : Inline(properties)
 {
     public BreakKind Kind { get; } = kind;
 }
 
-public sealed class Tab(RunProperties properties) : Inline(properties);
+internal sealed class Tab(RunProperties properties) : Inline(properties);
 
-public enum FieldKind
+internal enum FieldKind
 {
     Page,
     NumPages,
@@ -154,7 +154,7 @@ public enum FieldKind
 }
 
 /// <summary>A dynamic field evaluated during layout.</summary>
-public sealed class FieldRun(FieldKind kind, RunProperties properties) : Inline(properties)
+internal sealed class FieldRun(FieldKind kind, RunProperties properties) : Inline(properties)
 {
     public FieldKind Kind { get; } = kind;
 
@@ -167,10 +167,10 @@ public sealed class FieldRun(FieldKind kind, RunProperties properties) : Inline(
     /// <summary>Result stored in the document, shown when the field cannot be evaluated.</summary>
     public string? CachedResult { get; set; }
 }
-public enum NoteKind { Footnote, Endnote }
+internal enum NoteKind { Footnote, Endnote }
 
 /// <summary>Footnote or endnote content; its first paragraph normally starts with a <see cref="NoteMark"/>.</summary>
-public sealed class Note(NoteKind kind)
+internal sealed class Note(NoteKind kind)
 {
     public NoteKind Kind { get; } = kind;
     public List<Block> Blocks { get; } = [];
@@ -186,7 +186,7 @@ public sealed class Note(NoteKind kind)
 }
 
 /// <summary>A footnote/endnote reference mark in the text (formatted by its run properties, usually superscript).</summary>
-public sealed class NoteReference(Note note, RunProperties properties) : Inline(properties)
+internal sealed class NoteReference(Note note, RunProperties properties) : Inline(properties)
 {
     public Note Note { get; } = note;
 
@@ -194,7 +194,7 @@ public sealed class NoteReference(Note note, RunProperties properties) : Inline(
 }
 
 /// <summary>The number of the note being read, at the start of its text (w:footnoteRef/w:endnoteRef).</summary>
-public sealed class NoteMark(Note note, RunProperties properties) : Inline(properties)
+internal sealed class NoteMark(Note note, RunProperties properties) : Inline(properties)
 {
     public Note Note { get; } = note;
 }

@@ -7,7 +7,7 @@ using DotOffice.Opc;
 namespace DotOffice.Odf;
 
 /// <summary>Reads OpenDocument text documents (.odt, .ott) into the <see cref="Document"/> model.</summary>
-public static class OdtReader
+internal static class OdtReader
 {
     /// <summary>Reads an ODT package. Malformed, encrypted or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Document Read(Stream stream, OdfReaderOptions? options = null)

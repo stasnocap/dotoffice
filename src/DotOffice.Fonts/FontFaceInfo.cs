@@ -7,7 +7,7 @@ namespace DotOffice.Fonts;
 /// Lightweight description of a font file read from its name/head/OS2 tables only, so that
 /// whole font directories can be indexed without parsing glyph data.
 /// </summary>
-public sealed record FontFaceInfo(string Path, string FamilyName, string TypographicFamilyName, string SubfamilyName,
+internal sealed record FontFaceInfo(string Path, string FamilyName, string TypographicFamilyName, string SubfamilyName,
     int Weight, int WidthClass, bool IsItalic, int FaceIndex = 0)
 {
     public bool IsBold => Weight >= 600;

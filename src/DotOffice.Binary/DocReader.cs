@@ -6,7 +6,7 @@ using DotOffice.Docx;
 namespace DotOffice.Binary;
 
 /// <summary>Reads Word 97-2003 documents (.doc) into the <see cref="Document"/> model: text, paragraph and character formatting, styles, tables, page breaks and section page setup.</summary>
-public static class DocReader
+internal static class DocReader
 {
     /// <summary>Reads a DOC file. Corrupt, encrypted, unsupported or oversized input throws <see cref="InvalidDataException"/>.</summary>
     public static Document Read(Stream stream, BinaryReaderOptions? options = null)

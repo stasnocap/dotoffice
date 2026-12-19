@@ -153,8 +153,9 @@ public class PaginationTests
     [Theory]
     [InlineData(SectionStart.EvenPage, 2)]  // page 2 is already even: no blank page
     [InlineData(SectionStart.OddPage, 3)]   // page 2 would be even: blank page 2, content on page 3
-    public void Even_and_odd_page_sections(SectionStart start, int expectedPage)
+    public void Even_and_odd_page_sections(object startArg, int expectedPage)
     {
+        var start = (SectionStart)startArg;
         var doc = new Document();
         var a = new Section();
         a.Blocks.Add(Para("one"));
