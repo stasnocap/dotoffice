@@ -97,6 +97,15 @@ public class SheetShapeLayoutTests
     }
 
     [Fact]
+    public void A_sheet_of_drawings_alone_is_printed_from_A1()
+    {
+        var sheet = new Worksheet("S") { DefaultColumnWidth = 50, DefaultRowHeight = 20 };
+        sheet.Shapes.Add(Shape(fill: Red)); // from B2
+        var xs = SheetLayoutTests.Layout(sheet).Pages[0].Items.OfType<PolygonItem>().Single().Points.Select(p => p.X).ToList();
+        Assert.Equal(Origin.Left + 50, xs.Min(), 3);
+    }
+
+    [Fact]
     public void Rotation_turns_the_shape_about_its_center()
     {
         var page = Page(Shape(fill: Red) with { Rotation = 30 });

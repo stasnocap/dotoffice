@@ -10,6 +10,7 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 - DOCX: Word 2010 text effects `w14:textFill` (solid, gradient as one color, none) and `w14:textOutline` are drawn; outlined text with a light fill no longer disappears.
 
 ### Fixed
+- Sheets: a sheet with drawings but no cells is printed from A1, as Excel prints it.
 - DOCX: a body that ends with several `w:sectPr` makes one section, as in Word (it printed an empty page).
 - XLSX: a shape or picture turned by 45° to 135° (or 225° to 315°) is placed as Excel places it (its cell anchor holds the frame turned a quarter), and the printed range covers turned objects whole.
 - Sheets: printed gridlines are black hairlines, as Excel prints them (were 0.5 pt gray).

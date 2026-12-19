@@ -713,6 +713,7 @@ internal sealed partial class SheetLayoutEngine
                 r1 = Math.Max(r1, row);
                 c1 = Math.Max(c1, column);
             }
+            bool hasCells = r1 >= 0;
             // Excel prints pictures even outside the cells, so they belong to the used range.
             foreach (var image in Objects())
             {
@@ -729,6 +730,8 @@ internal sealed partial class SheetLayoutEngine
                 if (r1 < 0) (r0, c0) = (firstRow, firstColumn);
                 (r0, c0, r1, c1) = (Math.Min(r0, firstRow), Math.Min(c0, firstColumn), Math.Max(r1, lastRow), Math.Max(c1, lastColumn));
             }
+            // A sheet of drawings alone is printed from A1, so the objects keep their distance from the sheet's corner.
+            if (!hasCells && r1 >= 0) (r0, c0) = (0, 0);
             foreach (var merge in _sheet.Merges)
             {
                 if (r1 < 0) continue;
