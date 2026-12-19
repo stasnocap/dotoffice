@@ -1,3 +1,1 @@
 #nullable enable
-DotOffice.ConvertOptions.MaxPages.get -> int
-DotOffice.ConvertOptions.MaxPages.init -> void

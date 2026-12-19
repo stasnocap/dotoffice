@@ -43,3 +43,5 @@ DotOffice.IConversionWarningSink.Warn(DotOffice.ConversionWarning! warning) -> v
 override DotOffice.ConversionWarning.ToString() -> string!
 static DotOffice.DocumentConverter.ConvertAsync(string! inputPath, string! outputPath, DotOffice.ConvertOptions? options = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
 static DotOffice.DocumentConverter.ConvertAsync(System.IO.Stream! input, System.IO.Stream! output, DotOffice.DocumentFormat from, DotOffice.DocumentFormat to, DotOffice.ConvertOptions? options = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+DotOffice.ConvertOptions.MaxPages.get -> int
+DotOffice.ConvertOptions.MaxPages.init -> void
