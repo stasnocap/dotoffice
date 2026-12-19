@@ -30,6 +30,12 @@ internal sealed record RunProperties
     /// <summary>A shadow cast by the text itself (a DrawingML run's outer shadow); null means none.</summary>
     public ShapeShadow? TextShadow { get; init; }
 
+    /// <summary>An outline drawn around each glyph (Word's w14:textOutline, a DrawingML a:ln on text); null means none.</summary>
+    public TextStroke? TextOutline { get; init; }
+
+    /// <summary>The glyphs are not filled (w14:textFill with noFill): only an outline, if any, is drawn.</summary>
+    public bool NoTextFill { get; init; }
+
     /// <summary>Text color; null means automatic (black on light backgrounds).</summary>
     public Color? Color { get; init; }
 
@@ -207,3 +213,6 @@ internal sealed record ParagraphProperties
     /// </summary>
     public bool RightToLeft { get; init; }
 }
+
+/// <summary>The outline of text glyphs: its color and width in points.</summary>
+internal sealed record TextStroke(Color Color, double Width);

@@ -272,7 +272,9 @@ internal sealed class StyleSheet
             Hidden = Toggle(static f => f.Vanish),
             Language = merged.Lang,
             Underline = merged.Underline ?? UnderlineStyle.None,
-            Color = merged.Color?.Value,
+            Color = TextFillColor(merged.TextFill) ?? merged.Color?.Value,
+            NoTextFill = merged.TextFill?.Elements().FirstOrDefault()?.Name.LocalName == "noFill",
+            TextOutline = TextOutlineOf(merged.TextOutline),
             Highlight = merged.Highlight?.Value,
             Shading = merged.Shading?.Value,
             Border = merged.Border is { IsVisible: true } b ? b : null,
@@ -291,6 +293,32 @@ internal sealed class StyleSheet
             // Word draws no ligatures unless the run has w14:ligatures (other than "none").
             Ligatures = merged.Ligatures is not (null or "none"),
         };
+    }
+
+    /// <summary>The color of a w14:textFill: a solid fill, or the middle stop of a gradient (drawn as one color).</summary>
+    private Color? TextFillColor(System.Xml.Linq.XElement? fill)
+    {
+        var choice = fill?.Elements().FirstOrDefault();
+        return choice?.Name.LocalName switch
+        {
+            "solidFill" => DrawingColors.Resolve(choice, Theme),
+            "gradFill" when choice.Descendants().Where(e => e.Name.LocalName == "gs").ToList() is { Count: > 0 } stops =>
+                DrawingColors.Resolve(stops[stops.Count / 2], Theme),
+            _ => null,
+        };
+    }
+
+    /// <summary>A w14:textOutline with a visible fill; its width is in EMUs (0.75 pt when absent).</summary>
+    private TextStroke? TextOutlineOf(System.Xml.Linq.XElement? outline)
+    {
+        if (outline is null) return null;
+        var fill = outline.Elements().FirstOrDefault(e => e.Name.LocalName is "solidFill" or "gradFill" or "noFill");
+        if (fill is null || fill.Name.LocalName == "noFill") return null;
+        var color = TextFillColor(new System.Xml.Linq.XElement("fill", fill));
+        if (color is null) return null;
+        double width = double.TryParse((string?)outline.Attributes().FirstOrDefault(a => a.Name.LocalName == "w"), System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out var emu) && emu >= 0 ? emu / 12700 : 0.75;
+        return new TextStroke(color.Value, Math.Clamp(width, 0.1, 20));
     }
 
     private string? FontName(FontSpec? spec)

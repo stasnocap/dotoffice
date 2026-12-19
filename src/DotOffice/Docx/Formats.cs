@@ -47,6 +47,12 @@ internal sealed record RunFormat
     public double? Position { get; init; }
     public string? StyleId { get; init; }
 
+    /// <summary>w14:textFill, kept as XML until the theme is known.</summary>
+    public System.Xml.Linq.XElement? TextFill { get; init; }
+
+    /// <summary>w14:textOutline, kept as XML until the theme is known.</summary>
+    public System.Xml.Linq.XElement? TextOutline { get; init; }
+
     /// <summary>Plain override merge: values set in <paramref name="over"/> replace these.</summary>
     public RunFormat Merge(RunFormat? over) => over is null ? this : new RunFormat
     {
@@ -80,6 +86,8 @@ internal sealed record RunFormat
         Spacing = over.Spacing ?? Spacing,
         Position = over.Position ?? Position,
         StyleId = over.StyleId ?? StyleId,
+        TextFill = over.TextFill ?? TextFill,
+        TextOutline = over.TextOutline ?? TextOutline,
     };
 
     public static RunFormat Parse(XmlReader r)
@@ -93,6 +101,13 @@ internal sealed record RunFormat
             {
                 f = f with { Ligatures = r.GetAttribute("val", WordXml.W14) ?? "none" };
                 r.Skip();
+                continue;
+            }
+            if (r.NamespaceURI == WordXml.W14 && r.LocalName is "textFill" or "textOutline")
+            {
+                bool fill = r.LocalName == "textFill";
+                var element = (System.Xml.Linq.XElement)System.Xml.Linq.XNode.ReadFrom(r);
+                f = fill ? f with { TextFill = element } : f with { TextOutline = element };
                 continue;
             }
             if (!r.IsW()) { r.Skip(); continue; }

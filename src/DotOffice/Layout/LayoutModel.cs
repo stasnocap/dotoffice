@@ -55,6 +55,12 @@ internal sealed record TextItem(double X, double Baseline, TrueTypeFont Font, do
     /// <summary>The glyphs are filled as outlines, not written as text (a shadow, so the text is not found twice).</summary>
     public bool AsPaths { get; init; }
 
+    /// <summary>An outline stroked around the glyphs; null means none.</summary>
+    public TextStroke? Outline { get; init; }
+
+    /// <summary>The glyphs are only outlined, not filled.</summary>
+    public bool NoFill { get; init; }
+
     /// <summary>
     /// Shaped glyphs in logical order (positions in font units). When set they are drawn instead of mapping
     /// <see cref="Text"/> through the cmap; right-to-left glyphs are drawn in reverse order.

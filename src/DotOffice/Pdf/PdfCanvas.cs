@@ -6,7 +6,21 @@ namespace DotOffice.Pdf;
 /// Text rendering tweaks: synthetic bold (fill + stroke), synthetic italic (skew) and Tc spacing. With <c>AsPaths</c> the glyphs are filled as outlines rather than written as text, so that they cannot be selected or
 /// found (a shadow of text that is written once already); a font without TrueType outlines then draws nothing.
 /// </summary>
-internal readonly record struct TextStyle(bool FakeBold = false, bool FakeItalic = false, double CharacterSpacing = 0, bool AsPaths = false);
+// OutlineWidth strokes the glyph outlines with that width in the stroke color (0 for none); NoFill leaves the glyphs unfilled.
+internal readonly record struct TextStyle(bool FakeBold = false, bool FakeItalic = false, double CharacterSpacing = 0, bool AsPaths = false,
+    double OutlineWidth = 0, bool NoFill = false)
+{
+    /// <summary>The text render mode operator and line width, or "" for plain filled text.</summary>
+    public string RenderMode(double fontSize)
+    {
+        double width = OutlineWidth > 0 ? OutlineWidth : FakeBold ? fontSize * 0.03 : 0;
+        int mode = (NoFill, width > 0) switch { (false, false) => 0, (false, true) => 2, (true, true) => 1, (true, false) => 3 };
+        if (mode == 0) return "";
+        return width > 0 ? $"{mode} Tr {PdfFormat.Number(width)} w " : $"{mode} Tr ";
+    }
+
+    public bool ChangesState => FakeBold || OutlineWidth > 0 || NoFill;
+}
 
 /// <summary>A piece of text whose first glyph starts at the absolute x position <see cref="X"/>.</summary>
 internal readonly record struct TextSegment(double X, string Text);
@@ -140,10 +154,10 @@ internal sealed class PdfCanvas
             Op($"{N(style.CharacterSpacing)} Tc");
             _charSpacing = style.CharacterSpacing;
         }
-        bool wrap = style.FakeBold;
+        bool wrap = style.ChangesState;
         if (wrap) SaveState();
         var sb = new StringBuilder("BT /").Append(font.ResourceName).Append(' ').Append(N(fontSize)).Append(" Tf ");
-        if (style.FakeBold) sb.Append("2 Tr ").Append(N(fontSize * 0.03)).Append(" w ");
+        sb.Append(style.RenderMode(fontSize));
         double x = segments[0].X;
         sb.Append(style.FakeItalic ? "1 0 0.2126 1 " : "1 0 0 1 ").Append(N(x)).Append(' ').Append(N(y)).Append(" Tm [");
         for (int i = 0; i < segments.Count; i++)
@@ -243,10 +257,10 @@ internal sealed class PdfCanvas
             Op("0 Tc"); // glyph positions already include any character spacing
             _charSpacing = 0;
         }
-        bool wrap = style.FakeBold;
+        bool wrap = style.ChangesState;
         if (wrap) SaveState();
         var sb = new StringBuilder("BT /").Append(font.ResourceName).Append(' ').Append(N(fontSize)).Append(" Tf ");
-        if (style.FakeBold) sb.Append("2 Tr ").Append(N(fontSize * 0.03)).Append(" w ");
+        sb.Append(style.RenderMode(fontSize));
         string matrix = style.FakeItalic ? "1 0 0.2126 1 " : "1 0 0 1 ";
         double scale = fontSize / font.Font.UnitsPerEm;
         for (int i = 0; i < glyphs.Count;)

@@ -421,6 +421,7 @@ internal static class ParagraphLayouter
                         a.Font.SyntheticBold, a.Font.SyntheticItalic, a.Props.CharacterSpacing)
                     {
                         Field = a.Field, Glyphs = a.Glyphs, RightToLeft = a.RightToLeft, Shadow = a.Props.TextShadow,
+                        Outline = a.Props.TextOutline, NoFill = a.Props.NoTextFill,
                     });
                     break;
                 case AtomKind.Image:

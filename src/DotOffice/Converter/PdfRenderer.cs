@@ -101,9 +101,10 @@ internal sealed class PdfRenderer(bool embedFonts, IConversionWarningSink? warni
             {
                 case TextItem { Glyphs: { } shaped } text:
                     Fill(text.Color);
-                    if (text.SyntheticBold) Stroke(text.Color);
+                    if (text.Outline is { } glyphOutline) Stroke(glyphOutline.Color);
+                    else if (text.SyntheticBold) Stroke(text.Color);
                     canvas.DrawGlyphs(Font(text.Font), text.FontSize, h - text.Baseline, Positions(text, shaped),
-                        new TextStyle(text.SyntheticBold, text.SyntheticItalic, AsPaths: text.AsPaths));
+                        new TextStyle(text.SyntheticBold, text.SyntheticItalic, AsPaths: text.AsPaths, OutlineWidth: text.Outline?.Width ?? 0, NoFill: text.NoFill));
                     break;
                 case TextItem text:
                     // Coalesce following runs that share font, size, style and baseline into one text object.
@@ -114,9 +115,10 @@ internal sealed class PdfRenderer(bool embedFonts, IConversionWarningSink? warni
                         i++;
                     }
                     Fill(text.Color);
-                    if (text.SyntheticBold) Stroke(text.Color);
+                    if (text.Outline is { } textOutline) Stroke(textOutline.Color);
+                    else if (text.SyntheticBold) Stroke(text.Color);
                     canvas.DrawTextSegments(Font(text.Font), text.FontSize, h - text.Baseline, segments,
-                        new TextStyle(text.SyntheticBold, text.SyntheticItalic, text.CharacterSpacing, text.AsPaths));
+                        new TextStyle(text.SyntheticBold, text.SyntheticItalic, text.CharacterSpacing, text.AsPaths, text.Outline?.Width ?? 0, text.NoFill));
                     break;
                 case PushItem push:
                     // q/Q also save and restore the colors, so the cached ones must follow.
@@ -306,7 +308,7 @@ internal sealed class PdfRenderer(bool embedFonts, IConversionWarningSink? warni
     private static bool SameRun(TextItem a, TextItem b) =>
         ReferenceEquals(a.Font, b.Font) && a.FontSize == b.FontSize && a.Color == b.Color && Math.Abs(a.Baseline - b.Baseline) < 0.001
         && a.SyntheticBold == b.SyntheticBold && a.SyntheticItalic == b.SyntheticItalic && a.CharacterSpacing == b.CharacterSpacing
-        && a.AsPaths == b.AsPaths && b.X >= a.X && b.Glyphs is null;
+        && a.AsPaths == b.AsPaths && a.Outline == b.Outline && a.NoFill == b.NoFill && b.X >= a.X && b.Glyphs is null;
 
     private PdfFont Font(TrueTypeFont font)
     {

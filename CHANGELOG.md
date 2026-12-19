@@ -4,6 +4,9 @@ All notable changes to DotOffice. The format follows [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- DOCX: Word 2010 text effects `w14:textFill` (solid, gradient as one color, none) and `w14:textOutline` are drawn; outlined text with a light fill no longer disappears.
+
 ### Fixed
 - DOCX/DOC: list numbers in words (`cardinalText`, `ordinalText`) and in hexadecimal (`hex`); they were shown as digits.
 - XLSX: when the workbook's default font is missing, columns are measured in digits of the font used instead, as Excel does (dates in an Aptos Narrow workbook no longer show as `####`).
