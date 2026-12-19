@@ -104,6 +104,23 @@ public class SheetShapeLayoutTests
         Assert.Equal((30.0, Origin.Left + 100, Origin.Top + 40), (turn.Rotation, turn.CenterX, turn.CenterY));
     }
 
+    [Theory]
+    [InlineData(-44, false)]
+    [InlineData(-45, true)]
+    [InlineData(-134, true)]
+    [InlineData(-135, false)]
+    [InlineData(-225, true)]
+    [InlineData(-315, false)]
+    public void A_shape_turned_by_45_to_135_degrees_is_anchored_by_its_box_turned_a_quarter(double rotation, bool swapped)
+    {
+        // The anchor covers 100 x 40 pt; Excel stores a shape turned clockwise by [45, 135) or [225, 315) degrees with width and height swapped.
+        var page = Page(Shape(fill: Red) with { Rotation = rotation });
+        var xs = page.Items.OfType<PolygonItem>().Single().Points.Select(p => p.X).ToList();
+        Assert.Equal(swapped ? 40 : 100, xs.Max() - xs.Min(), 3);
+        var turn = page.Items.OfType<PushItem>().Single(p => p.Rotation != 0);
+        Assert.Equal((Origin.Left + 100, Origin.Top + 40), (turn.CenterX, turn.CenterY)); // the center stays
+    }
+
     [Fact]
     public void Text_is_drawn_after_the_outline_and_outside_the_mirroring_group()
     {

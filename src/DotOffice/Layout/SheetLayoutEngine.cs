@@ -720,6 +720,13 @@ internal sealed partial class SheetLayoutEngine
             {
                 var (ix, iy, iw, ih) = ImageRectFromA1(image);
                 if (IsEmpty(image, iw, ih)) continue;
+                if (image.GroupTurns.Count == 0 && image.Rotation % 180 != 0)
+                {
+                    // A turned object covers the box around its turned frame.
+                    double rad = image.Rotation * Math.PI / 180, cos = Math.Abs(Math.Cos(rad)), sin = Math.Abs(Math.Sin(rad));
+                    double bw = iw * cos + ih * sin, bh = iw * sin + ih * cos;
+                    (ix, iy, iw, ih) = (Math.Max(0, ix + (iw - bw) / 2), Math.Max(0, iy + (ih - bh) / 2), bw, bh);
+                }
                 int firstColumn = ColumnAt(ix), lastColumn = ColumnAt(ix + iw - Epsilon), firstRow = RowAt(iy), lastRow = RowAt(iy + ih - Epsilon);
                 if (r1 < 0) (r0, c0) = (firstRow, firstColumn);
                 (r0, c0, r1, c1) = (Math.Min(r0, firstRow), Math.Min(c0, firstColumn), Math.Max(r1, lastRow), Math.Max(c1, lastColumn));
@@ -854,7 +861,13 @@ internal sealed partial class SheetLayoutEngine
         {
             double x0 = ColumnStart(image.From.Column) + image.From.ColumnOffset, y0 = RowStart(image.From.Row) + image.From.RowOffset;
             double x1 = ColumnStart(image.To.Column) + image.To.ColumnOffset, y1 = RowStart(image.To.Row) + image.To.RowOffset;
-            return (x0, y0, Math.Max(x1 - x0, 0), Math.Max(y1 - y0, 0));
+            double width = Math.Max(x1 - x0, 0), height = Math.Max(y1 - y0, 0);
+            // Excel anchors an object turned by 45° to 135° (or 225° to 315°) by its box turned a quarter: the cells hold the frame with
+            // width and height swapped about the same center.
+            double turn = ((-image.Rotation % 360) + 360) % 360; // clockwise, as in the file
+            if (image.GroupTurns.Count == 0 && image.Frame == FrameFraction.Whole && (turn is >= 45 and < 135 || turn is >= 225 and < 315))
+                return (x0 + (width - height) / 2, y0 + (height - width) / 2, height, width);
+            return (x0, y0, width, height);
         }
 
         /// <summary>A run of page positions that shows a contiguous stretch of the sheet: sheet distances S0–S1 are drawn from page distance P0.</summary>
